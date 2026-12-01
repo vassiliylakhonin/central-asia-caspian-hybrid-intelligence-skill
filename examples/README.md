@@ -37,6 +37,7 @@ Use them as demonstrations of the skill contract, not as operational advice. Exa
 | Corridor / logistics | [`caspian-corridor-chokepoint.md`](caspian-corridor-chokepoint.md), [`user-provided-sources-middle-corridor.md`](user-provided-sources-middle-corridor.md) |
 | Energy / infrastructure | [`energy-infrastructure-corridor-risk.md`](energy-infrastructure-corridor-risk.md), [`live-source-backed-energy-corridor.md`](live-source-backed-energy-corridor.md) |
 | Beneficial ownership / adjacency | [`beneficial-ownership-opacity.md`](beneficial-ownership-opacity.md), [`live-source-backed-bo-opacity.md`](live-source-backed-bo-opacity.md) |
+| Trade operations / document consistency | [Reproducible trade packet review](trade-packet-review/REPORT.md) |
 | Trade finance / dual-use routing | [`trade-finance-dual-use-routing.md`](trade-finance-dual-use-routing.md) |
 | Trade finance / sanctions circumvention detection | [`live-source-backed-customs-statistics-anomaly.md`](live-source-backed-customs-statistics-anomaly.md), [`source-conflict-kz-ru-circumvention-volume-estimates.md`](source-conflict-kz-ru-circumvention-volume-estimates.md) |
 | Trade finance / cross-region junction (CA–Iran–China) | [`user-provided-sources-russia-iran-china-junction.md`](user-provided-sources-russia-iran-china-junction.md) |

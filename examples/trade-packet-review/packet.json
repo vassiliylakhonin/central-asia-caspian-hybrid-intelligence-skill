@@ -1,0 +1,35 @@
+{
+  "documents": [
+    {
+      "type": "contract",
+      "label": "C-101 §2–3",
+      "hs_codes": ["6907.21"],
+      "date": "2026-10-02",
+      "amount": "12580.00",
+      "currency": "EUR",
+      "seller": "Example Tile Works LLP",
+      "buyer": "Sample Home Supplies Ltd"
+    },
+    {
+      "type": "invoice",
+      "label": "INV-101 header and total",
+      "hs_codes": ["690721"],
+      "date": "2026-10-13",
+      "amount": "12850.00",
+      "currency": "EUR"
+    },
+    {
+      "type": "other",
+      "label": "PL-101 goods table",
+      "hs_codes": ["690721"]
+    },
+    {
+      "type": "bill_of_lading",
+      "label": "BL-101 shipment date and goods table",
+      "hs_codes": ["690721"],
+      "date": "2026-10-12"
+    }
+  ],
+  "incoterm": "CIF",
+  "freight_paid_by": "seller"
+}

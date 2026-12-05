@@ -63,6 +63,8 @@ Shadow cases are full claim-ledgered deliverables produced with portfolio toolin
 
 - [`wb-tctc-evidence-review-01/`](wb-tctc-evidence-review-01/) — a public-source evidence review of 14 material claims in the World Bank Group report *Integration: World-Class Trade Logistics Along the Trans-Caspian Transport Corridor* (Sep 2026): 1 independently confirmed, 0 fabricated, 4 consistent only with the same publisher, 4 partial, 3 conflicting across measurement definitions (corridor volume and transit time circulate publicly in incompatible numbers), 1 not publicly verifiable. Demonstrates the shared-evidence-table practice on a live high-authority corridor publication (`INTERNAL_TECHNICAL_ONLY`, `marketEvidence: NONE`). See the case README for the exact labels.
 
+- [`corridor-quote-check-01/`](corridor-quote-check-01/) — a manual template for checking a carrier or forwarder quote on one Middle Corridor container segment (quote fields, document-trail checklist, carrier questions, comparison sources), with a worked example on the public TITR 2026 tariff tables and the gaps that run exposed. A hypothesis and rehearsal, not a validated product: no quote parser, no demand test, not run on a live quote (`INTERNAL_TECHNICAL_ONLY`, `marketEvidence: NONE`).
+
 ## How to judge an example
 
 A strong example should:

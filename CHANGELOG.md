@@ -4,6 +4,7 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added `examples/corridor-quote-check-01/`: a manual "corridor quote and document check" template (16 quote fields, document-trail checklist from the World Bank 2026 TCTC report, carrier questions, comparison sources) and a worked example on the public TITR 2026 tariff tables (ferry and both Baku feeder tables, opened and read), including the ten gaps that run found in the first draft. Hypothesis and rehearsal only (`INTERNAL_TECHNICAL_ONLY`, `marketEvidence: NONE`): no quote parser, no demand test, no live quote, document list not confirmed with a forwarder.
 - Added `examples/wb-tctc-evidence-review-01/`: a public-source evidence
   review of 14 material claims in the World Bank Group Trans-Caspian
   Transport Corridor report (Sep 2026), as a worked example of the

@@ -4,6 +4,7 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Freshness pass 2026-12-05: `docs/currency-watch.md` catalogue re-dated and five previously never-checked topics (OFAC Russia-related, UK list source, Kazakhstan AML rules, CPC, Trans-Caspian gas) partly re-checked, each entry stating exactly what was and was not checked; the other unverified topics stay unverified. Seven May-2026 examples got a "past its source-guide horizons, not re-verified" notice. No example content was rewritten or re-dated.
 - Added `examples/corridor-quote-check-01/`: a manual "corridor quote and document check" template (16 quote fields, document-trail checklist from the World Bank 2026 TCTC report, carrier questions, comparison sources) and a worked example on the public TITR 2026 tariff tables (ferry and both Baku feeder tables, opened and read), including the ten gaps that run found in the first draft. Hypothesis and rehearsal only (`INTERNAL_TECHNICAL_ONLY`, `marketEvidence: NONE`): no quote parser, no demand test, no live quote, document list not confirmed with a forwarder.
 - Added `examples/wb-tctc-evidence-review-01/`: a public-source evidence
   review of 14 material claims in the World Bank Group Trans-Caspian

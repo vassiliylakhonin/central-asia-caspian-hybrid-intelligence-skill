@@ -2,6 +2,8 @@
 
 > **Evidence mode: `user-provided sources`.**
 >
+> **Freshness status, checked 2026-12-05: past its source-guide horizons.** The sources below were retrieved in May 2026, more than 6 months ago. By `docs/source-guide.md` that is stale by default for sanctions status (30 days), customs and statistics (3 months) and corridor throughput (3 months). The content was **not** re-verified or rewritten; read it as a dated worked example of the method, not as current fact, and re-verify before reuse.
+>
 > **Retrieval date of the user-supplied packet: 2026-05-08.** The packet below was supplied to the skill by the user (illustrated here using real public sources the user retrieved). Within this memo, **only items in the packet may be treated as factual**. Everything else is `Judgment` / `Plausible` / `Unknown`.
 >
 > Human review required; this example is not a compliance determination.

@@ -2,9 +2,9 @@
 
 An **active reminder** of fast-moving topics in the region that any source-backed memo should re-verify against current primary sources before relying on. This is **not** a database of current facts. The skill does not retrieve sources. Treat entries below as the list of *what to check now*, not as confirmed status.
 
-**Topic catalogue reviewed:** 2026-11-09
-**Primary-source status:** verified at check for the EU sanctions-package, FATF/EAG status, Middle Corridor (TITR), A7A5 / Kyrgyz VASP-cleanup, and regional cyber / digital-infrastructure (partly, see its entry) topics, plus the UK list migration documented below; all other topics remain unverified.
-**Previous catalogue review:** 2026-09-30
+**Topic catalogue reviewed:** 2026-12-05
+**Primary-source status:** partially re-checked on 2026-12-05 for OFAC Russia-related actions, the UK Sanctions List source, Kazakhstan AML rulemaking, CPC (secondary only) and Trans-Caspian gas statements (details in each entry); verified at check on 2026-11-09 for the EU sanctions-package, FATF/EAG status, Middle Corridor (TITR), A7A5 / Kyrgyz VASP-cleanup, and regional cyber / digital-infrastructure (partly, see its entry) topics, plus the UK list migration documented below; all other topics remain unverified.
+**Previous catalogue review:** 2026-11-09
 **Staleness rule:** any entry older than **90 days** must be re-verified before use. A stale watch list is worse than no watch list — it looks current while being wrong.
 
 ---
@@ -40,7 +40,7 @@ or other topic in this catalogue has been re-verified.
 - **What to re-verify:** Current SDN status of named counterparties; current CHPI (Common High Priority Items) list scope; any new General Licenses or Determinations affecting Russia or Iran energy / financial sectors.
 - **Where to verify:** OFAC SDN search; OFAC recent actions; State / Treasury joint statements; relevant General Licenses.
 - **Freshness horizon for derived claims:** 30 days, and always at point of operational decision.
-- **Last reviewed:** Not yet verified — topic added 2026-05-15. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial. Read the OFAC Recent Actions page of 2026-11-19 (primary). Current SDN status of named counterparties, CHPI list scope and Iran-related actions were **not** checked; label derived claims `[verify]`.
 
 ### Topic: A7A5 network status and Kyrgyz VASP-sector cleanup
 - **Why it matters:** The A7A5 ruble-stablecoin network (Kyrgyz-issued, designated by the US, UK and EU) largely collapsed over 2026, and Kyrgyzstan is running a public cleanup of its VASP sector (license revocations, compulsory liquidations, account closures, draft screening decree). Memos that still treat Kyrgyzstan as a permissive host — or that treat the network as dead rather than migrated — are both wrong in opposite directions.
@@ -61,7 +61,7 @@ or other topic in this catalogue has been re-verified.
 - **What to re-verify:** Current consolidated list status in each relevant jurisdiction.
 - **Where to verify:** UK Sanctions List; SECO; Japan METI; relevant national lists.
 - **Freshness horizon for derived claims:** 30 days.
-- **Last reviewed:** Not yet verified — topic added 2026-05-15. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial. Confirmed on the gov.uk UK Sanctions List page (primary) that it is the only source for UK designations and that the older OFSI asset-freeze list closed on 2026-01-28. Designation status of any entity, and the CH, JP, CA and AU lists, were **not** checked; label derived claims `[verify]`.
 
 ### Topic: FATF / EAG / MONEYVAL country status
 - **Why it matters:** Greylist / blacklist status affects correspondent banking de-risking, EU AML high-risk third-country listings, and EDD requirements. Status changes via plenary cycles.
@@ -84,7 +84,7 @@ or other topic in this catalogue has been re-verified.
 - **What to re-verify:** Latest National Bank statements for each in-scope country; AML/CFT rule amendments; FX restriction changes.
 - **Where to verify:** National central bank press releases; financial-monitoring agencies; FATF country updates.
 - **Freshness horizon for derived claims:** 6 months.
-- **Last reviewed:** Not yet verified — topic added 2026-05-15. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial, Kazakhstan only. The ARDFM board resolution of 2026-09-07 No. 126 (AML/CFT amendments, gov.kz, primary) exists; its text was not read, and other FX or reporting changes seen in news were not matched to a primary text. Uzbekistan, Kyrgyzstan, Azerbaijan, Turkmenistan and Tajikistan were **not** checked; label derived claims `[verify]`.
 
 ## Corridor and logistics
 
@@ -116,14 +116,14 @@ or other topic in this catalogue has been re-verified.
 - **What to re-verify:** Operator disclosures on throughput, incidents, and capacity; ministry-of-energy announcements; IEA / OPEC context where material.
 - **Where to verify:** CPC, BTC, and operator publications; relevant ministry pages; IEA, OPEC.
 - **Freshness horizon for derived claims:** 3 months for throughput; 6 months for structural changes.
-- **Last reviewed:** Not yet verified — topic added 2026-05-15. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial, secondary sources only. The CPC site (primary) was opened but gave no current throughput figures; November 2026 throughput and weather disruption appear in news reports, not in a primary disclosure. BTC and other Caspian routes were **not** checked; label throughput claims `[verify]` and `[secondary]`.
 
 ### Topic: Caspian gas export developments (Galkynysh, Trans-Caspian discussions)
 - **Why it matters:** Long-running file with periodic activations and stalls. Memos must not present multi-year discussion items as imminent without re-verification.
 - **What to re-verify:** Latest official statements from TM, AZ, EU on Trans-Caspian; project-level announcements.
 - **Where to verify:** Ministry pages; EU Commission energy statements; credible secondary cross-checked against primaries.
 - **Freshness horizon for derived claims:** 6 months.
-- **Last reviewed:** Not yet verified — topic added 2026-05-15. Re-verify against primary sources before deriving claims.
+- **Last reviewed:** 2026-12-05, partial. An official Turkmen oil and gas ministry post of 2026-10-22 (primary) reports BOTAŞ stating a goal of Trans-Caspian gas supply; this is a stated aim, not a project decision. The EEAS release of 2026-11-27 covers the Trans-Caspian Transport Corridor, not the gas pipeline. Azerbaijani and EU positions on the gas pipeline were **not** checked; treat the item as a long-running discussion, not as imminent.
 
 ## Geopolitical and security
 

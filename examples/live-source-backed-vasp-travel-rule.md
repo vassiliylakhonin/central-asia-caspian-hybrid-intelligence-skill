@@ -2,6 +2,8 @@
 
 > **Evidence mode: `live-source-backed`.**
 >
+> **Freshness status, checked 2026-12-05: past its source-guide horizons.** The sources below were retrieved in May 2026, more than 6 months ago. By `docs/source-guide.md` that is stale by default for sanctions status (30 days), customs and statistics (3 months) and corridor throughput (3 months). The content was **not** re-verified or rewritten; read it as a dated worked example of the method, not as current fact, and re-verify before reuse.
+>
 > **Retrieval date: 2026-05-14.** All factual claims below are grounded in publicly retrievable primary or secondary sources cited inline. Sources are time-sensitive — FATF grey-list status, designations, and supervisory guidance change. Re-verify against current authoritative sources before any operational use.
 >
 > Human review required; this example is not a compliance determination.

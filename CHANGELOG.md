@@ -4,6 +4,15 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added `examples/wb-tctc-evidence-review-01/`: a public-source evidence
+  review of 14 material claims in the World Bank Group Trans-Caspian
+  Transport Corridor report (Sep 2026), as a worked example of the
+  shared-evidence-table practice applied to a live high-authority corridor
+  publication. Result: 1 confirmed against an independent primary source,
+  0 fabricated, 4 consistent only with the same publisher, 4 partial,
+  3 conflicting across measurement definitions, 1 not publicly verifiable.
+  Internal technical rehearsal evidence only (`INTERNAL_TECHNICAL_ONLY`,
+  `marketEvidence: NONE`), same honesty labels as `cku-public-shadow-01`.
 - Extended `audit_trade_packet` from a single list of consistency checks to
   per-field verdicts over the critical fields (HS codes, amount, currency,
   dates, named parties, Incoterms), with a worst-of aggregate: one failed

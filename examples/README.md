@@ -61,6 +61,8 @@ Shadow cases are full claim-ledgered deliverables produced with portfolio toolin
 
 - [`cku-public-shadow-01/`](cku-public-shadow-01/) — a DRAFT public-source bankability screen of the China–Kyrgyzstan–Uzbekistan railway JV financing, produced with the corridor-bankability-analyst toolkit: 28-claim source ledger (20 supported, 0 fabricated, 8 conflicting and carried as explicit gaps), internal-agent review and harness report (`INTERNAL_TECHNICAL_ONLY`, `marketEvidence: NONE`). See the case README for the exact labels.
 
+- [`wb-tctc-evidence-review-01/`](wb-tctc-evidence-review-01/) — a public-source evidence review of 14 material claims in the World Bank Group report *Integration: World-Class Trade Logistics Along the Trans-Caspian Transport Corridor* (Sep 2026): 1 independently confirmed, 0 fabricated, 4 consistent only with the same publisher, 4 partial, 3 conflicting across measurement definitions (corridor volume and transit time circulate publicly in incompatible numbers), 1 not publicly verifiable. Demonstrates the shared-evidence-table practice on a live high-authority corridor publication (`INTERNAL_TECHNICAL_ONLY`, `marketEvidence: NONE`). See the case README for the exact labels.
+
 ## How to judge an example
 
 A strong example should:

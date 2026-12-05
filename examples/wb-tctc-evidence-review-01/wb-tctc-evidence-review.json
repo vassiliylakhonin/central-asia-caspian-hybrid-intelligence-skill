@@ -1,0 +1,68 @@
+{
+  "caseId": "wb-tctc-evidence-review-01",
+  "containsNonPublicSources": false,
+  "deliverableType": "published-report-evidence-review",
+  "subjectDocument": {
+    "title": "Integration: World-Class Trade Logistics Along the Trans-Caspian Transport Corridor",
+    "authors": "Blancas, Alam",
+    "publisher": "World Bank Group",
+    "published": "2026-09-28",
+    "doi": "10.1596/978-1-4648-2367-1",
+    "publicPdf": "https://cisp.cachefly.net/assets/articles/attachments/97490_integration__world-class_trade_logistics_along_the_trans-caspian_transport_corridor.pdf",
+    "publicationPage": "https://www.worldbank.org/en/region/eca/publication/world-class-trade-logistics-along-trans-caspian-transport-corridor"
+  },
+  "evidenceClass": "INTERNAL_TECHNICAL_ONLY",
+  "marketEvidence": "NONE",
+  "generatedAt": "2026-12-05T09:30:00Z",
+  "sourceRetrievalDate": "2026-12-05",
+  "protocolMode": "PUBLIC_SOURCE_RETROSPECTIVE",
+  "schemaVersion": "1.0",
+  "status": "REVIEWED",
+  "metrics": {
+    "claimsReviewed": 14,
+    "factualClaims": 13,
+    "recommendations": 1,
+    "confirmed": 1,
+    "consistentSamePublisher": 4,
+    "partial": 4,
+    "conflictingDefinition": 3,
+    "notPubliclyVerifiable": 1,
+    "fabricatedFound": 0,
+    "subjectSelfLabelledOriginalFiguresRespected": true,
+    "reviewerType": "INTERNAL_AGENT"
+  },
+  "statusTaxonomy": [
+    "confirmed",
+    "consistent-same-publisher",
+    "partial",
+    "conflicting-definition",
+    "not-publicly-verifiable",
+    "recommendation"
+  ],
+  "claimStatuses": {
+    "W-01": "consistent-same-publisher",
+    "W-02": "consistent-same-publisher",
+    "W-03": "conflicting-definition",
+    "W-04": "conflicting-definition",
+    "W-05": "consistent-same-publisher",
+    "W-06": "consistent-same-publisher",
+    "W-07": "conflicting-definition",
+    "W-08": "partial",
+    "W-09": "partial",
+    "W-10": "partial",
+    "W-11": "not-publicly-verifiable",
+    "W-12": "confirmed",
+    "W-13": "partial",
+    "W-14": "recommendation"
+  },
+  "headlineFinding": "Of 13 factual claims, 1 independently confirmed as stated; 0 fabricated. Most headline magnitudes rest on modelling that is not public; public sources disagree on basic corridor measurements (2023 volume: 2.8 vs 4.5 vs 8.8 Mt; transit time: 47-50 vs 18-23 days) because they measure different things, which directly supports the report's own TARS single-version-of-the-truth proposal.",
+  "independentSources": [
+    "https://www.worldbank.org/en/news/press-release/2026/09/28/trans-caspian-transport-corridor-investments-spur-growth-and-create-millions-jobs",
+    "https://uncitral.un.org/en/ncdconvention",
+    "https://interfax.com/newsroom/top-stories/98738/",
+    "https://sabr.asia/en/analytics-middle-corridor/",
+    "https://report.az/en/infrastructure/elmir-poladov-transportation-via-middle-corridor-depends-on-capacity-of-caspian-sea",
+    "https://www.linkedin.com/posts/stanislav-akhmedzyanov-ccim-cpm-52117231_middlecorridor-centralasia-kazakhstan-activity-7511331833482240001-f2qo"
+  ],
+  "siblingCase": "cku-public-shadow-01"
+}

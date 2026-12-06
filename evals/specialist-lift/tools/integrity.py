@@ -91,6 +91,41 @@ def check_prepared(run: Path) -> dict:
     return manifest
 
 
+def judge_packets(run: Path, manifest: dict, mapping: dict, outputs: dict[str, str]) -> dict:
+    cases = {}
+    for relative in manifest["input_sha256"]:
+        if Path(relative).parent.as_posix() != "inputs/cases":
+            continue
+        case = load(checked_path(run, relative))
+        if case["id"] in cases:
+            raise ValueError(f"duplicate frozen case: {case['id']}")
+        cases[case["id"]] = case
+
+    prepared = {entry["case_id"] for entry in manifest["cases"]}
+    if set(cases) != prepared or set(mapping) != prepared:
+        raise ValueError("frozen cases and blinding key must match the prepared cases")
+
+    rubric = (run / "inputs/rubric.md").read_text()
+    packets = {}
+    for case_id, case in cases.items():
+        blind = mapping[case_id]
+        if set(blind) != {"output_1", "output_2", "output_3"} or set(blind.values()) != set(CONDITIONS):
+            raise ValueError(f"{case_id}: invalid blinding key")
+        packets[case_id] = {
+            "case_id": case_id,
+            "question": case["question"],
+            "decision_context": case["decision_context"],
+            "outputs": {anonymous: outputs[f"outputs/{case_id}__condition_{condition}.md"]
+                        for anonymous, condition in blind.items()},
+            "rubric": rubric,
+            "score_format": {"output_1": {"S1": {
+                "satisfied": True, "rationale": "Explain criterion match",
+                "evidence": "Verbatim span from this output",
+            }}},
+        }
+    return packets
+
+
 def build_report(run: Path) -> dict:
     manifest = check_prepared(run)
     scores = load(run / "scores.json")
@@ -104,18 +139,24 @@ def build_report(run: Path) -> dict:
     expected_outputs = {f"outputs/{case}__condition_{condition}.md" for case in prepared for condition in CONDITIONS}
     if set(receipts["output_sha256"]) != expected_outputs:
         raise ValueError("output receipts do not cover every case and condition")
+    outputs = {}
     for path, expected in receipts["output_sha256"].items():
         output = checked_path(run, path)
-        if not output.read_text().strip() or digest(output) != expected:
+        text = output.read_text()
+        if not text.strip() or digest(output) != expected:
             raise ValueError(f"output missing, empty or changed after judging: {path}")
+        outputs[path] = text
     if receipts["blinding_sha256"] != digest(run / "blinding-key.json"):
         raise ValueError("blinding key changed after judge export")
+    packets = judge_packets(run, manifest, mapping, outputs)
+    for case, packet in packets.items():
+        path = run / "judge" / f"{case}.json"
+        if not path.is_file() or load(path) != packet:
+            raise ValueError(f"{case}: judge packet missing or differs from frozen inputs and outputs")
     rows = []
     for entry in manifest["cases"]:
         case = entry["case_id"]
         blind = mapping[case]
-        if set(blind) != {"output_1", "output_2", "output_3"} or set(blind.values()) != set(CONDITIONS):
-            raise ValueError("invalid blinding key")
         judged = scores["cases"][case]
         if set(judged) != set(blind):
             raise ValueError(f"{case}: scores must use anonymous output identifiers")
@@ -125,7 +166,7 @@ def build_report(run: Path) -> dict:
             items = judged[anonymous]
             if not isinstance(items, dict) or set(items) != set(manifest["rubric_items"]):
                 raise ValueError(f"{case}: score every rubric item; numeric totals are not accepted")
-            output = (run / f"outputs/{case}__condition_{condition}.md").read_text()
+            output = packets[case]["outputs"][anonymous]
             for item in items.values():
                 if not isinstance(item, dict) or type(item.get("satisfied")) not in (bool, type(None)):
                     raise ValueError("item satisfied must be true, false, or null (not applicable)")

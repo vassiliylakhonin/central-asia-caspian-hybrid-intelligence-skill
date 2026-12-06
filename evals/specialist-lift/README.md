@@ -42,7 +42,11 @@ python evals/specialist-lift/tools/lift_eval.py judge NEW_RUN_ID
 Commit the output receipts before judging. Send **only `judge/`** to the judge;
 keep the manifest, model identities, and blinding key outside its context. Text
 style may reveal an arm despite label removal; disclose that limitation. Export
-refuses missing/empty outputs and freezes their hashes.
+refuses missing or empty outputs and freezes their hashes. Each packet contains
+the frozen question and decision context seen by all three conditions, alongside
+the anonymous outputs and rubric. Use the question and decision context to judge
+item applicability across all three answers. Keep control labels and case design
+notes outside the judge's context.
 
 Write `scores.json` with every case, anonymous output and rubric item:
 
@@ -62,7 +66,10 @@ python evals/specialist-lift/tools/validate_lift.py
 ```
 
 The report calculates item totals, applicable denominators, raw and normalized
-C-minus-B differences. Validation recomputes it from scores and output receipts.
+C-minus-B differences. Scoring and report validation also reconstruct the judge
+packets from the frozen case snapshots, rubric, and outputs and require them to
+match the exported packets. An older export lacking question and decision
+context needs a fresh run before scoring.
 Read controls before measured cases and publish null/negative results. A small
 null result does not establish equivalence or justify retiring a skill; distinguish
 underpowered measurement, loading defects, and substantive redundancy.

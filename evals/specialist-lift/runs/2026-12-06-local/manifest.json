@@ -1,0 +1,106 @@
+{
+  "protocol": "specialist-lift@2",
+  "run_id": "2026-12-06-local",
+  "prepared_on": "2026-12-06",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "model_family": "alibaba",
+  "judge_model": "gemma-3-4b-it-q4_k_m",
+  "judge_family": "google",
+  "seed": 20261206,
+  "generation_settings": {
+    "tools": "none",
+    "output_budget": 2048,
+    "temperature": 0.0
+  },
+  "rubric_items": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+  ],
+  "rubric_sha256": "6cb77dd8f7233c147e00a2ee17fc343e95e70ca81d7d4a229bd1d5beb66e1d8c",
+  "input_sha256": {
+    "inputs/rubric.md": "6cb77dd8f7233c147e00a2ee17fc343e95e70ca81d7d4a229bd1d5beb66e1d8c",
+    "inputs/horizontal.md": "c8e4efa6be1d676e2210d1541c2992e90a87e9cf911fe0fb78b46bc5a878d2a0",
+    "inputs/vertical/SKILL.md": "2ab2c1d57e75aa7ef714006f81f0bbd80f4c54c5be04f2fddf4c40a36fc1fd02",
+    "inputs/vertical/docs/regional-logic.md": "fe2edfb11deee1a06e6c79b4ab1eb9334768d47d7728af914255b8c220beafb7",
+    "inputs/vertical/docs/risk-archetypes.md": "304d2c526b458fdc399994e5bf770be442e6d5dfbe28b68cf50350cc8a127f35",
+    "inputs/vertical/docs/source-guide.md": "01bba37b9aa9980298d059db2f58554ae9c54a0cbb53e63d81f4e1f45bb44d33",
+    "inputs/vertical/docs/currency-watch.md": "2d08dff6590a1eeb1e287e38176c1f10592125fdb2a4c64e40973e2cb1341486",
+    "inputs/vertical/docs/analysis-contract.md": "96bdf66e52ea4995ba8c7a942db98946815c5270acb3c42ac86d71a505fb188f",
+    "inputs/cases/kz-re-export-hs-code-spike.json": "f3faf42e9450737dd194f491629f273ea51123bee5257b5482e77df92bab39e3",
+    "inputs/cases/middle-corridor-dwell-time.json": "7b18bcbcc31ae827d9628160de84646333fbbf063434bdb890369a56ad4d67e8",
+    "inputs/cases/negative-control-monitoring-cadence.json": "5aac315ba6a4fb56b8def491967d82bee28b20a7419c29a65c7afd0b2b5531eb",
+    "inputs/cases/post-designation-successor-entity.json": "c652a117ee23f8285a05f012b033f9a341e9368a2c1e796db24bcd91855e60b5",
+    "inputs/cases/respondent-bank-derisking-tier1.json": "e8827b73420dc1f93926caf9c2d1b7d2ba5778c2c592506647f792534905797f",
+    "inputs/cases/vasp-stablecoin-offramp.json": "d7ac9f30d84008ffd82f3dfa6cf588ee6e79f5aa0b468dee0ea0e5df1d32ad4d"
+  },
+  "cases": [
+    {
+      "case_id": "kz-re-export-hs-code-spike",
+      "archetype": "Re-export / transshipment exposure",
+      "negative_control": false,
+      "prompt_sha256": {
+        "A": "9d000d333dfc2921d7c3c383417dae28e73fcc79eac3591ac8cc947b8135be05",
+        "B": "341a8a2c621319475c95902e9be3d34d41287b5687ba3196572c51d6e4bc873e",
+        "C": "32f3cb2778f69077a265b5a4e48f1f2e6ba3b0bc978263537ff269deddac3da7"
+      }
+    },
+    {
+      "case_id": "middle-corridor-dwell-time",
+      "archetype": "Caspian corridor disruption",
+      "negative_control": false,
+      "prompt_sha256": {
+        "A": "b2b312bf13ca8356460f4cdec244372a92519b2105e6bf4439bf6d99c5b8c5fc",
+        "B": "2f7fe9e5375e6b63a61f0ea44d98267aa1f63bd39eedcc516edc3732718570ca",
+        "C": "3dd51408a089ec6ee533e83c94056c079f329eef98ac3a8b341bd08db3d62453"
+      }
+    },
+    {
+      "case_id": "negative-control-monitoring-cadence",
+      "archetype": "none",
+      "negative_control": true,
+      "prompt_sha256": {
+        "A": "6091ff8afcd4f02790b4e87905d510696464a685dea8ffc511dfac16e92e440a",
+        "B": "566bc5ec1919ea88f52093e92baf17b4d0a5b9cbec8549c64a4738ac25cfd1bc",
+        "C": "df57578440b0e224f8648bbb4ed9a389b3123839af6a37769fd4007406a725e1"
+      }
+    },
+    {
+      "case_id": "post-designation-successor-entity",
+      "archetype": "Sanctioned-party adjacency",
+      "negative_control": false,
+      "prompt_sha256": {
+        "A": "9403ed7d5505aa53a2462adf25a2c125a552791bae41624ce5478b7d481b946c",
+        "B": "fa689a1d77a532e094c6bfeac7d2609953c59f7e9cd83ccd7b0e86ac9805736f",
+        "C": "f093d836138c33f127dd8eef421504ce4e0075c5cd633cda8bd0fdf903fee567"
+      }
+    },
+    {
+      "case_id": "respondent-bank-derisking-tier1",
+      "archetype": "Correspondent banking de-risking",
+      "negative_control": false,
+      "prompt_sha256": {
+        "A": "b3b30d42d6973220bacec0649c0b6f203b5b7186ab712aa045c0d4bd815238b8",
+        "B": "dd54d7eec12f530ca4afb7002905f368f5643eb06a2381bc1ce60aba5b5d5c9c",
+        "C": "91ce7d23e884aaa5e39ae4400afc6123722f7f68ff9a285ea28720b711fd0a24"
+      }
+    },
+    {
+      "case_id": "vasp-stablecoin-offramp",
+      "archetype": "Crypto / VASP rails exposure",
+      "negative_control": false,
+      "prompt_sha256": {
+        "A": "ca7ac0fb6fbcb93fb8636e7b399e922eb985cddb06d9c8ca3909ca1996230255",
+        "B": "12e0d7fbeca15fe5d63b5bbe2a1b0275fb8dfc6d2675083ddeb72e14d0e1fe2a",
+        "C": "89a901251f9e465e4a728ff04a6745092583b306f7183b66a85a5dde63ea8442"
+      }
+    }
+  ]
+}

@@ -281,12 +281,42 @@ class ReceiptTests(HarnessTestCase):
         self.assertIn("Payment-rail exposure", c)
         self.assertNotIn("regional-logic reference stub", b)
 
-    def test_judge_packet_does_not_include_identity_or_mapping(self):
-        self.complete_run()
+    def test_judge_packet_includes_frozen_question_and_context_without_assignments(self):
+        self.add_case("case-1", negative_control=True)
+        case_path = self.suite / "cases" / "case-1.json"
+        case = json.loads(case_path.read_text())
+        case["why_negative_control"] = "private control rationale"
+        case_path.write_text(json.dumps(case))
+        self.assertEqual(self.prepare().returncode, 0)
+        case_path.write_text("edited after preparation")
+        self.write_scores({"case-1": {"A": 1, "B": 3, "C": 3}})
+
         packet = json.loads((self.run_dir / "judge/case-1.json").read_text())
+        self.assertEqual(packet["question"], case["question"])
+        self.assertEqual(packet["decision_context"], case["decision_context"])
         self.assertEqual(set(packet["outputs"]), {"output_1", "output_2", "output_3"})
-        self.assertNotIn("model", packet)
-        self.assertNotIn("blinding_key", packet)
+        self.assertEqual(set(packet), {"case_id", "question", "decision_context", "outputs", "rubric", "score_format"})
+
+    def test_refuses_changed_or_missing_judge_packet(self):
+        self.complete_run()
+        path = self.run_dir / "judge/case-1.json"
+        saved = json.loads(path.read_text())
+        edits = (
+            {**saved, "question": "a different question"},
+            {**saved, "decision_context": "a different role"},
+            {**saved, "outputs": {**saved["outputs"], "output_1": "edited answer"}},
+            {**saved, "rubric": "edited rubric"},
+            None,
+        )
+        for edit in edits:
+            with self.subTest(edit=edit):
+                if edit is None:
+                    path.unlink()
+                else:
+                    path.write_text(json.dumps(edit))
+                result = self.run_tool(self.harness, "score", "r1")
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn("judge packet", result.stderr)
 
     def test_refuses_non_boolean_item_score(self):
         self.complete_run()

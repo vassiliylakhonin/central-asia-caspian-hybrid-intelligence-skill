@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from integrity import (CONDITIONS, PROTOCOL, REFERENCES, build_report, check_prepared,
-                       digest, families, item_ids, load, slug, write)
+                       digest, families, item_ids, judge_packets, load, slug, write)
 
 SUITE = Path(__file__).resolve().parent.parent
 ROOT = SUITE.parents[1]
@@ -80,22 +80,21 @@ def export_judge(args):
     if (run / 'judge-receipt.json').exists():
         raise ValueError('judge export is frozen; use a new run rather than replace it')
     mapping = load(run / 'blinding-key.json')
-    hashes, packets = {}, {}
+    hashes, outputs = {}, {}
     for entry in manifest['cases']:
         case_id = entry['case_id']
-        packets[case_id] = {}
-        for anonymous, condition in mapping[case_id].items():
-            path = run / 'outputs' / f'{case_id}__condition_{condition}.md'
-            if not path.is_file() or not path.read_text().strip():
+        for condition in CONDITIONS:
+            relative = f'outputs/{case_id}__condition_{condition}.md'
+            path = run / relative
+            if not path.is_file():
                 raise ValueError(f'missing or empty output: {path.name}')
-            hashes[path.relative_to(run).as_posix()] = digest(path)
-            packets[case_id][anonymous] = path.read_text()
-    # The judge receives only judge/; no model IDs, conditions, manifest or blinding key.
-    for case, outputs in packets.items():
-        write(run / 'judge' / f'{case}.json', {'case_id': case, 'outputs': outputs,
-              'rubric': (run / 'inputs/rubric.md').read_text(), 'score_format':
-              {'output_1': {'S1': {'satisfied': True, 'rationale': 'Explain criterion match',
-                                    'evidence': 'Verbatim span from this output'}}}})
+            text = path.read_text()
+            if not text.strip():
+                raise ValueError(f'missing or empty output: {path.name}')
+            hashes[relative] = digest(path)
+            outputs[relative] = text
+    for case, packet in judge_packets(run, manifest, mapping, outputs).items():
+        write(run / 'judge' / f'{case}.json', packet)
     write(run / 'judge-receipt.json', {'manifest_sha256': digest(run / 'manifest.json'),
           'blinding_sha256': digest(run / 'blinding-key.json'), 'output_sha256': hashes})
     print('blind judge packets exported; commit receipts before judging')

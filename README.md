@@ -149,7 +149,7 @@ The skill is a structured reasoning and evidence-handling layer. The actual deci
 
 ## Validation and limits
 
-The repository has cleared its documented Bar 2 requirements. The [first blind specialist-lift pilot](evals/specialist-lift/runs/2026-12-06-local/README.md) archived all 18 answers and exposed evidence and applicability errors in the judge. Substantive regional reasoning lift remains unproven.
+The repository has cleared its documented Bar 2 requirements. The [first blind specialist-lift pilot](evals/specialist-lift/runs/2026-12-06-local/README.md) archived all 18 answers and exposed evidence and applicability errors in the judge. The [revised judge failed its calibration screen](evals/specialist-lift/grading-gate/README.md), so substantive regional reasoning lift remains undetermined.
 
 On a [separate fixed-choice screen](evals/specialist-lift/structured-transfer/README.md), GTTA and GTTA with regional excerpts each got 6 of 10 regional choices right. The [synthetic judge calibration](evals/specialist-lift/judge-calibration/README.md) explains why this screen uses exact answer keys.
 

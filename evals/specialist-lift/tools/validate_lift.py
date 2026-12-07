@@ -134,6 +134,7 @@ def check_runs() -> None:
 def check_followup_reports() -> None:
     for name, script, input_path in (
         ("judge-calibration", "calibrate.py", "responses.jsonl"),
+        ("grading-gate", "replay.py", "responses.jsonl"),
         ("structured-transfer", "score.py", "responses.jsonl"),
         ("routed-context", "score.py", "."),
         ("route-selection", "score.py", "."),

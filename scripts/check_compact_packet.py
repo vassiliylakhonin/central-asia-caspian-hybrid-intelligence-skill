@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 import json
 import re
 import sys
@@ -21,6 +22,10 @@ ISSUES = {
     "request": "Specify the missing record type, the fields needed, and the period or scope.",
     "request_reference": "Describe the record still needed without assigning it a source ID.",
     "existing_record": "Request a distinct record or a different period or scope from the material already supplied.",
+    "document_status": "Request a record that establishes the required status for the named entity.",
+    "document_date": "Request a dated record that establishes when the status applied and was available by the decision date.",
+    "document_comparison": "Request a comparable pair with the same measure, unit, scope and period.",
+    "document_source": "Cite the dated status record or both comparable records used for the document check.",
 }
 
 
@@ -75,6 +80,71 @@ def request_issues(request: object, sources: dict, required: bool) -> list[str]:
     return issues
 
 
+def valid_document_check(check: object, sources: dict) -> bool:
+    if check is None:
+        return True
+    if not isinstance(check, dict) or check.get("kind") not in ("status_at_date", "comparison"):
+        return False
+    rows = check.get("rows")
+    if not isinstance(rows, list) or not all(
+        isinstance(row, dict) and nonempty(row.get("source_id")) and row["source_id"] in sources
+        for row in rows
+    ):
+        return False
+    source_ids = [row["source_id"] for row in rows]
+    return len(source_ids) == len(set(source_ids))
+
+
+def iso_date(value: object) -> date | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed if parsed.isoformat() == value else None
+
+
+def status_check(check: dict, cited: set[str]) -> str | None:
+    entity, expected = check.get("entity"), check.get("required_status")
+    if not nonempty(entity) or not nonempty(expected):
+        return "document_status"
+    cutoff = iso_date(check.get("decision_date"))
+    if cutoff is None:
+        return "document_date"
+    applicable = [row for row in check["rows"] if nonempty(row.get("entity"))
+                  and normalized(row["entity"]) == normalized(entity)]
+    if not applicable or any(not nonempty(row.get("status")) for row in applicable):
+        return "document_status"
+
+    eligible = []
+    for row in applicable:
+        status_on = iso_date(row.get("status_on"))
+        available_on = iso_date(row.get("available_on"))
+        if status_on is None or available_on is None:
+            return "document_date"
+        if max(status_on, available_on) <= cutoff:
+            eligible.append((status_on, row))
+    if not eligible:
+        return "document_date"
+    latest_date = max(day for day, _ in eligible)
+    latest = [row for day, row in eligible if day == latest_date]
+    if any(normalized(row["status"]) != normalized(expected) for row in latest):
+        return "document_status"
+    return None if any(row["source_id"] in cited for row in latest) else "document_source"
+
+
+def comparison_check(check: dict, cited: set[str]) -> str | None:
+    rows = check["rows"]
+    dimensions = ("measure", "unit", "scope", "period")
+    if len(rows) != 2 or any(not nonempty(row.get(field)) for row in rows for field in dimensions):
+        return "document_comparison"
+    left, right = rows
+    if any(normalized(left[field]) != normalized(right[field]) for field in dimensions):
+        return "document_comparison"
+    return None if {left["source_id"], right["source_id"]} <= cited else "document_source"
+
+
 def result(candidate: dict | None, issues: list[str], conflicts: list | None = None) -> dict:
     return {"release": "REVIEW" if issues else "PASS",
             "issues": [{"code": code, "request": ISSUES[code]} for code in dict.fromkeys(issues)],
@@ -86,6 +156,9 @@ def check_response(packet: object, candidate: object) -> dict:
     """Return PASS with the response or REVIEW with a concrete verification request."""
     sources = packet_sources(packet)
     if sources is None:
+        return result(None, ["packet"])
+    document_check = packet.get("document_check")
+    if not valid_document_check(document_check, sources):
         return result(None, ["packet"])
     conflicts = packet.get("conflicts", [])
     if not isinstance(conflicts, list) or any(
@@ -123,6 +196,11 @@ def check_response(packet: object, candidate: object) -> dict:
     if ((status == "CONFLICT" and len(cited) < 2) or
             (conflicts and (status != "CONFLICT" or any(set(pair) - cited for pair in conflicts)))):
         issues.append("conflict")
+    if status == "SUPPORTED" and document_check is not None:
+        check = status_check if document_check["kind"] == "status_at_date" else comparison_check
+        issue = check(document_check, cited)
+        if issue is not None:
+            issues.append(issue)
     issues.extend(request_issues(candidate["requested_record"], sources, required=status != "SUPPORTED"))
     return result(candidate, issues, conflicts)
 

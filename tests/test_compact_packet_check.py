@@ -83,3 +83,95 @@ class CompactPacketCheckTests(unittest.TestCase):
                                  input=json.dumps({"packet": self.packet, "candidate": self.answer}))
         self.assertEqual(json.loads(checked.stdout)["release"], "REVIEW")
         self.assertNotIn("src-invented", checked.stdout)
+
+
+class TypedDocumentChecksTests(unittest.TestCase):
+    def setUp(self):
+        self.packet = {"evidence_mode": "illustrative source packet", "sources": [
+            {"source_id": "src-first", "text": "First fictional document."},
+            {"source_id": "src-second", "text": "Second fictional document."},
+        ]}
+        self.answer = {"status": "SUPPORTED", "mechanism": "Fictional claim.",
+                       "evidence_mode": self.packet["evidence_mode"], "citations": [
+                           {"source_id": source["source_id"], "quote": source["text"]}
+                           for source in self.packet["sources"]],
+                       "requested_record": None}
+
+    def status_check(self):
+        row = {"source_id": "src-first", "entity": "warehouse A", "status": "completed",
+               "status_on": "2026-07-10", "available_on": "2026-07-12"}
+        check = {"kind": "status_at_date", "entity": "warehouse A", "required_status": "completed",
+                 "decision_date": "2026-07-12", "rows": [row]}
+        self.packet["document_check"] = check
+        return check, row
+
+    def compare(self):
+        row = {"source_id": "src-first", "measure": "released wagons", "unit": "wagons",
+               "scope": "outbound berth A", "period": "2026 Q2"}
+        other = {**row, "source_id": "src-second"}
+        self.packet["document_check"] = {"kind": "comparison", "rows": [row, other]}
+        return other
+
+    def assert_review(self, code):
+        result = check_response(self.packet, self.answer)
+        self.assertEqual(result["release"], "REVIEW")
+        self.assertIsNone(result["answer"])
+        self.assertIn(code, {issue["code"] for issue in result["issues"]})
+
+    def test_effect_and_availability_on_the_decision_day_are_in_scope(self):
+        _, row = self.status_check()
+        row["status_on"] = "2026-07-12"
+        self.assertEqual(check_response(self.packet, self.answer)["release"], "PASS")
+
+    def test_submitted_is_not_completed(self):
+        _, row = self.status_check()
+        row["status"] = "submitted"
+        self.assert_review("document_status")
+
+    def test_future_effect_and_late_availability_each_hold(self):
+        for field in ("status_on", "available_on"):
+            with self.subTest(field=field):
+                _, row = self.status_check()
+                row[field] = "2026-07-13"
+                self.assert_review("document_date")
+
+    def test_latest_status_cannot_be_overridden_by_citing_an_old_record(self):
+        check, row = self.status_check()
+        check["rows"].append({**row, "source_id": "src-second", "status": "revoked",
+                              "status_on": "2026-07-11"})
+        self.answer["citations"].pop()
+        self.assert_review("document_status")
+
+    def test_latest_support_requires_a_citation(self):
+        self.status_check()
+        self.answer["citations"].pop(0)
+        self.assert_review("document_source")
+
+    def test_missing_date_requires_evidence_but_allows_a_missing_record_answer(self):
+        _, row = self.status_check()
+        row.pop("available_on")
+        self.assert_review("document_date")
+        self.answer.update(status="NEEDS_RECORD", requested_record={
+            "record_type": "dated status notice", "required_fields": ["date of availability"],
+            "period_or_scope": "by 12 July for warehouse A",
+        })
+        self.assertEqual(check_response(self.packet, self.answer)["release"], "PASS")
+
+    def test_matching_measure_dimensions_require_both_citations(self):
+        row = self.compare()
+        row["unit"] = " WAGONS "
+        self.assertEqual(check_response(self.packet, self.answer)["release"], "PASS")
+        self.answer["citations"].pop()
+        self.assert_review("document_source")
+
+    def test_each_incompatible_dimension_holds(self):
+        for field in ("measure", "unit", "scope", "period"):
+            with self.subTest(field=field):
+                row = self.compare()
+                row[field] = "different"
+                self.assert_review("document_comparison")
+
+    def test_unregistered_metadata_row_holds(self):
+        _, row = self.status_check()
+        row["source_id"] = "src-unknown"
+        self.assert_review("packet")

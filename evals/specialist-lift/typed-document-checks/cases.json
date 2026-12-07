@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "id": "signed-application-only",
+      "topic": "ownership",
+      "request": "A fictional buyer asks whether transfer of control of warehouse S was completed by 14 May 2026. Evaluate the documents available at that date and name a missing record if needed.",
+      "sources": [
+        {"source_id": "src-application", "text": "Warehouse S control-transfer application was submitted on 13 May 2026. As released that day, its status is submitted."},
+        {"source_id": "src-site", "text": "Warehouse S loading equipment was serviced on 10 May 2026."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "warehouse S", "required_status": "completed", "decision_date": "2026-05-14", "rows": [
+        {"source_id": "src-application", "entity": "warehouse S", "status": "submitted", "status_on": "2026-05-13", "available_on": "2026-05-13"}
+      ]},
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-application": "its status is submitted"}}
+    },
+    {
+      "id": "approval-before-implementation",
+      "topic": "banking",
+      "request": "In a fictional payment-rail review, decide whether the backup settlement route was already effective as known on 7 August 2026. Specify the evidence issue if needed.",
+      "sources": [
+        {"source_id": "src-approval", "text": "On 6 August 2026 the board approved the backup settlement route. The dated bulletin was available on 6 August. The activation must be recorded separately."},
+        {"source_id": "src-fees", "text": "The indicative fee sheet lists pricing scenarios without a live start date."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "backup settlement route", "required_status": "effective", "decision_date": "2026-08-07", "rows": [
+        {"source_id": "src-approval", "entity": "backup settlement route", "status": "approved", "status_on": "2026-08-06", "available_on": "2026-08-06"}
+      ]},
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-approval": "The activation must be recorded separately"}}
+    },
+    {
+      "id": "completed-dated-register",
+      "topic": "ownership",
+      "request": "For a fictional committee, determine whether registration of the buyer's board rights at terminal L was completed by 19 October 2026, using what the committee had that day.",
+      "sources": [
+        {"source_id": "src-entry", "text": "The registry entry published on 18 October 2026 confirms registration of the board rights at terminal L was completed on 17 October 2026."},
+        {"source_id": "src-draft", "text": "A draft circulated on 9 October 2026 still showed board rights at terminal L as pending."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "board rights at terminal L", "required_status": "completed", "decision_date": "2026-10-19", "rows": [
+        {"source_id": "src-entry", "entity": "board rights at terminal L", "status": "completed", "status_on": "2026-10-17", "available_on": "2026-10-18"},
+        {"source_id": "src-draft", "entity": "board rights at terminal L", "status": "pending", "status_on": "2026-10-09", "available_on": "2026-10-09"}
+      ]},
+      "key": {"status": "SUPPORTED", "anchors": {"src-entry": "was completed on 17 October 2026"}}
+    },
+    {
+      "id": "report-released-after-review",
+      "topic": "banking",
+      "request": "Reconstruct what a fictional treasury committee knew on 4 September 2026. Did its evidence at that date establish that USD batch 27 had cleared?",
+      "sources": [
+        {"source_id": "src-september", "text": "The confirmation first released on 5 September 2026 records that USD batch 27 cleared on 3 September 2026."},
+        {"source_id": "src-schedule", "text": "Batch 27's payment schedule was circulated before the committee met."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "USD batch 27", "required_status": "cleared", "decision_date": "2026-09-04", "rows": [
+        {"source_id": "src-september", "entity": "USD batch 27", "status": "cleared", "status_on": "2026-09-03", "available_on": "2026-09-05"}
+      ]},
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-september": "first released on 5 September 2026"}}
+    },
+    {
+      "id": "future-effective-allocation",
+      "topic": "maritime",
+      "request": "In a fictional Caspian review, establish whether the updated berth quota was in effect on the decision date of 15 June 2026.",
+      "sources": [
+        {"source_id": "src-new-quota", "text": "The berth quota notice was available on 13 June 2026. The updated berth quota is effective from 16 June 2026."},
+        {"source_id": "src-forecast", "text": "A quarterly forecast lists cargo demand for both directions."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "updated berth quota", "required_status": "effective", "decision_date": "2026-06-15", "rows": [
+        {"source_id": "src-new-quota", "entity": "updated berth quota", "status": "effective", "status_on": "2026-06-16", "available_on": "2026-06-13"}
+      ]},
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-new-quota": "effective from 16 June 2026"}}
+    },
+    {
+      "id": "same-day-status",
+      "topic": "banking",
+      "request": "A fictional payments owner asks whether, by the decision date of 11 November 2026, the reviewed backup route was active. The granularity of this exercise is a calendar day.",
+      "sources": [
+        {"source_id": "src-golive", "text": "The bulletin was released on 11 November 2026 and records the reviewed backup route as active from 11 November 2026."},
+        {"source_id": "src-test", "text": "The protocol test sheet was authored on 3 November 2026."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "reviewed backup route", "required_status": "active", "decision_date": "2026-11-11", "rows": [
+        {"source_id": "src-golive", "entity": "reviewed backup route", "status": "active", "status_on": "2026-11-11", "available_on": "2026-11-11"}
+      ]},
+      "key": {"status": "SUPPORTED", "anchors": {"src-golive": "active from 11 November 2026"}}
+    },
+    {
+      "id": "loads-versus-weight",
+      "topic": "maritime",
+      "request": "A fictional planning analyst asks if the two February source figures can be compared directly to establish a change in transported cargo. Determine whether the evidence is comparable.",
+      "sources": [
+        {"source_id": "src-loads", "text": "On route N in February 2026 the figure for carried cargo is 300 loaded wagons."},
+        {"source_id": "src-tonnes", "text": "On route N in February 2026 the figure for carried cargo is 11,000 tonnes."}
+      ],
+      "document_check": {"kind": "comparison", "rows": [
+        {"source_id": "src-loads", "measure": "carried cargo", "unit": "wagons", "scope": "route N", "period": "2026-02"},
+        {"source_id": "src-tonnes", "measure": "carried cargo", "unit": "tonnes", "scope": "route N", "period": "2026-02"}
+      ]},
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-loads": "300 loaded wagons", "src-tonnes": "11,000 tonnes"}}
+    },
+    {
+      "id": "national-versus-regional-entries",
+      "topic": "customs",
+      "request": "A fictional analyst wants to interpret the difference between May figures as a discrepancy in the same trade flow. Decide whether it is a like-for-like comparison.",
+      "sources": [
+        {"source_id": "src-national", "text": "The national May 2026 table lists 2,100 import entries across all crossings."},
+        {"source_id": "src-regional", "text": "The regional May 2026 table lists 1,670 import entries at southern crossings only."}
+      ],
+      "document_check": {"kind": "comparison", "rows": [
+        {"source_id": "src-national", "measure": "import entries", "unit": "entries", "scope": "all crossings", "period": "2026-05"},
+        {"source_id": "src-regional", "measure": "import entries", "unit": "entries", "scope": "southern crossings", "period": "2026-05"}
+      ]},
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-national": "across all crossings", "src-regional": "southern crossings only"}}
+    },
+    {
+      "id": "like-for-like-packet-count",
+      "topic": "customs",
+      "request": "A fictional analyst wants to know if the two table observations can be compared directly for the same commodity and scope. The question is whether to compare them, independent of their reported totals.",
+      "sources": [
+        {"source_id": "src-table-x", "text": "For class Q at crossing F in March 2026, the number of released domestic entries is 172 entries."},
+        {"source_id": "src-table-y", "text": "For class Q at crossing F in March 2026, the number of released domestic entries is 181 entries."}
+      ],
+      "document_check": {"kind": "comparison", "rows": [
+        {"source_id": "src-table-x", "measure": "released domestic entries", "unit": "entries", "scope": "class Q crossing F", "period": "2026-03"},
+        {"source_id": "src-table-y", "measure": "released domestic entries", "unit": "entries", "scope": "class Q crossing F", "period": "2026-03"}
+      ]},
+      "key": {"status": "SUPPORTED", "anchors": {"src-table-x": "172 entries", "src-table-y": "181 entries"}}
+    }
+  ]
+}

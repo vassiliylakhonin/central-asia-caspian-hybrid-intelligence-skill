@@ -24,6 +24,54 @@
         "unit"
       ]
     },
+    "jun-freight": {
+      "status": "SUPPORTED",
+      "reason": null,
+      "different_fields": [],
+      "workbook_in_html_scale": "462.66356",
+      "rounded_to_html_precision": "462.7",
+      "agrees_at_html_precision": true
+    },
+    "jun-turnover": {
+      "status": "SUPPORTED",
+      "reason": null,
+      "different_fields": [],
+      "workbook_in_html_scale": "255.81702",
+      "rounded_to_html_precision": "255.8",
+      "agrees_at_html_precision": true
+    },
+    "jun-different-measure": {
+      "status": "NEEDS_RECORD",
+      "reason": "document_comparison",
+      "different_fields": [
+        "measure",
+        "unit"
+      ]
+    },
+    "sep-freight": {
+      "status": "SUPPORTED",
+      "reason": null,
+      "different_fields": [],
+      "workbook_in_html_scale": "712.08084",
+      "rounded_to_html_precision": "712.1",
+      "agrees_at_html_precision": true
+    },
+    "sep-turnover": {
+      "status": "SUPPORTED",
+      "reason": null,
+      "different_fields": [],
+      "workbook_in_html_scale": "385.87631",
+      "rounded_to_html_precision": "385.9",
+      "agrees_at_html_precision": true
+    },
+    "sep-different-measure": {
+      "status": "NEEDS_RECORD",
+      "reason": "document_comparison",
+      "different_fields": [
+        "measure",
+        "unit"
+      ]
+    },
     "oct-freight": {
       "status": "SUPPORTED",
       "reason": null,
@@ -49,6 +97,13 @@
       ]
     },
     "different-period": {
+      "status": "NEEDS_RECORD",
+      "reason": "document_comparison",
+      "different_fields": [
+        "period"
+      ]
+    },
+    "jun-sep-different-period": {
       "status": "NEEDS_RECORD",
       "reason": "document_comparison",
       "different_fields": [

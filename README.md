@@ -165,7 +165,7 @@ With caller-verified document fields, it also checks status by a cutoff date and
 
 For a narrow question with verified annotations, [decide from the packet before generation](docs/compact-packet-check.md#decide-before-composing-an-answer). The decision-first path matched all ten new scripted probes and removed three unnecessary record requests in the [replay of archived Qwen replies](evals/specialist-lift/document-first/README.md).
 
-The [Kazakhstan BNS transport replay](evals/specialist-lift/bns-transport/README.md) extracts fields from official HTML releases and their workbooks, reconciles four values at the published precision, and blocks comparisons across incompatible units or reporting periods. It records the October layout changes found during transfer.
+The [Kazakhstan BNS transport replay](evals/specialist-lift/bns-transport/README.md) extracts fields from official HTML releases and their workbooks, reconciles eight values at the published precision, and blocks comparisons across incompatible units or reporting periods. The frozen reader passed the June release after the October and September compatibility fixes.
 
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 

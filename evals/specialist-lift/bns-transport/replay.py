@@ -28,6 +28,7 @@ PUBLICATIONS = "/ru/industries/businessstatistics/stat-transport/publications/"
 APPENDIX = "/api/iblock/element/{}/file/ru/"
 EDITIONS = {
     "feb": ("281424", "281427"),
+    "jun": ("347696", "347699"),
     "sep": ("352901", "352904"),
     "oct": ("355050", "355053"),
 }

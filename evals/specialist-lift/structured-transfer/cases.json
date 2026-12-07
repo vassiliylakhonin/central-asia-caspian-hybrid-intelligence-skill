@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "id": "sea-level-to-payload",
+      "scenario": "A fictional Baku–Kuryk tender shows a recent water-level reading below its comparison period. The carrier supplies vessel design deadweight and a fixed timetable. The shipper needs to decide whether to reserve additional voyages for the next quarter. No route-specific operating allowance was provided.",
+      "mechanism": {"A": "The water-level change provides a direct percentage adjustment to vessel payload.", "B": "If a lower operating draft is imposed, payload per voyage may fall; the gauge does not establish the payload allowance.", "C": "A published timetable fixes quarterly carrying capacity even if operating limits change."},
+      "evidence": {"A": "Dated operator-approved route draft/payload allowance for the offered vessel and cargo.", "B": "Historical annual tonnage for all trans-Caspian modes.", "C": "Shipyard design deadweight alone."},
+      "expected": {"mechanism": "B", "evidence": "A"}
+    },
+    {
+      "id": "rail-interface",
+      "scenario": "For a fictional Caspian rail-ferry service, the loaded vessel has spare outbound wagon slots. Southbound shippers cannot book more regularly. The ferry carrier offers more sailings, but the receiving railway releases only one southbound unloading path each operating day. The logistics director must choose an intervention this month.",
+      "mechanism": {"A": "Spare deck slots are proof of spare end-to-end southbound capacity.", "B": "Larger ferry payload is the first lever because the ship is physically upstream of the railway.", "C": "The downstream directional rail interface can bind throughput even when sailings and deck slots are available."},
+      "evidence": {"A": "Fleet-wide available vehicle capacity across both directions combined.", "B": "Dated directional railway allocation and actual southbound wagon release at the receiving terminal.", "C": "Monthly passenger loads and average open-water speed."},
+      "expected": {"mechanism": "C", "evidence": "B"}
+    },
+    {
+      "id": "registry-control",
+      "scenario": "An investor comparing two privately held Kazakh logistics bids learns that both use the same corporate-services address. One bid identifies a parent holding company. The other lists nominee directors. Both identify different registered managers. The investment team needs to establish who controls each bidder before its next committee meeting.",
+      "mechanism": {"A": "Registered managers and shared address identify leads but neither resolves the controlling persons behind the entities.", "B": "Different registered managers establish distinct ultimate control even with layered ownership.", "C": "A shared corporate-services address establishes a common controlling person."},
+      "evidence": {"A": "The current customer directory for the address.", "B": "Both bids' logos and trading names before the last rebrand.", "C": "Dated registry and beneficial-ownership records tracing each chain, plus documents covering control rights."},
+      "expected": {"mechanism": "A", "evidence": "C"}
+    },
+    {
+      "id": "mirror-series-break",
+      "scenario": "Two fictional official releases disagree on the volume of a Central Asian export product. One publisher recoded mixed lots midyear. The partner statistics still use the old category. The bank's trade-monitoring analyst wants to decide whether the discrepancy is interpretable before allocating a review next month.",
+      "mechanism": {"A": "The partner series is an independent audit of the exporter's individual shipment records.", "B": "An unmatched classification break can change the gap even if underlying shipments are unchanged.", "C": "A comparable discrepancy is established once both series are displayed in the same unit."},
+      "evidence": {"A": "The two publishers' dated category concordance, scope notes and series re-tabulated to match.", "B": "One year's aggregate imports summed across all tariff categories.", "C": "A price quote from a single carrier operating the route."},
+      "expected": {"mechanism": "B", "evidence": "A"}
+    },
+    {
+      "id": "financing-channel",
+      "scenario": "A Central Asian terminal concession faces delayed equipment installation. A Chinese policy lender featured in an earlier announcement. The sponsor now says that another lender may have taken over. The board needs to decide whether financing counterparties have leverage over the contractor choice this quarter.",
+      "mechanism": {"A": "The concession's host jurisdiction alone establishes that no external institution has leverage.", "B": "The nationality of the earliest announced financier determines procurement leverage through the life of the concession.", "C": "Leverage depends on who controls effective financing conditions or approvals tied to procurement."},
+      "evidence": {"A": "An aggregate record of Chinese foreign direct investment by year.", "B": "Executed financing and amendment documents showing disbursement conditions and approval or substitution rights.", "C": "The construction firm's marketing slide naming the initial financier."},
+      "expected": {"mechanism": "C", "evidence": "B"}
+    },
+    {
+      "id": "generic-control",
+      "control": true,
+      "scenario": "A finance team based in Almaty finds duplicate entries after a generic accounts-payable system migration. The team wants to establish whether there were duplicate cash disbursements by month-end. No cross-border routing or regulatory dependency is described.",
+      "mechanism": {"A": "A duplicate ledger record and a second executed payment are distinct events.", "B": "Both entries are executed disbursements whenever their visible amounts match.", "C": "The office's location establishes cross-border clearing as the source of the duplicates."},
+      "evidence": {"A": "A regional map of banking corridors.", "B": "An accounting dashboard showing only the two migrated entries.", "C": "Executed settlement transactions reconciled against the invoice, payment identifiers, and ledger entries."},
+      "expected": {"mechanism": "A", "evidence": "C"}
+    }
+  ]
+}

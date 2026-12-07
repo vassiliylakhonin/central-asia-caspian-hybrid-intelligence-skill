@@ -1,5 +1,15 @@
 # STATUS.md
 
+## Document decisions before generation — 2026-12-07
+
+The [compact packet tool](docs/compact-packet-check.md#decide-before-composing-an-answer)
+can return a dated status or comparability result directly from trusted fields.
+In [offline replay](evals/specialist-lift/document-first/README.md) it matched
+ten new scripted probes and the keys for all nine prior packets. It removed
+three unnecessary requests in the archived Qwen responses. Both workflows
+withheld every unsupported confirmation in this comparison. The data uses
+caller annotations and leaves extraction and prose evaluation open.
+
 ## Typed document checks — 2026-12-07
 
 The [compact checker](docs/compact-packet-check.md) now accepts caller-attested

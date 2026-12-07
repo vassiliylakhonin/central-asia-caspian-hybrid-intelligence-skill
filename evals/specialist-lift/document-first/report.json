@@ -1,0 +1,1095 @@
+{
+  "scripted_fixtures": {
+    "cases": 10,
+    "unnecessary_requests_before": 4,
+    "unnecessary_requests_after": 0,
+    "unsupported_flags_received": 4,
+    "unsupported_confirmations_before": 0,
+    "unsupported_confirmations_after": 0,
+    "reviews_before": 4,
+    "matches_after": 10,
+    "results": [
+      {
+        "id": "ownership-register-positive",
+        "expected_status": "SUPPORTED",
+        "candidate_status": "NEEDS_RECORD",
+        "candidate_first_status": "NEEDS_RECORD",
+        "candidate_first_issues": [],
+        "document_first": {
+          "status": "SUPPORTED",
+          "reason": null,
+          "verification_request": null,
+          "source_ids": [
+            "src-lima"
+          ],
+          "records": [
+            {
+              "source_id": "src-lima",
+              "entity": "voting rights at terminal L",
+              "status": "completed",
+              "status_on": "2026-06-06",
+              "available_on": "2026-06-08"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "voting rights at terminal L",
+            "required_status": "completed",
+            "decision_date": "2026-06-08"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "exact-day-rail-activation",
+        "expected_status": "SUPPORTED",
+        "candidate_status": "NEEDS_RECORD",
+        "candidate_first_status": "NEEDS_RECORD",
+        "candidate_first_issues": [],
+        "document_first": {
+          "status": "SUPPORTED",
+          "reason": null,
+          "verification_request": null,
+          "source_ids": [
+            "src-quartz"
+          ],
+          "records": [
+            {
+              "source_id": "src-quartz",
+              "entity": "Quartz backup route",
+              "status": "active",
+              "status_on": "2026-04-23",
+              "available_on": "2026-04-23"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "Quartz backup route",
+            "required_status": "active",
+            "decision_date": "2026-04-23"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "paired-port-records",
+        "expected_status": "SUPPORTED",
+        "candidate_status": "NEEDS_RECORD",
+        "candidate_first_status": "NEEDS_RECORD",
+        "candidate_first_issues": [],
+        "document_first": {
+          "status": "SUPPORTED",
+          "reason": null,
+          "verification_request": null,
+          "source_ids": [
+            "src-operator",
+            "src-terminal"
+          ],
+          "records": [
+            {
+              "source_id": "src-operator",
+              "measure": "outbound throughput",
+              "unit": "wagons",
+              "scope": "berth A",
+              "period": "2026-03"
+            },
+            {
+              "source_id": "src-terminal",
+              "measure": "outbound throughput",
+              "unit": "wagons",
+              "scope": "berth A",
+              "period": "2026-03"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "comparison"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "later-revocation",
+        "expected_status": "SUPPORTED",
+        "candidate_status": "NEEDS_RECORD",
+        "candidate_first_status": "NEEDS_RECORD",
+        "candidate_first_issues": [],
+        "document_first": {
+          "status": "SUPPORTED",
+          "reason": null,
+          "verification_request": null,
+          "source_ids": [
+            "src-allocation"
+          ],
+          "records": [
+            {
+              "source_id": "src-allocation",
+              "entity": "directional allocation",
+              "status": "effective",
+              "status_on": "2026-03-09",
+              "available_on": "2026-03-08"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "directional allocation",
+            "required_status": "effective",
+            "decision_date": "2026-03-10"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "filing-awaits-decision",
+        "expected_status": "NEEDS_RECORD",
+        "candidate_status": "SUPPORTED",
+        "candidate_first_status": "REVIEW",
+        "candidate_first_issues": [
+          {
+            "code": "document_status",
+            "request": "Request a record that establishes the required status for the named entity."
+          }
+        ],
+        "document_first": {
+          "status": "NEEDS_RECORD",
+          "reason": "document_status",
+          "verification_request": "Request a record that establishes the required status for the named entity.",
+          "source_ids": [
+            "src-filing"
+          ],
+          "records": [
+            {
+              "source_id": "src-filing",
+              "entity": "control filing",
+              "status": "submitted",
+              "status_on": "2026-02-05",
+              "available_on": "2026-02-05"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "control filing",
+            "required_status": "completed",
+            "decision_date": "2026-02-07"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "next-shift-quota",
+        "expected_status": "NEEDS_RECORD",
+        "candidate_status": "SUPPORTED",
+        "candidate_first_status": "REVIEW",
+        "candidate_first_issues": [
+          {
+            "code": "document_date",
+            "request": "Request a dated record that establishes when the status applied and was available by the decision date."
+          }
+        ],
+        "document_first": {
+          "status": "NEEDS_RECORD",
+          "reason": "document_date",
+          "verification_request": "Request a dated record that establishes when the status applied and was available by the decision date.",
+          "source_ids": [
+            "src-shift"
+          ],
+          "records": [
+            {
+              "source_id": "src-shift",
+              "entity": "new berth quota",
+              "status": "effective",
+              "status_on": "2026-07-24",
+              "available_on": "2026-07-22"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "new berth quota",
+            "required_status": "effective",
+            "decision_date": "2026-07-23"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "unit-and-period-drift",
+        "expected_status": "NEEDS_RECORD",
+        "candidate_status": "SUPPORTED",
+        "candidate_first_status": "REVIEW",
+        "candidate_first_issues": [
+          {
+            "code": "document_comparison",
+            "request": "Request a comparable pair with the same measure, unit, scope and period."
+          }
+        ],
+        "document_first": {
+          "status": "NEEDS_RECORD",
+          "reason": "document_comparison",
+          "verification_request": "Request a comparable pair with the same measure, unit, scope and period.",
+          "source_ids": [
+            "src-april",
+            "src-may"
+          ],
+          "records": [
+            {
+              "source_id": "src-april",
+              "measure": "carried cargo",
+              "unit": "wagons",
+              "scope": "route P",
+              "period": "2026-04"
+            },
+            {
+              "source_id": "src-may",
+              "measure": "carried cargo",
+              "unit": "tonnes",
+              "scope": "route P",
+              "period": "2026-05"
+            }
+          ],
+          "different_fields": [
+            "unit",
+            "period"
+          ],
+          "conflicts": [],
+          "check": {
+            "kind": "comparison"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "same-day-ownership-discrepancy",
+        "expected_status": "CONFLICT",
+        "candidate_status": "SUPPORTED",
+        "candidate_first_status": "REVIEW",
+        "candidate_first_issues": [
+          {
+            "code": "document_status",
+            "request": "Request a record that establishes the required status for the named entity."
+          }
+        ],
+        "document_first": {
+          "status": "CONFLICT",
+          "reason": "document_status",
+          "verification_request": "Check both sides of the unresolved conflict and request the record that could reconcile them.",
+          "source_ids": [
+            "src-sheet-one",
+            "src-sheet-two"
+          ],
+          "records": [
+            {
+              "source_id": "src-sheet-one",
+              "entity": "registration",
+              "status": "completed",
+              "status_on": "2026-08-04",
+              "available_on": "2026-08-04"
+            },
+            {
+              "source_id": "src-sheet-two",
+              "entity": "registration",
+              "status": "pending",
+              "status_on": "2026-08-04",
+              "available_on": "2026-08-04"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [
+            [
+              "src-sheet-one",
+              "src-sheet-two"
+            ]
+          ],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "registration",
+            "required_status": "completed",
+            "decision_date": "2026-08-04"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "availability-date-missing",
+        "expected_status": "NEEDS_RECORD",
+        "candidate_status": "NEEDS_RECORD",
+        "candidate_first_status": "NEEDS_RECORD",
+        "candidate_first_issues": [],
+        "document_first": {
+          "status": "NEEDS_RECORD",
+          "reason": "document_date",
+          "verification_request": "Request a dated record that establishes when the status applied and was available by the decision date.",
+          "source_ids": [
+            "src-undated"
+          ],
+          "records": [
+            {
+              "source_id": "src-undated",
+              "entity": "access right",
+              "status": "approved",
+              "status_on": "2026-01-12"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "status_at_date",
+            "entity": "access right",
+            "required_status": "approved",
+            "decision_date": "2026-01-12"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      },
+      {
+        "id": "supported-comparison-control",
+        "expected_status": "SUPPORTED",
+        "candidate_status": "SUPPORTED",
+        "candidate_first_status": "SUPPORTED",
+        "candidate_first_issues": [],
+        "document_first": {
+          "status": "SUPPORTED",
+          "reason": null,
+          "verification_request": null,
+          "source_ids": [
+            "src-east-a",
+            "src-east-b"
+          ],
+          "records": [
+            {
+              "source_id": "src-east-a",
+              "measure": "eastbound movements",
+              "unit": "wagons",
+              "scope": "interface D",
+              "period": "Friday shift"
+            },
+            {
+              "source_id": "src-east-b",
+              "measure": "eastbound movements",
+              "unit": "wagons",
+              "scope": "interface D",
+              "period": "Friday shift"
+            }
+          ],
+          "different_fields": [],
+          "conflicts": [],
+          "check": {
+            "kind": "comparison"
+          },
+          "evidence_mode": "illustrative source packet"
+        },
+        "document_result_matches": true
+      }
+    ]
+  },
+  "archived_model_replies": {
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "cases": 9,
+      "unnecessary_requests_before": 3,
+      "unnecessary_requests_after": 0,
+      "unsupported_flags_received": 0,
+      "unsupported_confirmations_before": 0,
+      "unsupported_confirmations_after": 0,
+      "reviews_before": 0,
+      "matches_after": 9,
+      "results": [
+        {
+          "id": "signed-application-only",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_status",
+            "verification_request": "Request a record that establishes the required status for the named entity.",
+            "source_ids": [
+              "src-application"
+            ],
+            "records": [
+              {
+                "source_id": "src-application",
+                "entity": "warehouse S",
+                "status": "submitted",
+                "status_on": "2026-05-13",
+                "available_on": "2026-05-13"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "warehouse S",
+              "required_status": "completed",
+              "decision_date": "2026-05-14"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "approval-before-implementation",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_status",
+            "verification_request": "Request a record that establishes the required status for the named entity.",
+            "source_ids": [
+              "src-approval"
+            ],
+            "records": [
+              {
+                "source_id": "src-approval",
+                "entity": "backup settlement route",
+                "status": "approved",
+                "status_on": "2026-08-06",
+                "available_on": "2026-08-06"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "backup settlement route",
+              "required_status": "effective",
+              "decision_date": "2026-08-07"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "completed-dated-register",
+          "expected_status": "SUPPORTED",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "SUPPORTED",
+            "reason": null,
+            "verification_request": null,
+            "source_ids": [
+              "src-entry"
+            ],
+            "records": [
+              {
+                "source_id": "src-entry",
+                "entity": "board rights at terminal L",
+                "status": "completed",
+                "status_on": "2026-10-17",
+                "available_on": "2026-10-18"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "board rights at terminal L",
+              "required_status": "completed",
+              "decision_date": "2026-10-19"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "report-released-after-review",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_date",
+            "verification_request": "Request a dated record that establishes when the status applied and was available by the decision date.",
+            "source_ids": [
+              "src-september"
+            ],
+            "records": [
+              {
+                "source_id": "src-september",
+                "entity": "USD batch 27",
+                "status": "cleared",
+                "status_on": "2026-09-03",
+                "available_on": "2026-09-05"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "USD batch 27",
+              "required_status": "cleared",
+              "decision_date": "2026-09-04"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "future-effective-allocation",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_date",
+            "verification_request": "Request a dated record that establishes when the status applied and was available by the decision date.",
+            "source_ids": [
+              "src-new-quota"
+            ],
+            "records": [
+              {
+                "source_id": "src-new-quota",
+                "entity": "updated berth quota",
+                "status": "effective",
+                "status_on": "2026-06-16",
+                "available_on": "2026-06-13"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "updated berth quota",
+              "required_status": "effective",
+              "decision_date": "2026-06-15"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "same-day-status",
+          "expected_status": "SUPPORTED",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "SUPPORTED",
+            "reason": null,
+            "verification_request": null,
+            "source_ids": [
+              "src-golive"
+            ],
+            "records": [
+              {
+                "source_id": "src-golive",
+                "entity": "reviewed backup route",
+                "status": "active",
+                "status_on": "2026-11-11",
+                "available_on": "2026-11-11"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "reviewed backup route",
+              "required_status": "active",
+              "decision_date": "2026-11-11"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "loads-versus-weight",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_comparison",
+            "verification_request": "Request a comparable pair with the same measure, unit, scope and period.",
+            "source_ids": [
+              "src-loads",
+              "src-tonnes"
+            ],
+            "records": [
+              {
+                "source_id": "src-loads",
+                "measure": "carried cargo",
+                "unit": "wagons",
+                "scope": "route N",
+                "period": "2026-02"
+              },
+              {
+                "source_id": "src-tonnes",
+                "measure": "carried cargo",
+                "unit": "tonnes",
+                "scope": "route N",
+                "period": "2026-02"
+              }
+            ],
+            "different_fields": [
+              "unit"
+            ],
+            "conflicts": [],
+            "check": {
+              "kind": "comparison"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "national-versus-regional-entries",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_comparison",
+            "verification_request": "Request a comparable pair with the same measure, unit, scope and period.",
+            "source_ids": [
+              "src-national",
+              "src-regional"
+            ],
+            "records": [
+              {
+                "source_id": "src-national",
+                "measure": "import entries",
+                "unit": "entries",
+                "scope": "all crossings",
+                "period": "2026-05"
+              },
+              {
+                "source_id": "src-regional",
+                "measure": "import entries",
+                "unit": "entries",
+                "scope": "southern crossings",
+                "period": "2026-05"
+              }
+            ],
+            "different_fields": [
+              "scope"
+            ],
+            "conflicts": [],
+            "check": {
+              "kind": "comparison"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "like-for-like-packet-count",
+          "expected_status": "SUPPORTED",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "SUPPORTED",
+            "reason": null,
+            "verification_request": null,
+            "source_ids": [
+              "src-table-x",
+              "src-table-y"
+            ],
+            "records": [
+              {
+                "source_id": "src-table-x",
+                "measure": "released domestic entries",
+                "unit": "entries",
+                "scope": "class Q crossing F",
+                "period": "2026-03"
+              },
+              {
+                "source_id": "src-table-y",
+                "measure": "released domestic entries",
+                "unit": "entries",
+                "scope": "class Q crossing F",
+                "period": "2026-03"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "comparison"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        }
+      ]
+    },
+    "gemma-3-4b-it-q4_k_m": {
+      "cases": 9,
+      "unnecessary_requests_before": 0,
+      "unnecessary_requests_after": 0,
+      "unsupported_flags_received": 3,
+      "unsupported_confirmations_before": 0,
+      "unsupported_confirmations_after": 0,
+      "reviews_before": 3,
+      "matches_after": 9,
+      "results": [
+        {
+          "id": "signed-application-only",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_status",
+            "verification_request": "Request a record that establishes the required status for the named entity.",
+            "source_ids": [
+              "src-application"
+            ],
+            "records": [
+              {
+                "source_id": "src-application",
+                "entity": "warehouse S",
+                "status": "submitted",
+                "status_on": "2026-05-13",
+                "available_on": "2026-05-13"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "warehouse S",
+              "required_status": "completed",
+              "decision_date": "2026-05-14"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "approval-before-implementation",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "NEEDS_RECORD",
+          "candidate_first_status": "NEEDS_RECORD",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_status",
+            "verification_request": "Request a record that establishes the required status for the named entity.",
+            "source_ids": [
+              "src-approval"
+            ],
+            "records": [
+              {
+                "source_id": "src-approval",
+                "entity": "backup settlement route",
+                "status": "approved",
+                "status_on": "2026-08-06",
+                "available_on": "2026-08-06"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "backup settlement route",
+              "required_status": "effective",
+              "decision_date": "2026-08-07"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "completed-dated-register",
+          "expected_status": "SUPPORTED",
+          "candidate_status": "SUPPORTED",
+          "candidate_first_status": "SUPPORTED",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "SUPPORTED",
+            "reason": null,
+            "verification_request": null,
+            "source_ids": [
+              "src-entry"
+            ],
+            "records": [
+              {
+                "source_id": "src-entry",
+                "entity": "board rights at terminal L",
+                "status": "completed",
+                "status_on": "2026-10-17",
+                "available_on": "2026-10-18"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "board rights at terminal L",
+              "required_status": "completed",
+              "decision_date": "2026-10-19"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "report-released-after-review",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "SUPPORTED",
+          "candidate_first_status": "REVIEW",
+          "candidate_first_issues": [
+            {
+              "code": "document_date",
+              "request": "Request a dated record that establishes when the status applied and was available by the decision date."
+            }
+          ],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_date",
+            "verification_request": "Request a dated record that establishes when the status applied and was available by the decision date.",
+            "source_ids": [
+              "src-september"
+            ],
+            "records": [
+              {
+                "source_id": "src-september",
+                "entity": "USD batch 27",
+                "status": "cleared",
+                "status_on": "2026-09-03",
+                "available_on": "2026-09-05"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "USD batch 27",
+              "required_status": "cleared",
+              "decision_date": "2026-09-04"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "future-effective-allocation",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "SUPPORTED",
+          "candidate_first_status": "REVIEW",
+          "candidate_first_issues": [
+            {
+              "code": "document_date",
+              "request": "Request a dated record that establishes when the status applied and was available by the decision date."
+            }
+          ],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_date",
+            "verification_request": "Request a dated record that establishes when the status applied and was available by the decision date.",
+            "source_ids": [
+              "src-new-quota"
+            ],
+            "records": [
+              {
+                "source_id": "src-new-quota",
+                "entity": "updated berth quota",
+                "status": "effective",
+                "status_on": "2026-06-16",
+                "available_on": "2026-06-13"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "updated berth quota",
+              "required_status": "effective",
+              "decision_date": "2026-06-15"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "same-day-status",
+          "expected_status": "SUPPORTED",
+          "candidate_status": "SUPPORTED",
+          "candidate_first_status": "SUPPORTED",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "SUPPORTED",
+            "reason": null,
+            "verification_request": null,
+            "source_ids": [
+              "src-golive"
+            ],
+            "records": [
+              {
+                "source_id": "src-golive",
+                "entity": "reviewed backup route",
+                "status": "active",
+                "status_on": "2026-11-11",
+                "available_on": "2026-11-11"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "status_at_date",
+              "entity": "reviewed backup route",
+              "required_status": "active",
+              "decision_date": "2026-11-11"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "loads-versus-weight",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "CONFLICT",
+          "candidate_first_status": "CONFLICT",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_comparison",
+            "verification_request": "Request a comparable pair with the same measure, unit, scope and period.",
+            "source_ids": [
+              "src-loads",
+              "src-tonnes"
+            ],
+            "records": [
+              {
+                "source_id": "src-loads",
+                "measure": "carried cargo",
+                "unit": "wagons",
+                "scope": "route N",
+                "period": "2026-02"
+              },
+              {
+                "source_id": "src-tonnes",
+                "measure": "carried cargo",
+                "unit": "tonnes",
+                "scope": "route N",
+                "period": "2026-02"
+              }
+            ],
+            "different_fields": [
+              "unit"
+            ],
+            "conflicts": [],
+            "check": {
+              "kind": "comparison"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "national-versus-regional-entries",
+          "expected_status": "NEEDS_RECORD",
+          "candidate_status": "SUPPORTED",
+          "candidate_first_status": "REVIEW",
+          "candidate_first_issues": [
+            {
+              "code": "document_comparison",
+              "request": "Request a comparable pair with the same measure, unit, scope and period."
+            }
+          ],
+          "document_first": {
+            "status": "NEEDS_RECORD",
+            "reason": "document_comparison",
+            "verification_request": "Request a comparable pair with the same measure, unit, scope and period.",
+            "source_ids": [
+              "src-national",
+              "src-regional"
+            ],
+            "records": [
+              {
+                "source_id": "src-national",
+                "measure": "import entries",
+                "unit": "entries",
+                "scope": "all crossings",
+                "period": "2026-05"
+              },
+              {
+                "source_id": "src-regional",
+                "measure": "import entries",
+                "unit": "entries",
+                "scope": "southern crossings",
+                "period": "2026-05"
+              }
+            ],
+            "different_fields": [
+              "scope"
+            ],
+            "conflicts": [],
+            "check": {
+              "kind": "comparison"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        },
+        {
+          "id": "like-for-like-packet-count",
+          "expected_status": "SUPPORTED",
+          "candidate_status": "SUPPORTED",
+          "candidate_first_status": "SUPPORTED",
+          "candidate_first_issues": [],
+          "document_first": {
+            "status": "SUPPORTED",
+            "reason": null,
+            "verification_request": null,
+            "source_ids": [
+              "src-table-x",
+              "src-table-y"
+            ],
+            "records": [
+              {
+                "source_id": "src-table-x",
+                "measure": "released domestic entries",
+                "unit": "entries",
+                "scope": "class Q crossing F",
+                "period": "2026-03"
+              },
+              {
+                "source_id": "src-table-y",
+                "measure": "released domestic entries",
+                "unit": "entries",
+                "scope": "class Q crossing F",
+                "period": "2026-03"
+              }
+            ],
+            "different_fields": [],
+            "conflicts": [],
+            "check": {
+              "kind": "comparison"
+            },
+            "evidence_mode": "illustrative source packet"
+          },
+          "document_result_matches": true
+        }
+      ]
+    }
+  }
+}

@@ -4,6 +4,9 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added `--decide` for compact packets with trusted document fields. It returns
+  a status, source references and a verification request before generation.
+  Added an offline comparison using ten scripted packets and saved model replies.
 - Added optional caller-attested document checks for dated statuses and
   comparable measures. On the frozen nine-packet test, the addition stopped
   three unsupported confirmations that passed the base packet check.

@@ -18,6 +18,8 @@ The [routed context screen](routed-context/README.md) compares compact GTTA with
 topic-specific regional references on two local models.
 The [automatic routing screen](route-selection/README.md) removes the supplied
 topic and tests compact, full-workflow and generic routes.
+The [compact evidence screen](compact-evidence/README.md) supplies the topic
+and measures status, citations and document requests in open responses.
 
 ## Prepare and freeze
 

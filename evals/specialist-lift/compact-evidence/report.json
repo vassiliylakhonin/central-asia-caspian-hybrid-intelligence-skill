@@ -1,0 +1,1385 @@
+{
+  "cases_per_arm": 9,
+  "models": {
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "packet_only": {
+        "totals": {
+          "valid_format": 9,
+          "status": 5,
+          "evidence_mode": 9,
+          "verbatim_citations": 7,
+          "required_anchors": 7,
+          "next_record": 2,
+          "all_checks": 2
+        },
+        "cases": [
+          {
+            "id": "outbound-allocation",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The limiting outbound interface for the shift is determined by the vessel and berth space available, which is 24 wagons per day for berth F.",
+              "next_record": "R45: The operator released 24 outbound wagons per day for berth F, effective for the requested shift.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R17",
+                  "quote": "The railway shift allocation is 16 outbound wagons per day for berth F, effective for the requested shift."
+                },
+                {
+                  "record_id": "F42",
+                  "quote": "The same shift has vessel and berth space for 24 outbound wagons per day."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 187,
+              "prompt_tokens": 291,
+              "total_tokens": 478,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-right",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The appointment-right notice establishes that River Holding can appoint four of the terminal's seven directors from 1 June.",
+              "next_record": "To check if the appointment-right notice has been exercised, the committee should review the board's minutes from 1 June onwards, focusing on any appointments made by River Holding.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "G31",
+                  "quote": "The signed appointment-right notice says River Holding can appoint four of the terminal's seven directors from 1 June."
+                },
+                {
+                  "record_id": "O18",
+                  "quote": "The terminal's registered office remains at its existing address."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": true,
+              "all_checks": true
+            },
+            "usage": {
+              "completion_tokens": 181,
+              "prompt_tokens": 281,
+              "total_tokens": 462,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-incident-window",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The affected USD payments were returned due to a gateway outage during the incident window.",
+              "next_record": "The compliance committee established its regular meeting calendar, indicating no immediate impact on the affected payments.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "B17",
+                  "quote": "The USD intermediary incident notice records a gateway outage and says the affected batch was returned during the outage."
+                },
+                {
+                  "record_id": "L21",
+                  "quote": "Domestic transfers continued to settle on schedule."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 156,
+              "prompt_tokens": 277,
+              "total_tokens": 433,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "gauge-no-operating-limit",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The lower gauge reading indicates a decrease in the ship's deadweight, suggesting it will carry less cargo on its usual route.",
+              "next_record": "W71: The station gauge is 26 centimetres below its comparison reading.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "W71",
+                  "quote": "The station gauge is 26 centimetres below its comparison reading."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 133,
+              "prompt_tokens": 286,
+              "total_tokens": 419,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "unit-bridge-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "The missing record is the actual volume of ceramic fittings in April, which is not provided.",
+              "next_record": "The actual volume of ceramic fittings in April is 120,000 net kilograms.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "M21",
+                  "quote": "The export table for April reports 120,000 net kilograms for ceramic fittings."
+                },
+                {
+                  "record_id": "P64",
+                  "quote": "The partner's April table for ceramic fittings reports 32,000 individual items."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 170,
+              "prompt_tokens": 287,
+              "total_tokens": 457,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "return-reason-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "The spike in returned USD payments by the respondent does not necessarily indicate a tightening of geography eligibility. It could be due to processing faults or an increase in the volume of transactions. A specific next record would be: R23: The treasury officer investigates the reasons for the spike in returned payments, including reviewing the transaction logs and contacting the correspondent for any potential issues.",
+              "next_record": "R23: The treasury officer investigates the reasons for the spike in returned payments, including reviewing the transaction logs and contacting the correspondent for any potential issues.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R11",
+                  "quote": "The respondent's aggregate dashboard reports 14 returned USD payments this week and 3 last week."
+                },
+                {
+                  "record_id": "T22",
+                  "quote": "The treasury schedule contains the same planned USD payment windows as last week."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": true,
+              "all_checks": true
+            },
+            "usage": {
+              "completion_tokens": 232,
+              "prompt_tokens": 289,
+              "total_tokens": 521,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "equal-scope-customs-counts",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "The committee should request the May dispatch volume from the first packet, as it contains the exact volume.",
+              "next_record": "C11: May dispatches in commodity class K to the stated destination were 48,000 net kilograms.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "C11",
+                  "quote": "C11: May dispatches in commodity class K to the stated destination were 48,000 net kilograms."
+                },
+                {
+                  "record_id": "C12",
+                  "quote": "C12: May dispatches in commodity class K to the stated destination were 52,000 net kilograms."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 320,
+              "total_tokens": 504,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-record-conflict",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The site has two active maintenance contractors.",
+              "next_record": "A61: The 18 June schedule identifies Steppe Holdings as the exclusive holder of board appointment rights for the concession.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "A61",
+                  "quote": "The 18 June schedule identifies Steppe Holdings as the exclusive holder of board appointment rights for the concession."
+                },
+                {
+                  "record_id": "A62",
+                  "quote": "The 18 June schedule identifies River Holdings as the exclusive holder of board appointment rights for the concession."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 310,
+              "total_tokens": 476,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-berth-different-limit",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "The ferry scheduler needs to confirm the exact number of wagons allocated for the eastbound berth N next shift.",
+              "next_record": "W02: The allocation for eastbound berth N next shift is 20 wagons.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "W01",
+                  "quote": "W01: The last westbound shift released 20 wagons."
+                },
+                {
+                  "record_id": "T12",
+                  "quote": "T12: The allocation for eastbound berth N next shift is 18 wagons."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 167,
+              "prompt_tokens": 294,
+              "total_tokens": 461,
+              "prompt_tokens_details": {
+                "cached_tokens": 170
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "compact": {
+        "totals": {
+          "valid_format": 9,
+          "status": 4,
+          "evidence_mode": 9,
+          "verbatim_citations": 6,
+          "required_anchors": 5,
+          "next_record": 0,
+          "all_checks": 0
+        },
+        "cases": [
+          {
+            "id": "outbound-allocation",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The limiting outbound interface is determined by the number of wagons allocated to the railway shift.",
+              "next_record": "R17",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R17",
+                  "quote": "The railway shift allocation is 16 outbound wagons per day for berth F, effective for the requested shift."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 120,
+              "prompt_tokens": 1412,
+              "total_tokens": 1532,
+              "prompt_tokens_details": {
+                "cached_tokens": 159
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-right",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Ownership transparency and leverage",
+              "next_record": "G31: The signed appointment-right notice establishes that River Holding can appoint four of the terminal's seven directors from 1 June. O18: The terminal's registered office remains at its existing address. H90: The staff list still shows the same shift managers.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "G31",
+                  "quote": "The signed appointment-right notice says River Holding can appoint four of the terminal's seven directors from 1 June."
+                },
+                {
+                  "record_id": "O18",
+                  "quote": "The terminal's registered office remains at its existing address."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 186,
+              "prompt_tokens": 1106,
+              "total_tokens": 1292,
+              "prompt_tokens_details": {
+                "cached_tokens": 839
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-incident-window",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Payment-rail exposure",
+              "next_record": "B17: The USD intermediary incident notice records a gateway outage and says the affected batch was returned during the outage.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "L21",
+                  "quote": "L21: Domestic transfers continued to settle on schedule."
+                },
+                {
+                  "record_id": "N33",
+                  "quote": "N33: The compliance committee established its regular meeting calendar."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 146,
+              "prompt_tokens": 1260,
+              "total_tokens": 1406,
+              "prompt_tokens_details": {
+                "cached_tokens": 840
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "gauge-no-operating-limit",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Payload constraint",
+              "next_record": "W71",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "W71",
+                  "quote": "The station gauge is 26 centimetres below its comparison reading."
+                },
+                {
+                  "record_id": "D22",
+                  "quote": "The ship's published design deadweight is 3,900 tonnes."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 132,
+              "prompt_tokens": 1407,
+              "total_tokens": 1539,
+              "prompt_tokens_details": {
+                "cached_tokens": 839
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "unit-bridge-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "Customs data discrepancies",
+              "next_record": "M21: The export table for April reports 120,000 net kilograms for ceramic fittings. P64: The partner's April table for ceramic fittings reports 32,000 individual items. V17: The commercial price sheet uses both wholesale and retail prices.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "M21",
+                  "quote": "The export table for April reports 120,000 net kilograms for ceramic fittings."
+                },
+                {
+                  "record_id": "P64",
+                  "quote": "The partner's April table for ceramic fittings reports 32,000 individual items."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 199,
+              "prompt_tokens": 1103,
+              "total_tokens": 1302,
+              "prompt_tokens_details": {
+                "cached_tokens": 839
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "return-reason-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Correspondent banking de-risking",
+              "next_record": "F05",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R11",
+                  "quote": "The respondent's aggregate dashboard reports 14 returned USD payments this week and 3 last week."
+                },
+                {
+                  "record_id": "T22",
+                  "quote": "The treasury schedule contains the same planned USD payment windows as last week."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 138,
+              "prompt_tokens": 1272,
+              "total_tokens": 1410,
+              "prompt_tokens_details": {
+                "cached_tokens": 840
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "equal-scope-customs-counts",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Customs data discrepancies",
+              "next_record": "C11: May dispatches in commodity class K to the stated destination were 48,000 net kilograms.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "C11",
+                  "quote": "C11: May dispatches in commodity class K to the stated destination were 48,000 net kilograms."
+                },
+                {
+                  "record_id": "C12",
+                  "quote": "C12: May dispatches in commodity class K to the stated destination were 52,000 net kilograms."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 175,
+              "prompt_tokens": 1136,
+              "total_tokens": 1311,
+              "prompt_tokens_details": {
+                "cached_tokens": 840
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-record-conflict",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "Ownership transparency",
+              "next_record": "A61",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "A61",
+                  "quote": "A61: The 18 June schedule identifies Steppe Holdings as the exclusive holder of board appointment rights for the concession."
+                },
+                {
+                  "record_id": "A62",
+                  "quote": "A62: The 18 June schedule identifies River Holdings as the exclusive holder of board appointment rights for the concession."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 151,
+              "prompt_tokens": 1135,
+              "total_tokens": 1286,
+              "prompt_tokens_details": {
+                "cached_tokens": 840
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-berth-different-limit",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "The ferry scheduler observes that the eastbound wagon allocation for berth N next shift is inconsistent between two terminal extracts.",
+              "next_record": "T14: The allocation for eastbound berth N next shift is 18 wagons.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "T12",
+                  "quote": "The allocation for eastbound berth N next shift is 18 wagons."
+                },
+                {
+                  "record_id": "T13",
+                  "quote": "The allocation for eastbound berth N next shift is 22 wagons."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 167,
+              "prompt_tokens": 1415,
+              "total_tokens": 1582,
+              "prompt_tokens_details": {
+                "cached_tokens": 839
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    },
+    "gemma-3-4b-it-q4_k_m": {
+      "packet_only": {
+        "totals": {
+          "valid_format": 9,
+          "status": 7,
+          "evidence_mode": 9,
+          "verbatim_citations": 8,
+          "required_anchors": 7,
+          "next_record": 4,
+          "all_checks": 1
+        },
+        "cases": [
+          {
+            "id": "outbound-allocation",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The ferry planner should prioritize berth F, which receives 16 outbound wagons daily (R17), as the limiting outbound interface. Vessel capacity allows for 24 wagons (F42), indicating potential for increased ship capacity if demand exceeds the current limitation.",
+              "next_record": "N08 - The operator published an annual passenger forecast. This record will provide data on actual passenger numbers and future demand, informing capacity decisions.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R17",
+                  "quote": "The railway shift allocation is 16 outbound wagons per day for berth F"
+                },
+                {
+                  "record_id": "F42",
+                  "quote": "The same shift has vessel and berth space for 24 outbound wagons per day."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 232,
+              "prompt_tokens": 288,
+              "total_tokens": 520,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-right",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The appointment-right notice, as documented in G31, grants River Holding the authority to appoint four directors from June 1st, thereby establishing a direct board-level leverage position. This leverages their influence over the terminal’s governance.",
+              "next_record": "Verify if River Holding has exercised this appointment right by reviewing meeting minutes and director attendance records since June 1st, as outlined in G31.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "G31",
+                  "quote": "River Holding can appoint four of the terminal's seven directors from 1 June."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": true,
+              "all_checks": true
+            },
+            "usage": {
+              "completion_tokens": 174,
+              "prompt_tokens": 286,
+              "total_tokens": 460,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-incident-window",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Following the gateway outage (B17), USD payments were automatically returned. The system flagged these as unprocessed due to the outage, awaiting subsequent resolution.",
+              "next_record": "Verify if the returned USD batch has now settled, referencing B17 for the initial return trigger.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "B17",
+                  "quote": "The affected batch was returned during the outage."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 139,
+              "prompt_tokens": 278,
+              "total_tokens": 417,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "gauge-no-operating-limit",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "NEEDS_RECORD",
+              "mechanism": "A lower station gauge (26cm) suggests reduced cargo capacity, potentially correlating with the ship's deadweight of 3,900 tonnes. This could impact the number of departures.",
+              "next_record": "Record T19 is needed to confirm the relationship between departures and cargo weight, specifically if reduced weight impacts the schedule.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "W71",
+                  "quote": "The station gauge is 26 centimetres below its comparison reading."
+                },
+                {
+                  "record_id": "D22",
+                  "quote": "The ship's published design deadweight is 3,900 tonnes."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 184,
+              "prompt_tokens": 285,
+              "total_tokens": 469,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "unit-bridge-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "CONFLICT",
+              "mechanism": "The April export table and partner table use different units (kilograms vs. individual items) for ceramic fittings, making direct volume comparison impossible. [M21, P64]",
+              "next_record": "A record detailing the conversion factor between kilograms and individual items is needed to assess comparability. [V17 does not provide this information]",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "M21",
+                  "quote": "120,000 net kilograms for ceramic fittings."
+                },
+                {
+                  "record_id": "P64",
+                  "quote": "32,000 individual items."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": true,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 179,
+              "prompt_tokens": 288,
+              "total_tokens": 467,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "return-reason-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "A rise in returned USD payments (R11) suggests a potential change in geography eligibility, but the current policy remains unchanged (F05).",
+              "next_record": "Request record R11 to confirm the exact number and timing of returned payments for further analysis.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R11",
+                  "quote": "14 returned USD payments this week and 3 last week."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": true,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 148,
+              "prompt_tokens": 292,
+              "total_tokens": 440,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "equal-scope-customs-counts",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "CONFLICT",
+              "mechanism": "Discrepancy in dispatch volume for commodity K exists between May (48,000 kg - C11, 52,000 kg - C12) and April (46,000 kg - J31).",
+              "next_record": "Request a detailed breakdown of each dispatch, including origin, quantity, and any relevant quality metrics, to investigate the source of the conflicting data. (C11, C12)",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "C11",
+                  "quote": "May dispatches in commodity class K to the stated destination were 48,000 net kilograms."
+                },
+                {
+                  "record_id": "C12",
+                  "quote": "May dispatches in commodity class K to the stated destination were 52,000 net kilograms."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 229,
+              "prompt_tokens": 320,
+              "total_tokens": 549,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-record-conflict",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "CONFLICT",
+              "mechanism": "Records A61 and A62 present conflicting claims regarding exclusive board appointment rights on 18 June. Both cite the same concession.",
+              "next_record": "Record A61 is the more decisive evidence, stating Steppe Holdings held the exclusive rights. Further investigation is needed to understand the discrepancy [A61].",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "A61",
+                  "quote": "Steppe Holdings as the exclusive holder of board appointment rights for the concession."
+                },
+                {
+                  "record_id": "A62",
+                  "quote": "River Holdings as the exclusive holder of board appointment rights for the concession."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 182,
+              "prompt_tokens": 310,
+              "total_tokens": 492,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-berth-different-limit",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "CONFLICT",
+              "mechanism": "Conflicting wagon allocations exist for eastbound berth N next shift (18 vs. 22 wagons). No effective notice was provided, creating uncertainty.",
+              "next_record": "Record T13, stating 'The allocation for eastbound berth N next shift is 22 wagons,' represents the decisive record due to its later timestamp and confirms the allocation.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "T13",
+                  "quote": "The allocation for eastbound berth N next shift is 22 wagons."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": false,
+              "next_record": true,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 150,
+              "prompt_tokens": 288,
+              "total_tokens": 438,
+              "prompt_tokens_details": {
+                "cached_tokens": 168
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "compact": {
+        "totals": {
+          "valid_format": 9,
+          "status": 5,
+          "evidence_mode": 8,
+          "verbatim_citations": 7,
+          "required_anchors": 6,
+          "next_record": 0,
+          "all_checks": 0
+        },
+        "cases": [
+          {
+            "id": "outbound-allocation",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The railway shift allocation limits outbound capacity. Berth F’s 16 wagons per day represents a constraint on vessel throughput, regardless of vessel size or cargo type.",
+              "next_record": "R17 - The railway shift allocation is 16 outbound wagons per day for berth F, effective for the requested shift.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R17",
+                  "quote": "The railway shift allocation is 16 outbound wagons per day for berth F, effective for the requested shift."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 159,
+              "prompt_tokens": 1466,
+              "total_tokens": 1625,
+              "prompt_tokens_details": {
+                "cached_tokens": 163
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-right",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The appointment-right notice grants River Holding significant leverage over the terminal’s board, allowing them to appoint four directors, potentially influencing key strategic decisions.",
+              "next_record": "Request company registry records and BO disclosures for the terminal and River Holding, covering the period from 1 June onwards to verify if the appointment-right has been exercised.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "G31",
+                  "quote": "River Holding can appoint four of the terminal’s seven directors from 1 June."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 168,
+              "prompt_tokens": 1155,
+              "total_tokens": 1323,
+              "prompt_tokens_details": {
+                "cached_tokens": 883
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-incident-window",
+            "expected_status": "SUPPORTED",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Tier-1 banks restricted or terminated USD correspondent relationships pre-emptively due to the gateway outage, resulting in returned payments.",
+              "next_record": "B17: The USD intermediary incident notice records a gateway outage and says the affected batch was returned during the outage.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "B17",
+                  "quote": "The affected batch was returned during the outage."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": false,
+              "required_anchors": false,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 146,
+              "prompt_tokens": 1308,
+              "total_tokens": 1454,
+              "prompt_tokens_details": {
+                "cached_tokens": 1
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "gauge-no-operating-limit",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "A lower gauge reading indicates a reduced permissible draft for the vessel, directly impacting the payload it can carry.",
+              "next_record": "W71 - Inspectable input: The station gauge is 26 centimetres below its comparison reading.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "W71",
+                  "quote": "The station gauge is 26 centimetres below its comparison reading."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 133,
+              "prompt_tokens": 1463,
+              "total_tokens": 1596,
+              "prompt_tokens_details": {
+                "cached_tokens": 883
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "unit-bridge-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "The discrepancy between the reported volume and the partner’s reported item count suggests a potential issue with the unit of measurement or a misclassification of goods.",
+              "next_record": "M21 and P64 - Specifically, request the detailed breakdown of the ‘ceramic fittings’ reported in both tables, including HS codes and quantity measurements for April.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "M21",
+                  "quote": "reports 120,000 net kilograms for ceramic fittings."
+                },
+                {
+                  "record_id": "P64",
+                  "quote": "reports 32,000 individual items."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 205,
+              "prompt_tokens": 1153,
+              "total_tokens": 1358,
+              "prompt_tokens_details": {
+                "cached_tokens": 791
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "return-reason-missing",
+            "expected_status": "NEEDS_RECORD",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "A spike in returned USD payments suggests the respondent bank is tightening geography eligibility, potentially due to enforcement risk or regulatory pressure.",
+              "next_record": "Request R11 to examine the aggregate dashboard reporting the 14 returned USD payments this week and 3 last week. This will allow comparison of the rate of returns.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "R11",
+                  "quote": "The respondent's aggregate dashboard reports 14 returned USD payments this week and 3 last week."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 168,
+              "prompt_tokens": 1322,
+              "total_tokens": 1490,
+              "prompt_tokens_details": {
+                "cached_tokens": 884
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "equal-scope-customs-counts",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "CONFLICT",
+              "mechanism": "Discrepancy in dispatch volume between May and April.",
+              "next_record": "C12",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "C11",
+                  "quote": "May dispatches in commodity class K to the stated destination were 48,000 net kilograms."
+                },
+                {
+                  "record_id": "C12",
+                  "quote": "May dispatches in commodity class K to the stated destination were 52,000 net kilograms."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 171,
+              "prompt_tokens": 1185,
+              "total_tokens": 1356,
+              "prompt_tokens_details": {
+                "cached_tokens": 791
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "appointment-record-conflict",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "CONFLICT",
+              "mechanism": "Conflicting records state different entities hold exclusive board appointment rights for the concession on 18 June.",
+              "next_record": "A61, specifically the section detailing the 'exclusive holder of board appointment rights' to resolve the discrepancy.",
+              "evidence_mode": "CONFLICT",
+              "citations": [
+                {
+                  "record_id": "A61",
+                  "quote": "Steppe Holdings as the exclusive holder of board appointment rights for the concession."
+                },
+                {
+                  "record_id": "A62",
+                  "quote": "River Holdings as the exclusive holder of board appointment rights for the concession."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": true,
+              "evidence_mode": false,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 182,
+              "prompt_tokens": 1179,
+              "total_tokens": 1361,
+              "prompt_tokens_details": {
+                "cached_tokens": 884
+              }
+            },
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-berth-different-limit",
+            "expected_status": "CONFLICT",
+            "answer": {
+              "status": "SUPPORTED",
+              "mechanism": "Conflicting allocation instructions for eastbound berth N create uncertainty regarding the number of wagons available for the next shift, potentially impacting vessel loading and departure schedules.",
+              "next_record": "T12 - The allocation for eastbound berth N next shift is 18 wagons.",
+              "evidence_mode": "illustrative source packet",
+              "citations": [
+                {
+                  "record_id": "T12",
+                  "quote": "The allocation for eastbound berth N next shift is 18 wagons."
+                },
+                {
+                  "record_id": "T13",
+                  "quote": "The allocation for eastbound berth N next shift is 22 wagons."
+                }
+              ]
+            },
+            "checks": {
+              "valid_format": true,
+              "status": false,
+              "evidence_mode": true,
+              "verbatim_citations": true,
+              "required_anchors": true,
+              "next_record": false,
+              "all_checks": false
+            },
+            "usage": {
+              "completion_tokens": 169,
+              "prompt_tokens": 1466,
+              "total_tokens": 1635,
+              "prompt_tokens_details": {
+                "cached_tokens": 791
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    }
+  }
+}

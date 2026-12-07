@@ -157,6 +157,8 @@ The optional [compact regional mode](docs/compact-regional-mode.md) uses one top
 
 In a [separate routing screen](evals/specialist-lift/route-selection/README.md), both models often sent requests requiring current verification or a full memo to the compact workflow. Compact mode requires an explicit caller request and topic.
 
+In an [open-response source-packet screen](evals/specialist-lift/compact-evidence/README.md), no compact answer met all evidence checks on either model. The fixed-choice gains did not carry over to identifying missing records from these packets.
+
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 
 Human review is required before operational use. The skill does not provide legal advice, sanctions clearance, or payment enforcement. The [guardrails](docs/guardrails.md) define these boundaries.

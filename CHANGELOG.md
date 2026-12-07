@@ -4,6 +4,9 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Archived an open-response screen using fictional source packets with enough,
+  missing, or conflicting evidence. The compact arm passed all recorded checks
+  on zero of nine cases for both local models.
 - Archived a 24-request bilingual comparison of automatic route selection on
   two models. Both failed the acceptance gate, especially on requests needing
   the full workflow. The compact mode remains caller-selected.

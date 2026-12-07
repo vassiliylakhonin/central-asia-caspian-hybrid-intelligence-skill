@@ -1,5 +1,14 @@
 # STATUS.md
 
+## Compact open responses from evidence packets — 2026-12-07
+
+The [nine-packet screen](evals/specialist-lift/compact-evidence/README.md)
+supplied the topic and required free-text mechanisms and evidence requests.
+Without the regional handoff, Qwen passed all recorded checks on 2/9 cases
+and Gemma on 1/9. Neither model passed all checks on any case with the compact
+handoff. The result covers the frozen status, citation, and record checks.
+The quality of the free-text mechanisms remains a separate question.
+
 ## Automatic route selection — 2026-12-07
 
 The [bilingual routing screen](evals/specialist-lift/route-selection/README.md)

@@ -64,10 +64,12 @@ its type, fields, and scope.
 
 When the caller has verified structured fields against the source documents,
 include an optional `document_check` in the packet. The checker uses it for
-answers marked `SUPPORTED`. It returns a verification request when a needed
-field or source is missing. Keep the metadata with the evidence owner and the
-candidate separate. Packets with no `document_check` use the citation and
-conflict checks described above.
+answers marked `SUPPORTED`. This status endorses the affirmative proposition
+in the check, either that the required status applied or that the comparison
+is valid. Include that meaning in the candidate's instructions. The checker
+returns a verification request when a needed field or source is missing.
+Keep the metadata with the evidence owner and the candidate separate. Packets
+with no `document_check` use the citation and conflict checks described above.
 
 - **Status by a decision date** uses `kind` set to `status_at_date`, an `entity`,
   a `required_status`, a `decision_date`, and `rows`. Each row has `source_id`,

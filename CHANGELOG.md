@@ -4,6 +4,9 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added optional caller-attested document checks for dated statuses and
+  comparable measures. On the frozen nine-packet test, the addition stopped
+  three unsupported confirmations that passed the base packet check.
 - Added a local check for compact responses to supplied source packets, with
   verbatim citations, declared conflicts, structured record requests, and
   verification instructions for held responses. Archived the new eight-packet

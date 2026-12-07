@@ -139,6 +139,7 @@ def check_followup_reports() -> None:
         ("route-selection", "score.py", "."),
         ("compact-evidence", "score.py", "."),
         ("compact-packet-check", "score.py", "."),
+        ("typed-document-checks", "replay.py", "."),
     ):
         study = SUITE / name
         if not study.is_dir():

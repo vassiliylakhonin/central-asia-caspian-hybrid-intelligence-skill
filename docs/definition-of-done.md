@@ -42,7 +42,7 @@ The criteria below record the historical agent-integration bar built against Age
 - **B2.7 — Agent-eval honesty discipline.** Agent-eval writeups explicitly state that deltas are structural, not factual verification, not model-quality comparisons, and not aggregate benchmarks. They must not claim accuracy, compliance usefulness, or practitioner validation. When a delta is self-scored (same author or same model family doing the scoring), the writeup must also note self-preference bias — a judge marks rubric criteria "satisfied" more readily for its own family, even on objective binary criteria — and prefer a different-family or ensemble judge where the claim is load-bearing. A self-scored delta is never presented as external validation.
 - **B2.8 — Practitioner review (optional, audience-gated).** If the downstream audience includes domain practitioners (compliance, AML, sanctions desks, banking risk leadership), record practitioner review separately under `validated-cases/` with attribution where consented, anonymized otherwise. This is a trust layer, not a hard Bar 2 gate for agent-first validation.
 
-## Bar 3 — Demonstrated specialist lift (the bar this repo has not attempted)
+## Bar 3 — Demonstrated specialist lift
 
 Bar 2 asked whether loading this skill changes the **structure** of an agent's output. It does, and that is recorded. But a structural rubric will show a large delta for any well-formed skill file, because it measures whether sections appeared — not whether the Central Asia + Caspian reading got better. Every Bar 2 writeup says so explicitly, and that honesty is exactly what leaves the central claim of a *vertical specialist* repo untested.
 

@@ -3,6 +3,8 @@
 
 Resolve symlinked Markdown files before checking relative links. Packaged skills
 link to the canonical root SKILL.md and inherit its root-relative references.
+Specialist-lift input snapshots and model answers are replay data. Their hashes
+are checked by the lift validator, and their links retain their original context.
 
 Also fails when a link to the author's own site returns 404/410, because those
 URLs move when the site is restructured and nothing else catches them. Network
@@ -31,7 +33,9 @@ REQUEST_TIMEOUT = 10
 
 def tracked_markdown_files() -> list[Path]:
     result = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*.md"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*.md",
+         ":(exclude,glob)evals/specialist-lift/runs/*/inputs/**/*.md",
+         ":(exclude,glob)evals/specialist-lift/runs/*/outputs/**/*.md"],
         cwd=ROOT,
         check=True,
         capture_output=True,

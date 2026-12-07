@@ -1,0 +1,32 @@
+{
+  "kz-re-export-hs-code-spike": {
+    "output_1": "B",
+    "output_2": "A",
+    "output_3": "C"
+  },
+  "middle-corridor-dwell-time": {
+    "output_1": "A",
+    "output_2": "C",
+    "output_3": "B"
+  },
+  "negative-control-monitoring-cadence": {
+    "output_1": "A",
+    "output_2": "B",
+    "output_3": "C"
+  },
+  "post-designation-successor-entity": {
+    "output_1": "C",
+    "output_2": "A",
+    "output_3": "B"
+  },
+  "respondent-bank-derisking-tier1": {
+    "output_1": "C",
+    "output_2": "B",
+    "output_3": "A"
+  },
+  "vasp-stablecoin-offramp": {
+    "output_1": "A",
+    "output_2": "B",
+    "output_3": "C"
+  }
+}

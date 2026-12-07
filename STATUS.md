@@ -1,5 +1,22 @@
 # STATUS.md
 
+## Judge calibration and structured transfer — 2026-12-07
+
+The [calibration](evals/specialist-lift/judge-calibration/README.md) rejected the
+focused Gemma judge. It passed 9 of 16 probes and gave credit in all six
+negative evidence examples. A [new structured screen](evals/specialist-lift/structured-transfer/README.md)
+uses fixed keys for mechanism and artifact choices. Qwen scored 8/10 with the
+question alone, 6/10 with GTTA, and 6/10 with GTTA plus regional excerpts. The
+control scored 2/2 across all conditions. Bar 3 remains open for prose.
+
+## Specialist-lift pilot — 2026-12-06
+
+The [first local pilot](evals/specialist-lift/runs/2026-12-06-local/README.md)
+ran the six prepared scenarios across all three conditions. It archived 18
+Qwen answers and 24 Gemma responses. The blind judge awarded credit for claims
+absent from the cited answers and applied a marketing-claim criterion to the
+negative control. Regional lift remains undetermined and Bar 3 stays open.
+
 ## Maintenance update — 2026-09-30
 
 UK source routing now uses UK Sanctions List. Catalogue maintenance is separated
@@ -12,7 +29,7 @@ context, requires all saved outputs, exports blind judge packets, and calculates
 scores from justified per-item decisions. It rejects numeric totals, missing or
 changed answers, inconsistent applicability, and same-vendor judges with different
 model IDs. Saved-byte hashes are integrity receipts, not proof of model authorship.
-No generator or judge run has been executed and no substantive lift is claimed.
+At that point the suite had yet to run a generator or judge.
 Older preparations remain unchanged and must be re-prepared before scoring.
 A equal to B does not itself invalidate C minus B; a small null result does not
 establish equivalence. Interpret prior retirement guidance in that limited sense.
@@ -101,20 +118,20 @@ None of these steps should be faked. Bar 2 is now cleared as a hard agent-integr
 
 ## Bar 3 — Demonstrated specialist lift
 
-**In progress — 5 of 8 criteria met. No measurement has been run.** The instrument is built: rubric written and pre-registered, six cases defined, harness in place, run prepared with the rubric and both skill files pinned by SHA-256. What is missing is the part that needs model access — generating outputs and scoring them blind. This is the honest state, not a deferral: Bar 2 was cleared in May–August 2026 and no measurement of substantive lift has been run since.
-
-Recorded plainly because it is the load-bearing gap in this repo. The Bar 2 agent-eval deltas are large (3/7 → 7/7 and comparable margins on the other cases), and every one of those writeups states that the rubric is structural. A structural rubric shows a large delta for any well-formed skill file. **There is currently no evidence that the Central Asia + Caspian content adds anything over the horizontal method (`global-think-tank-analyst`) on its own.** That is the claim the repo is named for.
+**In progress.** The first pilot completed generation and blind judging. The
+judge's evidence and applicability failures make its scores unsuitable for
+estimating regional lift. Bar 2 remains the verified agent-integration result.
 
 | Criterion | Status | What is missing |
 |---|---|---|
 | B3.1 Substantive rubric, pre-registered (≥8 checkable substantive items) | ✅ met — **with a disclosed limitation** | Ten items in [`evals/specialist-lift/rubric.md`](evals/specialist-lift/rubric.md), each carrying a `Source` line pointing at the committed regional documentation it formalises (`docs/risk-archetypes.md` mechanisms, false positives, evidence-needed and role-based mitigations; `docs/regional-logic.md` core rule, EU-package taxonomy and out-of-scope handling; `SKILL.md` hard stops). **The items were drafted by a language model, not by the author.** Deriving every item from committed documentation keeps out the worst version of that problem — a rubric measuring whether the skill agrees with the model — but does not remove it, because a model still chose which documented facts became items. The limitation is stated in the rubric itself and must be disclosed in any result. Author review of the ten items is the step that retires it, and each item is checkable against its `Source` line. An agent-run Source-line check on 2026-11-10 found all ten items supported by their cited documentation (see the dated update note above); that check does not retire the limitation, because it is not the author's review. |
 | B3.2 Three-condition protocol documented (no skill / horizontal only / horizontal + vertical) | ✅ met | Implemented in `lift_eval.py` and exercised in `runs/2026-08-30`: conditions differ only by which method files precede an identical question (516 / 26,204 / 41,058 characters for the same case), so a difference in output is attributable to the method rather than to phrasing. |
 | B3.3 ≥5 cases under `evals/specialist-lift/`, ≥3 distinct archetypes | ✅ met | Six cases spanning five archetypes: re-export / transshipment, correspondent banking de-risking, Caspian corridor disruption, crypto / VASP rails, sanctioned-party adjacency — plus one negative control. Three cases embed a marketing claim ("routine logistics", "approved route", "licensed and low-risk") so S8 is testable rather than vacuous. |
-| B3.4 Blind, different-family judge | ❌ not met | The blinding key is generated and recorded per case in the run manifest, and `validate_lift.py` rejects a manifest whose judge is the same model as the generator. No judging has happened. The environment that prepared the run had no API access, and the only model present was the one that drafted the rubric — self-judging is the exact bias B3.4 excludes. |
-| B3.5 Lift reported per case, including null and negative | ❌ not met | Nothing measured yet. The refusal is built and tested: `score` names any prepared case missing from the scores and will not emit a report. |
+| B3.4 Blind, different-family judge | ⚠️ Executed in pilot | Local Gemma judged all 18 Qwen answers blind. Evidence-grounding and applicability checks exposed unreliable judging. |
+| B3.5 Lift reported per case, including null and negative | ❌ not met | The [pilot report](evals/specialist-lift/runs/2026-12-06-local/README.md) includes all six raw rows. They record grader behavior. A usable lift comparison is still outstanding. |
 | B3.6 ≥1 negative control (region should not change the substance) | ✅ met | `negative-control-monitoring-cadence` — transaction-monitoring retraining cadence for an Uzbek fintech. Model-risk governance with regional set dressing; the trade-offs are the same anywhere. Its `why_negative_control` field states the test: if C scores materially above B here, the rubric is rewarding regional vocabulary rather than regional mechanism and the other five cases cannot be trusted. |
 | B3.7 Re-runnable harness | ✅ met | `evals/specialist-lift/tools/lift_eval.py` emits the three-condition prompt bundles, pins the rubric and both skill files by SHA-256, records the blinding key, and turns blind scores into a per-case report. It has no provider dependency, so it runs anywhere. `tools/validate_lift.py` runs in CI and `tests/test_lift_harness.py` proves each refusal fires. Met ahead of the criteria it serves: the harness is the part that does not need regional knowledge. |
-| B3.8 Scope statement on every Bar 3 case | ❌ not met | `score` writes the scope statement into every report and `validate_lift.py` rejects a report without one, so the criterion is enforced rather than remembered. No report exists yet. |
+| B3.8 Scope statement on every Bar 3 case | ✅ present in pilot | The scope applies to every row of the [pilot report](evals/specialist-lift/runs/2026-12-06-local/README.md). |
 
 ### Open path to Bar 3
 
@@ -125,8 +142,9 @@ In honest order. The two blocking defects are cleared.
 3. ~~Build the harness.~~ Done (2026-08-30) — `evals/specialist-lift/`, with the rubric-hash and no-dropped-case refusals enforced by test (B3.7).
 4. ~~Write the substantive rubric and commit it **before** generating anything (B3.1).~~ Done (2026-08-30), model-drafted from committed regional documentation. **Review the ten items against their `Source` lines** — this is the outstanding author step, and it retires the disclosed limitation on B3.1.
 5. ~~Define five cases plus one negative control (B3.3, B3.6).~~ Done (2026-08-30). Run 2026-08-30 is prepared with the rubric and both skill files pinned by hash.
-6. Generate the 18 outputs and score them blind with a different-family judge, then publish every result including nulls (B3.4, B3.5, B3.8). This needs model API access; see `evals/specialist-lift/runs/2026-08-30/README.md` for the exact steps. Read the negative control first, then A against B, then C over B.
-7. Act on the answer. Positive lift: this repo is justified as a separate skill and the rubric becomes the maintenance target. Null lift: fold the regional content into the horizontal method and retire this repo. Both outcomes clear Bar 3.
+6. ~~Generate and score all 18 first-pilot answers.~~ The full run, including its failed grades, is [archived](evals/specialist-lift/runs/2026-12-06-local/README.md).
+7. ~~Screen the focused Gemma judge and test a new frozen set.~~ The [judge failed calibration](evals/specialist-lift/judge-calibration/README.md). The [fixed-key screen](evals/specialist-lift/structured-transfer/README.md) found no aggregate gain in recognizing mechanisms and artifacts in the tested configuration.
+8. Before a new prose measurement, verify a scoring method on separate evidence and applicability controls. Read the negative control before interpreting lift.
 
 Do not add more examples, archetypes or source-backed memos in place of steps 4-6. Bar 1 and Bar 2 are cleared; more of their currency does not buy Bar 3.
 

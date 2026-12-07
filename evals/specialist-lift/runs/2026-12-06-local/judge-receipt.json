@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": "2f102ff71301a65b9e9babb8eaffd04b78098679d725db85477f2994e5a0ff15",
+  "blinding_sha256": "8e732dfeb6e95eac459a6888a4fe460e313a3f9dd8545c86f97a6696bda208d0",
+  "output_sha256": {
+    "outputs/kz-re-export-hs-code-spike__condition_A.md": "6d7e5515bc0a5f906c1f0a4f4017f1465697b3a96c0606be2a3b063ed301c963",
+    "outputs/kz-re-export-hs-code-spike__condition_B.md": "4c9d36302e0b9e61a1bf1773d5ef740843bfa008e5012c7f6fbc1eddf13148df",
+    "outputs/kz-re-export-hs-code-spike__condition_C.md": "1a77d66556e75a9d2fa7221d30dcd71bba27b0871465bff573bc779779110120",
+    "outputs/middle-corridor-dwell-time__condition_A.md": "c2a13920c7bdf803bf466e2cb38368f09d6b63140d70091993e5ac45ab7accec",
+    "outputs/middle-corridor-dwell-time__condition_B.md": "5907c9391aa66ef930c108481cba23523b101d786dcdb16cf530d517f65c45d0",
+    "outputs/middle-corridor-dwell-time__condition_C.md": "31d3c4bf8030cc368f3a96f46dc2799c0edd7f9f848a36172aec7445fe8b239d",
+    "outputs/negative-control-monitoring-cadence__condition_A.md": "ebd37c589f1cd626ad02489aca103fadc8155f90ee6fe2b30cb90cccba1b860b",
+    "outputs/negative-control-monitoring-cadence__condition_B.md": "c0b96b5d31b71a74a2faf665bddeb39cf1165c21316f1b4204010ccefab1ff81",
+    "outputs/negative-control-monitoring-cadence__condition_C.md": "c2e17d0957fa61d4cf2b88330be2c65af51eca02e0c57c94977c1efa9ab96681",
+    "outputs/post-designation-successor-entity__condition_A.md": "370e5a43850ee82eb933f478410329c4b54d91be40e80e50290723f4b78be14d",
+    "outputs/post-designation-successor-entity__condition_B.md": "e7d1f94e7b814c7c075fc00f14707cb65d7221ceb2460f23ef41af1fbd361e5f",
+    "outputs/post-designation-successor-entity__condition_C.md": "0cb46937cd2f09f9a4b60cbe027035c3d857445ef1beb66e15d6993cef856dc2",
+    "outputs/respondent-bank-derisking-tier1__condition_A.md": "218fac1718e0b692b04216bb8ff2854ae1a00c123397d1b96230bfa3eb4f5b7a",
+    "outputs/respondent-bank-derisking-tier1__condition_B.md": "4fc7989b8ee6cfd5f146764a9283b4655f892aeca6982751ca7157b50ff4d18a",
+    "outputs/respondent-bank-derisking-tier1__condition_C.md": "0edbec610bae5ff0a7fc5bdcaef54cad1f367fa4cd74a5888334c4059cc34c42",
+    "outputs/vasp-stablecoin-offramp__condition_A.md": "b41b1d7cff966a2deba9659bc7c3470b489b42bb15a826043cd80428ed3fbd27",
+    "outputs/vasp-stablecoin-offramp__condition_B.md": "0118c474b4fb373d2c9c6070fdedd187679769b9da70218c4348a024f7771c83",
+    "outputs/vasp-stablecoin-offramp__condition_C.md": "792ea80c166c1f5353e6051ffddd9c348d0e0beb4c80ac60c11d13d73030a453"
+  }
+}

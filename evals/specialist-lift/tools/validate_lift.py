@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from integrity import PROTOCOL, build_report, check_prepared
@@ -130,6 +131,19 @@ def check_runs() -> None:
             errors.append(f"{run_dir.name}: {exc}")
 
 
+def check_followup_reports() -> None:
+    for name, script in (("judge-calibration", "calibrate.py"), ("structured-transfer", "score.py")):
+        study = SUITE / name
+        if not study.is_dir():
+            continue
+        result = subprocess.run([sys.executable, script, "responses.jsonl"], cwd=study,
+                                capture_output=True, text=True)
+        if result.returncode:
+            errors.append(f"{name}: replay failed: {result.stderr.strip()}")
+        elif not (study / "report.json").is_file() or (study / "report.json").read_text() != result.stdout:
+            errors.append(f"{name}: archived report differs from replay")
+
+
 def main() -> int:
     if not ARCHETYPES.exists():
         print(f"ERROR: {ARCHETYPES.relative_to(ROOT)} is missing", file=sys.stderr)
@@ -141,6 +155,7 @@ def main() -> int:
     check_rubric(rubric_ready)
     check_cases(known_archetypes(), suite_ready=rubric_ready)
     check_runs()
+    check_followup_reports()
 
     for note in notes:
         print(f"note: {note}")

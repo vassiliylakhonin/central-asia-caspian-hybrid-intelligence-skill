@@ -1,5 +1,14 @@
 # STATUS.md
 
+## Typed document checks — 2026-12-07
+
+The [compact checker](docs/compact-packet-check.md) now accepts caller-attested
+document fields for dated status and direct comparison. On [nine new packets](evals/specialist-lift/typed-document-checks/README.md),
+it held three unsupported `SUPPORTED` candidates that the base check released.
+It held none of the 11 status-and-citation matches. Four other fixture misses
+still passed. The check depends on accurate annotations and the structured
+claim status.
+
 ## Compact packet release check — 2026-12-07
 
 The [packet check](docs/compact-packet-check.md) validates source IDs and quotes,

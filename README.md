@@ -161,6 +161,8 @@ In an [open-response source-packet screen](evals/specialist-lift/compact-evidenc
 
 The [compact packet check](docs/compact-packet-check.md) separates quoted sources from requests for missing records and holds answers with broken references or mishandled declared conflicts. In a [new eight-packet test](evals/specialist-lift/compact-packet-check/README.md), it held four of 13 fixture misses after the caller supplied the known evidence-mode label. Nine key misses still passed.
 
+With caller-verified document fields, it also checks status by a cutoff date and whether a pair of measurements is comparable. In a [separate nine-packet test](evals/specialist-lift/typed-document-checks/README.md), those checks held all three previously released `SUPPORTED` responses on negative fixtures. All 11 status-and-citation matches passed.
+
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 
 Human review is required before operational use. The skill does not provide legal advice, sanctions clearance, or payment enforcement. The [guardrails](docs/guardrails.md) define these boundaries.

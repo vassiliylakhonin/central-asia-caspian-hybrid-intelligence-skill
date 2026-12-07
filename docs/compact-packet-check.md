@@ -60,6 +60,31 @@ ID in `citations` with a verbatim quote before referencing that ID in prose.
 Reserve `src-` IDs for supplied evidence. Describe a record still needed with
 its type, fields, and scope.
 
+## Document fields supplied by the caller
+
+When the caller has verified structured fields against the source documents,
+include an optional `document_check` in the packet. The checker uses it for
+answers marked `SUPPORTED`. This status endorses the affirmative proposition
+in the check, either that the required status applied or that the comparison
+is valid. Include that meaning in the candidate's instructions. The checker
+returns a verification request when a needed field or source is missing.
+Keep the metadata with the evidence owner and the candidate separate. Packets
+with no `document_check` use the citation and conflict checks described above.
+
+- **Status by a decision date** uses `kind` set to `status_at_date`, an `entity`,
+  a `required_status`, a `decision_date`, and `rows`. Each row has `source_id`,
+  `entity`, `status`, `status_on` and `available_on`. The two dates say when the
+  status applied and when the record was available. Use `YYYY-MM-DD`. Cite a
+  latest eligible row for the same entity that records the required status.
+  A later status or a record first available after the decision date falls
+  outside the check. If the latest eligible rows disagree on status, ask for
+  the controlling record.
+- **Direct comparison** uses `kind` set to `comparison` and `rows` containing
+  the two source observations. Each row has `source_id`, `measure`, `unit`,
+  `scope`, and `period`. Supply normalized labels for the fields. Cite both
+  source records. Matching fields establish comparability for this check.
+  Numerical interpretation and any conversion use their own evidence.
+
 `PASS` confirms these mechanical checks. A verbatim quote can still be
 irrelevant or misinterpreted. The check catches literal reuse of provided text
 or a matching supplied title and scope, while paraphrased duplication may need

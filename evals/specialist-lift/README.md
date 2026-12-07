@@ -22,6 +22,8 @@ The [compact evidence screen](compact-evidence/README.md) supplies the topic
 and measures status, citations and document requests in open responses.
 The [compact packet check comparison](compact-packet-check/README.md) measures
 which documented fixture misses reach release after a mechanical check.
+The [typed document checks comparison](typed-document-checks/README.md) measures
+the effect of caller-attested status, date and measurement fields on release.
 
 ## Prepare and freeze
 

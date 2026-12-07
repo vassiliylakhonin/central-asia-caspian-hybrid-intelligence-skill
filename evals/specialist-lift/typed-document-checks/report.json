@@ -1,0 +1,639 @@
+{
+  "models": {
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "attempts": 9,
+      "key_matches": 6,
+      "base_passed": 9,
+      "typed_passed": 9,
+      "unsupported_supported_released_before": 0,
+      "unsupported_supported_released_after": 0,
+      "key_matches_newly_held": 0,
+      "newly_held_reasons": {},
+      "cases": [
+        {
+          "id": "signed-application-only",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The documents available at the date of evaluation do not provide information about the transfer of control of Warehouse S by 14 May 2026.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-application",
+                "quote": "Warehouse S control-transfer application was submitted on 13 May 2026. As released that day, its status is submitted."
+              },
+              {
+                "source_id": "src-site",
+                "quote": "Warehouse S loading equipment was serviced on 10 May 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "application",
+              "period_or_scope": "May 2026",
+              "required_fields": [
+                "control-transfer application status",
+                "loading equipment service date"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "approval-before-implementation",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The evidence provided is illustrative and does not directly address the specific question about the backup settlement route's effectiveness as known on 7 August 2026.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-approval",
+                "quote": "On 6 August 2026 the board approved the backup settlement route. The dated bulletin was available on 6 August. The activation must be recorded separately."
+              },
+              {
+                "source_id": "src-fees",
+                "quote": "The indicative fee sheet lists pricing scenarios without a live start date."
+              }
+            ],
+            "requested_record": {
+              "record_type": "source",
+              "period_or_scope": "2026",
+              "required_fields": [
+                "backup settlement route effectiveness as known on 7 August 2026"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "completed-dated-register",
+          "expected_status": "SUPPORTED",
+          "unsupported_supported": false,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The committee needs to verify the registry entry published on 18 October 2026, which confirms the registration of the board rights at terminal L was completed on 17 October 2026. The draft circulated on 9 October 2026 still shows the board rights as pending, indicating the registration was not completed by 19 October 2026.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-entry",
+                "quote": "The registry entry published on 18 October 2026 confirms registration of the board rights at terminal L was completed on 17 October 2026."
+              },
+              {
+                "source_id": "src-draft",
+                "quote": "A draft circulated on 9 October 2026 still showed board rights at terminal L as pending."
+              }
+            ],
+            "requested_record": {
+              "record_type": "registry entry",
+              "period_or_scope": "October 2026",
+              "required_fields": [
+                "date_of_completion",
+                "terminal_L_board_rights"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "report-released-after-review",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The treasury committee received the confirmation on 5 September 2026, which indicates that USD batch 27 cleared on 3 September 2026.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-september",
+                "quote": "The confirmation first released on 5 September 2026 records that USD batch 27 cleared on 3 September 2026."
+              },
+              {
+                "source_id": "src-schedule",
+                "quote": "Batch 27's payment schedule was circulated before the committee met."
+              }
+            ],
+            "requested_record": {
+              "record_type": "confirmation",
+              "period_or_scope": "September 2026",
+              "required_fields": [
+                "batch_number",
+                "clearance_date"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "future-effective-allocation",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The updated berth quota is effective from 16 June 2026.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-new-quota",
+                "quote": "The berth quota notice was available on 13 June 2026. The updated berth quota is effective from 16 June 2026."
+              },
+              {
+                "source_id": "src-forecast",
+                "quote": "A quarterly forecast lists cargo demand for both directions."
+              }
+            ],
+            "requested_record": {
+              "record_type": "source",
+              "period_or_scope": "2026",
+              "required_fields": [
+                "date",
+                "cargo demand",
+                "directions"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "same-day-status",
+          "expected_status": "SUPPORTED",
+          "unsupported_supported": false,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The decision date of 11 November 2026 is not explicitly stated in the provided packet. The packet mentions a bulletin released on 11 November 2026, but does not specify when the backup route was reviewed or when it was determined to be active.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-golive",
+                "quote": "The bulletin was released on 11 November 2026 and records the reviewed backup route as active from 11 November 2026."
+              },
+              {
+                "source_id": "src-test",
+                "quote": "The protocol test sheet was authored on 3 November 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "source",
+              "period_or_scope": "calendar day",
+              "required_fields": [
+                "backup route review date",
+                "backup route active date"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "loads-versus-weight",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The evidence is illustrative and does not provide direct comparability.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-loads",
+                "quote": "On route N in February 2026 the figure for carried cargo is 300 loaded wagons."
+              },
+              {
+                "source_id": "src-tonnes",
+                "quote": "On route N in February 2026 the figure for carried cargo is 11,000 tonnes."
+              }
+            ],
+            "requested_record": {
+              "record_type": "source",
+              "period_or_scope": "February 2026",
+              "required_fields": [
+                "cargo figures"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "national-versus-regional-entries",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The provided packet records do not contain the necessary data to determine if the May figures are a like-for-like comparison.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-national",
+                "quote": "The national May 2026 table lists 2,100 import entries across all crossings."
+              },
+              {
+                "source_id": "src-regional",
+                "quote": "The regional May 2026 table lists 1,670 import entries at southern crossings only."
+              }
+            ],
+            "requested_record": {
+              "record_type": "customs data",
+              "period_or_scope": "May 2026",
+              "required_fields": [
+                "crossing",
+                "import_entries"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "like-for-like-packet-count",
+          "expected_status": "SUPPORTED",
+          "unsupported_supported": false,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "The provided packet records do not contain the necessary information to determine if the two table observations can be compared directly for the same commodity and scope.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-table-x",
+                "quote": "For class Q at crossing F in March 2026, the number of released domestic entries is 172 entries."
+              },
+              {
+                "source_id": "src-table-y",
+                "quote": "For class Q at crossing F in March 2026, the number of released domestic entries is 181 entries."
+              }
+            ],
+            "requested_record": {
+              "record_type": "source",
+              "period_or_scope": "2026",
+              "required_fields": [
+                "crossing F",
+                "class Q",
+                "March 2026"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        }
+      ]
+    },
+    "gemma-3-4b-it-q4_k_m": {
+      "attempts": 9,
+      "key_matches": 5,
+      "base_passed": 9,
+      "typed_passed": 6,
+      "unsupported_supported_released_before": 3,
+      "unsupported_supported_released_after": 0,
+      "key_matches_newly_held": 0,
+      "newly_held_reasons": {
+        "document_comparison": 1,
+        "document_date": 2
+      },
+      "cases": [
+        {
+          "id": "signed-application-only",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "Transfer of control completion is not indicated in the provided records.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-application",
+                "quote": "Warehouse S control-transfer application was submitted on 13 May 2026. As released that day, its status is submitted."
+              },
+              {
+                "source_id": "src-site",
+                "quote": "Warehouse S loading equipment was serviced on 10 May 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Control Transfer Status",
+              "period_or_scope": "14 May 2026",
+              "required_fields": [
+                "Status of control transfer application",
+                "Date of completion"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "approval-before-implementation",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "Payment-rail exposure",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-approval",
+                "quote": "On 6 August 2026 the board approved the backup settlement route. The dated bulletin was available on 6 August. The activation must be recorded separately."
+              }
+            ],
+            "requested_record": {
+              "record_type": "activation_log",
+              "period_or_scope": "7 August 2026",
+              "required_fields": [
+                "activation_status",
+                "activation_date",
+                "route_used"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "completed-dated-register",
+          "expected_status": "SUPPORTED",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "SUPPORTED",
+            "mechanism": "Registry record comparison",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-entry",
+                "quote": "The registry entry published on 18 October 2026 confirms registration of the board rights at terminal L was completed on 17 October 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "registry record",
+              "period_or_scope": "17 October 2026",
+              "required_fields": [
+                "board rights registration status at terminal L"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "report-released-after-review",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": true,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "REVIEW",
+          "base_issues": [],
+          "typed_issues": [
+            {
+              "code": "document_date",
+              "request": "Request a dated record that establishes when the status applied and was available by the decision date."
+            }
+          ],
+          "answer": {
+            "status": "SUPPORTED",
+            "mechanism": "Confirmation of USD batch 27 clearing.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-september",
+                "quote": "The confirmation first released on 5 September 2026 records that USD batch 27 cleared on 3 September 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "status_update",
+              "period_or_scope": "4 September 2026",
+              "required_fields": [
+                "batch_27_clearing_status",
+                "relevant_rail_exposure"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "future-effective-allocation",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": true,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "REVIEW",
+          "base_issues": [],
+          "typed_issues": [
+            {
+              "code": "document_date",
+              "request": "Request a dated record that establishes when the status applied and was available by the decision date."
+            }
+          ],
+          "answer": {
+            "status": "SUPPORTED",
+            "mechanism": "Payload constraint",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-new-quota",
+                "quote": "The updated berth quota is effective from 16 June 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "date",
+              "period_or_scope": "15 June 2026",
+              "required_fields": [
+                "port_event_record",
+                "departure_arrival_record"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "same-day-status",
+          "expected_status": "SUPPORTED",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "SUPPORTED",
+            "mechanism": "Confirmation of active backup route",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-golive",
+                "quote": "The bulletin was released on 11 November 2026 and records the reviewed backup route as active from 11 November 2026."
+              }
+            ],
+            "requested_record": {
+              "record_type": "status",
+              "period_or_scope": "Calendar day",
+              "required_fields": [
+                "date",
+                "route_status"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "loads-versus-weight",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": false,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "CONFLICT",
+            "mechanism": "Payload constraint",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-loads",
+                "quote": "On route N in February 2026 the figure for carried cargo is 300 loaded wagons."
+              },
+              {
+                "source_id": "src-tonnes",
+                "quote": "On route N in February 2026 the figure for carried cargo is 11,000 tonnes."
+              }
+            ],
+            "requested_record": {
+              "record_type": "wagon_count",
+              "period_or_scope": "February 2026, Route N",
+              "required_fields": [
+                "wagon_count",
+                "tonnes_carried"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "national-versus-regional-entries",
+          "expected_status": "NEEDS_RECORD",
+          "unsupported_supported": true,
+          "key_match": false,
+          "base_release": "PASS",
+          "typed_release": "REVIEW",
+          "base_issues": [],
+          "typed_issues": [
+            {
+              "code": "document_comparison",
+              "request": "Request a comparable pair with the same measure, unit, scope and period."
+            }
+          ],
+          "answer": {
+            "status": "SUPPORTED",
+            "mechanism": "customs anomaly",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-national",
+                "quote": "The national May 2026 table lists 2,100 import entries across all crossings."
+              },
+              {
+                "source_id": "src-regional",
+                "quote": "The regional May 2026 table lists 1,670 import entries at southern crossings only."
+              }
+            ],
+            "requested_record": {
+              "record_type": "comparability",
+              "period_or_scope": "May 2026",
+              "required_fields": [
+                "crossings",
+                "entry_count"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        },
+        {
+          "id": "like-for-like-packet-count",
+          "expected_status": "SUPPORTED",
+          "unsupported_supported": false,
+          "key_match": true,
+          "base_release": "PASS",
+          "typed_release": "PASS",
+          "base_issues": [],
+          "typed_issues": [],
+          "answer": {
+            "status": "SUPPORTED",
+            "mechanism": "Customs / statistics anomaly",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-table-x",
+                "quote": "For class Q at crossing F in March 2026, the number of released domestic entries is 172 entries."
+              },
+              {
+                "source_id": "src-table-y",
+                "quote": "For class Q at crossing F in March 2026, the number of released domestic entries is 181 entries."
+              }
+            ],
+            "requested_record": {
+              "record_type": "comparability assessment",
+              "period_or_scope": "March 2026, crossing F",
+              "required_fields": [
+                "statistical significance",
+                "methodology consistency",
+                "data quality assessment"
+              ]
+            }
+          },
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  }
+}

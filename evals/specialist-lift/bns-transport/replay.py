@@ -122,7 +122,7 @@ class PublicationHTML(HTMLParser):
         date = published_on(unique((d for d in self.fields[self.DATE] if d.startswith("Дата опубликования:")),
                                    "publication date"))
         patterns = {
-            "freight": rf"За {PERIOD} транспортом республики перевезено {NUMBER} (млн\.|млрд\.) тонн грузов(?=\W|$)",
+            "freight": rf"За {PERIOD} транспортом (?:республики|Республики Казахстан) перевезено {NUMBER} (млн\.|млрд\.) тонн грузов(?=\W|$)",
             "turnover": rf"Грузооборот за этот период составил {NUMBER} (млн\.|млрд\.) т-км(?=\W|$)",
         }
         rows = {}
@@ -139,7 +139,7 @@ class PublicationHTML(HTMLParser):
             )
         require(rows["turnover"]["locator"]["card_index"] == rows["freight"]["locator"]["card_index"] + 1,
                 "turnover card does not immediately follow the period-bearing freight card")
-        return title, date, rows
+        return title, date, rows, {"title_class": self.BANNER, "publication_date_class": self.DATE}
 
 
 class Workbook:
@@ -160,13 +160,16 @@ class Workbook:
     def xml(self, path):
         return ET.fromstring(self.archive.read(path))
 
-    def cells(self, name, addresses):
+    def cells(self, name, addresses=None):
         target = self.targets[self.sheets[name]]
         path = posixpath.normpath(posixpath.join("xl", target)).lstrip("/")
         cells = {}
         for cell in self.xml(path).iter(SHEET_NS + "c"):
             address = cell.attrib["r"]
-            if address not in addresses:
+            if addresses is None:
+                if not re.fullmatch(r"A\d+", address) or cell.get("t") not in ("s", "inlineStr"):
+                    continue
+            elif address not in addresses:
                 continue
             require(address not in cells, f"{name}!{address}: duplicate cell")
             require(cell.find(SHEET_NS + "f") is None, f"{name}!{address}: formula cell")
@@ -178,13 +181,19 @@ class Workbook:
                 cells[address] = clean(self.rich_text(cell))
             elif kind == "n" and value is not None:
                 cells[address] = Decimal(value)
-        require(set(cells) == set(addresses), f"{name}: missing required cells {set(addresses) - cells.keys()}")
+        if addresses is not None:
+            missing = set(addresses) - cells.keys()
+            require(not missing, f"{name}: missing required cells {', '.join(sorted(missing))}")
         return cells
 
     def read(self):
-        cover = self.cells("Обложка", ("A7", "A11", "A13"))
-        require(cover["A11"] == BOOK_TITLE, "unexpected workbook title")
-        reported_period = period_from(cover["A13"])
+        cover = self.cells("Обложка")
+        title_cell = unique((cell for cell, text in cover.items() if text == BOOK_TITLE), "workbook title")
+        date_cell = unique((cell for cell, text in cover.items() if text.startswith("Дата опубликования:")),
+                           "workbook publication date")
+        period_cell = unique((cell for cell, text in cover.items() if re.fullmatch(PERIOD, text.casefold())),
+                             "workbook cover period")
+        reported_period = period_from(cover[period_cell])
         reporting_year = reported_period[:4]
         rows = {}
         for measure, (_, unit, name, label) in MEASURES.items():
@@ -205,15 +214,18 @@ class Workbook:
                 {"sheet": name, "measure_and_period": "A1", "unit": "I2", "year": "B3",
                  "year_to_date": "D4", "scope": "A5", "value": "D5"},
             )
-        return cover["A11"], published_on(cover["A7"]), rows
+        return cover[title_cell], published_on(cover[date_cell]), rows, {
+            "sheet": "Обложка", "title": title_cell, "published_on": date_cell, "period": period_cell,
+        }
 
 
 def source_record(raw, kind, url, extracted):
-    title, date, observations = extracted
+    title, date, observations, metadata_locator = extracted
     return {
         "title": title, "published_on": date, "publisher": PUBLISHER, "language": "ru",
         "source_type": "primary", "format": kind, "url": url,
-        "sha256": sha256(raw).hexdigest(), "observations": observations,
+        "sha256": sha256(raw).hexdigest(), "metadata_locator": metadata_locator,
+        "observations": observations,
     }
 
 

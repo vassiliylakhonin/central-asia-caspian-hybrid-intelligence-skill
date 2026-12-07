@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay two BNS Kazakhstan transport releases through the compact packet decision."""
+"""Replay BNS Kazakhstan transport releases through the compact packet decision."""
 
 from __future__ import annotations
 
@@ -26,12 +26,17 @@ PUBLISHER = "Bureau of National Statistics of Kazakhstan"
 SITE = "https://stat.gov.kz"
 PUBLICATIONS = "/ru/industries/businessstatistics/stat-transport/publications/"
 APPENDIX = "/api/iblock/element/{}/file/ru/"
-EDITIONS = {"feb": ("281424", "281427"), "oct": ("355050", "355053")}
+EDITIONS = {
+    "feb": ("281424", "281427"),
+    "sep": ("352901", "352904"),
+    "oct": ("355050", "355053"),
+}
+CROSS_PERIOD_CASES = (("different-period", "feb", "oct"), ("jun-sep-different-period", "jun", "sep"))
 COUNTRY = "Республика Казахстан"
 BOOK_TITLE = "Основные показатели работы транспорта в Республике Казахстан"
 MONTHS = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
 PERIOD = r"(январь)[-–—]([а-яё]+) (20\d{2})\s*(?:года|г\.?)"
-NUMBER = r"(\d+(?:,\d+)?)"
+NUMBER = r"(\d+(?:[.,]\d+)?)"
 SIZE = {"тыс.": 1_000, "млн.": 1_000_000, "млрд.": 1_000_000_000}
 MEASURES = {
     "freight": ("tonne", "тонн", "4.", "Перевозки грузов всеми видами транспорта"),
@@ -133,10 +138,12 @@ class PublicationHTML(HTMLParser):
             if measure == "freight":
                 require(period_from(match[0]) == period, "freight card period differs from heading")
             value, scale = match.groups()[-2:]
-            rows[measure] = observation(
+            row = observation(
                 measure, period, Decimal(value.replace(",", ".")), scale.casefold(), f"{scale} {MEASURES[measure][1]}",
                 {"heading_class": self.BANNER, "card_class": self.CARD, "card_index": index},
             )
+            row["original_number"] = value
+            rows[measure] = row
         require(rows["turnover"]["locator"]["card_index"] == rows["freight"]["locator"]["card_index"] + 1,
                 "turnover card does not immediately follow the period-bearing freight card")
         return title, date, rows, {"title_class": self.BANNER, "publication_date_class": self.DATE}
@@ -279,8 +286,9 @@ def evaluate(receipts):
             cases[f"{edition}-{measure}"] = result
         cases[f"{edition}-different-measure"] = decision(
             lookup(edition, "html", "freight"), lookup(edition, "xlsx", "turnover"))
-    if len(receipts) == 2:
-        cases["different-period"] = decision(lookup("feb", "html", "freight"), lookup("oct", "xlsx", "freight"))
+    for case, earlier, later in CROSS_PERIOD_CASES:
+        if earlier in receipts and later in receipts:
+            cases[case] = decision(lookup(earlier, "html", "freight"), lookup(later, "xlsx", "freight"))
     return cases
 
 

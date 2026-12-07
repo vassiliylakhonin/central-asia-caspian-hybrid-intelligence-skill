@@ -24,3 +24,14 @@ Expected checks:
 Use decimal scale conversion and half-up rounding to the precision displayed in
 HTML. Record rejected layout assumptions and any adaptation after the freeze.
 The two formats share a publisher and this run calls no language model.
+
+## Follow-up after the October adaptation
+
+Apply the already committed October-compatible extractor to September
+first. Preserve the first outcome and the September source records. If
+September requires a change, freeze the adapted parser before retrieving
+the June release (publication 347696) and its linked workbook. Apply the same
+expected comparisons and rounding checks to June. Compare June HTML mass
+with September XLSX mass as an additional `period` control. Publication URLs
+may be registered after the freeze. Any change in extraction logic after
+accessing a release belongs to a subsequent compatibility run.

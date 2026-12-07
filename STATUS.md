@@ -1,5 +1,15 @@
 # STATUS.md
 
+## Official transport source extraction — 2026-12-07
+
+The [Kazakhstan BNS transport replay](evals/specialist-lift/bns-transport/README.md)
+passes independently extracted HTML and XLSX fields to the deterministic
+decision. Eight same-edition quantities agree at headline precision. Four
+cross-measure controls and two cross-period controls require a different
+record. October exposed changes in the cover and wording, and September
+exposed mixed decimal marks. The adapted reader was frozen before retrieving
+June and passed that unseen edition of the same series without further changes.
+
 ## Document decisions before generation — 2026-12-07
 
 The [compact packet tool](docs/compact-packet-check.md#decide-before-composing-an-answer)

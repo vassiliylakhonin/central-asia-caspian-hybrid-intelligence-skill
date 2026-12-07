@@ -1,0 +1,410 @@
+{
+  "feb": {
+    "html": {
+      "title": "Транспорт в Республике Казахстан (январь-февраль 2026г.)",
+      "published_on": "2026-03-12",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "html",
+      "url": "https://stat.gov.kz/ru/industries/businessstatistics/stat-transport/publications/281424/",
+      "sha256": "37c8301d016e9228129dd1c7e8144c06d92c42bd06a62ad16e40b5ec0cf6adeb",
+      "metadata_locator": {
+        "title_class": "banner-breadcrumbs-info__title",
+        "publication_date_class": "banner-breadcrumbs-item__text"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-02",
+          "displayed_value": "163.3",
+          "scale": 1000000,
+          "original_label": "млн. тонн",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 2
+          },
+          "original_number": "163,3"
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-02",
+          "displayed_value": "88.6",
+          "scale": 1000000000,
+          "original_label": "млрд. т-км",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 3
+          },
+          "original_number": "88,6"
+        }
+      }
+    },
+    "xlsx": {
+      "title": "Основные показатели работы транспорта в Республике Казахстан",
+      "published_on": "2026-03-16",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "xlsx",
+      "url": "https://stat.gov.kz/api/iblock/element/281427/file/ru/",
+      "sha256": "4cd0856fc02fec01b4419c9b314cead3fb805719cb41a3bb6c626edffe249360",
+      "metadata_locator": {
+        "sheet": "Обложка",
+        "title": "A11",
+        "published_on": "A7",
+        "period": "A13"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-02",
+          "displayed_value": "163303.85",
+          "scale": 1000,
+          "original_label": "тыс. тонн",
+          "locator": {
+            "sheet": "4.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-02",
+          "displayed_value": "88630.42",
+          "scale": 1000000,
+          "original_label": "млн. т-км",
+          "locator": {
+            "sheet": "5.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        }
+      }
+    }
+  },
+  "jun": {
+    "html": {
+      "title": "Транспорт в Республике Казахстан (январь-июнь 2026г.)",
+      "published_on": "2026-07-13",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "html",
+      "url": "https://stat.gov.kz/ru/industries/businessstatistics/stat-transport/publications/347696/",
+      "sha256": "0f6591c8c13245d57e45ce0573e6c89eb4cc33acf67c92aa751063ac2939eaa1",
+      "metadata_locator": {
+        "title_class": "banner-breadcrumbs-info__title",
+        "publication_date_class": "banner-breadcrumbs-item__text"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-06",
+          "displayed_value": "462.7",
+          "scale": 1000000,
+          "original_label": "млн. тонн",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 2
+          },
+          "original_number": "462,7"
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-06",
+          "displayed_value": "255.8",
+          "scale": 1000000000,
+          "original_label": "млрд. т-км",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 3
+          },
+          "original_number": "255,8"
+        }
+      }
+    },
+    "xlsx": {
+      "title": "Основные показатели работы транспорта в Республике Казахстан",
+      "published_on": "2026-07-13",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "xlsx",
+      "url": "https://stat.gov.kz/api/iblock/element/347699/file/ru/",
+      "sha256": "ff69ce1f4458d9c1367c4062352a6cd0a62b04083a7ac93f60c92b060903e582",
+      "metadata_locator": {
+        "sheet": "Обложка",
+        "title": "A16",
+        "published_on": "A11",
+        "period": "A19"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-06",
+          "displayed_value": "462663.56",
+          "scale": 1000,
+          "original_label": "тыс. тонн",
+          "locator": {
+            "sheet": "4.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-06",
+          "displayed_value": "255817.02",
+          "scale": 1000000,
+          "original_label": "млн. т-км",
+          "locator": {
+            "sheet": "5.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        }
+      }
+    }
+  },
+  "sep": {
+    "html": {
+      "title": "Транспорт в Республике Казахстан (январь-сентябрь 2026г.)",
+      "published_on": "2026-10-12",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "html",
+      "url": "https://stat.gov.kz/ru/industries/businessstatistics/stat-transport/publications/352901/",
+      "sha256": "cd45d622edcc8e6dd902215ba16c08f57c7a63cade91d2ec25baa8b0c5846fbe",
+      "metadata_locator": {
+        "title_class": "banner-breadcrumbs-info__title",
+        "publication_date_class": "banner-breadcrumbs-item__text"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-09",
+          "displayed_value": "712.1",
+          "scale": 1000000,
+          "original_label": "млн. тонн",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 2
+          },
+          "original_number": "712.1"
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-09",
+          "displayed_value": "385.9",
+          "scale": 1000000000,
+          "original_label": "млрд. т-км",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 3
+          },
+          "original_number": "385,9"
+        }
+      }
+    },
+    "xlsx": {
+      "title": "Основные показатели работы транспорта в Республике Казахстан",
+      "published_on": "2026-10-12",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "xlsx",
+      "url": "https://stat.gov.kz/api/iblock/element/352904/file/ru/",
+      "sha256": "5a26c3af66ecaf2e07e6c6e922d005ff8d1c667ed61011083fbe344aa436e341",
+      "metadata_locator": {
+        "sheet": "Обложка",
+        "title": "A16",
+        "published_on": "A11",
+        "period": "A19"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-09",
+          "displayed_value": "712080.84",
+          "scale": 1000,
+          "original_label": "тыс. тонн",
+          "locator": {
+            "sheet": "4.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-09",
+          "displayed_value": "385876.31",
+          "scale": 1000000,
+          "original_label": "млн. т-км",
+          "locator": {
+            "sheet": "5.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        }
+      }
+    }
+  },
+  "oct": {
+    "html": {
+      "title": "Транспорт в Республике Казахстан (январь-октябрь 2026г.)",
+      "published_on": "2026-11-12",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "html",
+      "url": "https://stat.gov.kz/ru/industries/businessstatistics/stat-transport/publications/355050/",
+      "sha256": "2130ac71f7464f65d48b4633c11c9cd6267365ed5426b27915e1060bca950d87",
+      "metadata_locator": {
+        "title_class": "banner-breadcrumbs-info__title",
+        "publication_date_class": "banner-breadcrumbs-item__text"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-10",
+          "displayed_value": "796.2",
+          "scale": 1000000,
+          "original_label": "млн. тонн",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 2
+          },
+          "original_number": "796,2"
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-10",
+          "displayed_value": "430.3",
+          "scale": 1000000000,
+          "original_label": "млрд. т-км",
+          "locator": {
+            "heading_class": "banner-breadcrumbs-info__title",
+            "card_class": "info-number-item__desc",
+            "card_index": 3
+          },
+          "original_number": "430,3"
+        }
+      }
+    },
+    "xlsx": {
+      "title": "Основные показатели работы транспорта в Республике Казахстан",
+      "published_on": "2026-11-12",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "language": "ru",
+      "source_type": "primary",
+      "format": "xlsx",
+      "url": "https://stat.gov.kz/api/iblock/element/355053/file/ru/",
+      "sha256": "6be154dff43b81c5a474aff52850762897b305607670c8fbe6309d790f746c01",
+      "metadata_locator": {
+        "sheet": "Обложка",
+        "title": "A16",
+        "published_on": "A11",
+        "period": "A19"
+      },
+      "observations": {
+        "freight": {
+          "measure": "freight",
+          "unit": "tonne",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-10",
+          "displayed_value": "796179.18",
+          "scale": 1000,
+          "original_label": "тыс. тонн",
+          "locator": {
+            "sheet": "4.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        },
+        "turnover": {
+          "measure": "turnover",
+          "unit": "tonne-km",
+          "scope": "Республика Казахстан",
+          "period": "2026-01/2026-10",
+          "displayed_value": "430267.04",
+          "scale": 1000000,
+          "original_label": "млн. т-км",
+          "locator": {
+            "sheet": "5.",
+            "measure_and_period": "A1",
+            "unit": "I2",
+            "year": "B3",
+            "year_to_date": "D4",
+            "scope": "A5",
+            "value": "D5"
+          }
+        }
+      }
+    }
+  }
+}

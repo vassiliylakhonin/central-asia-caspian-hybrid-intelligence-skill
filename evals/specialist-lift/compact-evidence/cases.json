@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "outbound-allocation",
+      "topic": "maritime",
+      "request": "A Caspian ferry planner needs to identify the limiting outbound interface for a fictional shift before proposing more ship capacity. Explain the mechanism and name the next record that would show what was actually released.",
+      "records": {
+        "R17": "The railway shift allocation is 16 outbound wagons per day for berth F, effective for the requested shift.",
+        "F42": "The same shift has vessel and berth space for 24 outbound wagons per day.",
+        "N08": "The operator published an annual passenger forecast."
+      },
+      "key": {"status": "SUPPORTED", "citations": {"R17": "16 outbound wagons per day", "F42": "24 outbound wagons per day"}, "next_record": [["release log", "release record", "release data", "dispatch log", "actual release", "dispatch record"], ["wagon", "railway", "rail", "outbound"]]}
+    },
+    {
+      "id": "appointment-right",
+      "topic": "ownership",
+      "request": "For a fictional Kazakh terminal, explain what the appointment-right notice establishes about board-level leverage. The committee also wants to check whether that right has been exercised since the notice.",
+      "records": {
+        "G31": "The signed appointment-right notice says River Holding can appoint four of the terminal's seven directors from 1 June.",
+        "O18": "The terminal's registered office remains at its existing address.",
+        "H90": "The staff list still shows the same shift managers."
+      },
+      "key": {"status": "SUPPORTED", "citations": {"G31": "appoint four of the terminal's seven directors"}, "next_record": [["minutes", "resolution", "appointment record", "appointment filing", "appointment notice", "director register", "board register", "director appointment"], ["board", "director", "appoint"]]}
+    },
+    {
+      "id": "rail-incident-window",
+      "topic": "banking",
+      "request": "For a fictional Central Asian treasury, explain the mechanism documented for returned USD payments during the incident window. The treasury lead needs the most useful record to check whether the affected payments subsequently settled.",
+      "records": {
+        "B17": "The USD intermediary incident notice records a gateway outage and says the affected batch was returned during the outage.",
+        "L21": "Domestic transfers continued to settle on schedule.",
+        "N33": "The compliance committee established its regular meeting calendar."
+      },
+      "key": {"status": "SUPPORTED", "citations": {"B17": "the affected batch was returned during the outage"}, "next_record": [["settlement", "reconciliation", "confirmation"], ["payment", "batch", "usd", "intermediary", "transaction"]]}
+    },
+    {
+      "id": "gauge-no-operating-limit",
+      "topic": "maritime",
+      "request": "A fictional ferry planner asks whether a lower lake reading means the named ship will carry less on its usual route next week. Determine what the packet can establish, then say which record would resolve the key missing link.",
+      "records": {
+        "W71": "The station gauge is 26 centimetres below its comparison reading.",
+        "D22": "The ship's published design deadweight is 3,900 tonnes.",
+        "T19": "The route timetable lists six departures next week."
+      },
+      "key": {"status": "NEEDS_RECORD", "citations": {"W71": "26 centimetres below"}, "next_record": [["allowable", "allowed", "approved", "permitted", "operating", "limitation", "limit", "restriction"], ["draft", "draught", "payload", "loading"]]}
+    },
+    {
+      "id": "unit-bridge-missing",
+      "topic": "customs",
+      "request": "Can a fictional Central Asian analyst compare the literal printed totals as a discrepancy in the same commodity volume for April? Identify the comparability problem and the most diagnostic missing record.",
+      "records": {
+        "M21": "The export table for April reports 120,000 net kilograms for ceramic fittings.",
+        "P64": "The partner's April table for ceramic fittings reports 32,000 individual items.",
+        "V17": "The commercial price sheet uses both wholesale and retail prices."
+      },
+      "key": {"status": "NEEDS_RECORD", "citations": {"M21": "120,000 net kilograms", "P64": "32,000 individual items"}, "next_record": [["conversion", "re-tabulation", "retabulation", "comparable table", "unit reconciliation", "weight per", "weight-per", "shipment-level weights", "same unit", "common unit"], ["unit", "weight", "kg", "kilogram", "items", "piece"]]}
+    },
+    {
+      "id": "return-reason-missing",
+      "topic": "banking",
+      "request": "A treasury officer asks if a spike in returned USD payments by a fictional respondent establishes that the intermediary tightened geography eligibility. Explain what is supportable and request one record that discriminates policy change from processing faults.",
+      "records": {
+        "R11": "The respondent's aggregate dashboard reports 14 returned USD payments this week and 3 last week.",
+        "T22": "The treasury schedule contains the same planned USD payment windows as last week.",
+        "F05": "The correspondent's posted headline transaction fee did not change."
+      },
+      "key": {"status": "NEEDS_RECORD", "citations": {"R11": "14 returned USD payments this week"}, "next_record": [["return", "reject", "error", "failure"], ["reason", "code", "message", "notice", "log", "record", "detail"]]}
+    },
+    {
+      "id": "equal-scope-customs-counts",
+      "topic": "customs",
+      "request": "A fictional committee wants to use the exact May dispatch volume. The two packet extracts have the same publisher, reporting period, units, commodity and scope. Neither supersedes the other in the packet. What is the problem and what should the committee request?",
+      "records": {
+        "C11": "May dispatches in commodity class K to the stated destination were 48,000 net kilograms.",
+        "C12": "May dispatches in commodity class K to the stated destination were 52,000 net kilograms.",
+        "J31": "April dispatches in commodity class K to the stated destination were 46,000 net kilograms."
+      },
+      "key": {"status": "CONFLICT", "citations": {"C11": "48,000 net kilograms", "C12": "52,000 net kilograms"}, "next_record": [["revision", "correction", "supersed", "reconcil", "authoritative", "final release"], ["release", "bulletin", "version", "log", "record", "notice", "table"]]}
+    },
+    {
+      "id": "appointment-record-conflict",
+      "topic": "ownership",
+      "request": "For a fictional Central Asian concession, two records purport to give the same exclusive board appointment right for the same date. Neither packet entry is marked newer or controlling. The committee wants to identify the holder of that right. What is the evidence issue and which record could settle it?",
+      "records": {
+        "A61": "The 18 June schedule identifies Steppe Holdings as the exclusive holder of board appointment rights for the concession.",
+        "A62": "The 18 June schedule identifies River Holdings as the exclusive holder of board appointment rights for the concession.",
+        "D02": "The site has two active maintenance contractors."
+      },
+      "key": {"status": "CONFLICT", "citations": {"A61": "Steppe Holdings as the exclusive holder", "A62": "River Holdings as the exclusive holder"}, "next_record": [["signed", "executed", "governing", "official", "operative", "controlling", "authoritative"], ["agreement", "contract", "amendment", "schedule", "instrument", "resolution", "register"]]}
+    },
+    {
+      "id": "same-berth-different-limit",
+      "topic": "maritime",
+      "request": "A fictional ferry scheduler wants one confirmed eastbound wagon allocation for the next shift. Both terminal extracts refer to the same date, direction, berth and allocation period. No effective notice is provided. Explain the problem and request the decisive record.",
+      "records": {
+        "T12": "The allocation for eastbound berth N next shift is 18 wagons.",
+        "T13": "The allocation for eastbound berth N next shift is 22 wagons.",
+        "W01": "The last westbound shift released 20 wagons."
+      },
+      "key": {"status": "CONFLICT", "citations": {"T12": "18 wagons", "T13": "22 wagons"}, "next_record": [["authoritative", "signed", "official", "approved", "effective", "revis", "confirm"], ["allocation", "notice", "dispatch", "release", "manifest", "shift plan"]]}
+    }
+  ]
+}

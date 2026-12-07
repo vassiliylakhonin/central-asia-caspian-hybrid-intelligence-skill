@@ -137,6 +137,7 @@ def check_followup_reports() -> None:
         ("structured-transfer", "score.py", "responses.jsonl"),
         ("routed-context", "score.py", "."),
         ("route-selection", "score.py", "."),
+        ("compact-evidence", "score.py", "."),
     ):
         study = SUITE / name
         if not study.is_dir():

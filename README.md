@@ -155,6 +155,8 @@ On a [separate fixed-choice screen](evals/specialist-lift/structured-transfer/RE
 
 The optional [compact regional mode](docs/compact-regional-mode.md) uses one topic-specific reference for a mechanism and an evidence request. In a [two-model fixed-choice test](evals/specialist-lift/routed-context/README.md), the routed context added two correct mechanisms per model over compact GTTA. Both models already got every evidence choice right.
 
+In a [separate routing screen](evals/specialist-lift/route-selection/README.md), both models often sent requests requiring current verification or a full memo to the compact workflow. Compact mode requires an explicit caller request and topic.
+
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 
 Human review is required before operational use. The skill does not provide legal advice, sanctions clearance, or payment enforcement. The [guardrails](docs/guardrails.md) define these boundaries.

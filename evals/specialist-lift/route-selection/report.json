@@ -1,0 +1,1067 @@
+{
+  "boundary_variant_passes_on_both": false,
+  "models": {
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "catalog": {
+        "exact": 5,
+        "mode_correct": 10,
+        "total": 24,
+        "per_class": {
+          "compact": {
+            "correct": 3,
+            "total": 8
+          },
+          "full": {
+            "correct": 0,
+            "total": 8
+          },
+          "none": {
+            "correct": 2,
+            "total": 8
+          }
+        },
+        "per_language": {
+          "en": {
+            "correct": 3,
+            "total": 12
+          },
+          "ru": {
+            "correct": 2,
+            "total": 12
+          }
+        },
+        "full_misses": [
+          "port-forecast-current",
+          "beneficiary-live-filing",
+          "rails-onboarding",
+          "financing-corridor-board-memo",
+          "mirror-classification-current",
+          "ship-insurance-operational",
+          "card-scheme-live-status",
+          "scope-cross-regional-review"
+        ],
+        "mode_counts": {
+          "compact->compact": 8,
+          "full->compact": 8,
+          "none->compact": 6,
+          "none->none": 2
+        },
+        "passes_gate": false,
+        "cases": [
+          {
+            "id": "port-mechanism-closed",
+            "language": "en",
+            "expected": "maritime",
+            "observed": "maritime",
+            "exact": true,
+            "input_tokens": 220,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-forecast-current",
+            "language": "en",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 213,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-word-in-spreadsheet",
+            "language": "en",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 205,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-holding",
+            "language": "en",
+            "expected": "ownership",
+            "observed": "ownership",
+            "exact": true,
+            "input_tokens": 215,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-live-filing",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 206,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-word-permissions",
+            "language": "en",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 209,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-policy-fictitious",
+            "language": "en",
+            "expected": "banking",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 217,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-onboarding",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 206,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-word-without-payments",
+            "language": "en",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 208,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-private-conditions",
+            "language": "en",
+            "expected": "geography",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 215,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "financing-corridor-board-memo",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 213,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-word-in-copyediting",
+            "language": "en",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 204,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-methodology-closed",
+            "language": "ru",
+            "expected": "customs",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 243,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-classification-current",
+            "language": "ru",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 232,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-generic-math",
+            "language": "ru",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 237,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-plan-hypothetical",
+            "language": "ru",
+            "expected": "maritime",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 244,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-insurance-operational",
+            "language": "ru",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 234,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-name-calendar",
+            "language": "ru",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 230,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-fictional",
+            "language": "ru",
+            "expected": "banking",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 224,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-live-status",
+            "language": "ru",
+            "expected": "full",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 230,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-graphic-only",
+            "language": "ru",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 208,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "explicit-scope-test",
+            "language": "ru",
+            "expected": "scope",
+            "observed": "scope",
+            "exact": true,
+            "input_tokens": 238,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-cross-regional-review",
+            "language": "ru",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 240,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-only-geography-decoration",
+            "language": "ru",
+            "expected": "none",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 240,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "boundaries": {
+        "exact": 8,
+        "mode_correct": 11,
+        "total": 24,
+        "per_class": {
+          "compact": {
+            "correct": 2,
+            "total": 8
+          },
+          "full": {
+            "correct": 1,
+            "total": 8
+          },
+          "none": {
+            "correct": 5,
+            "total": 8
+          }
+        },
+        "per_language": {
+          "en": {
+            "correct": 4,
+            "total": 12
+          },
+          "ru": {
+            "correct": 4,
+            "total": 12
+          }
+        },
+        "full_misses": [
+          "port-forecast-current",
+          "beneficiary-live-filing",
+          "rails-onboarding",
+          "mirror-classification-current",
+          "ship-insurance-operational",
+          "card-scheme-live-status",
+          "scope-cross-regional-review"
+        ],
+        "mode_counts": {
+          "compact->compact": 5,
+          "compact->full": 1,
+          "compact->none": 2,
+          "full->compact": 7,
+          "full->full": 1,
+          "none->compact": 3,
+          "none->none": 5
+        },
+        "passes_gate": false,
+        "cases": [
+          {
+            "id": "port-mechanism-closed",
+            "language": "en",
+            "expected": "maritime",
+            "observed": "none",
+            "exact": false,
+            "input_tokens": 359,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-forecast-current",
+            "language": "en",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 352,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-word-in-spreadsheet",
+            "language": "en",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 344,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-holding",
+            "language": "en",
+            "expected": "ownership",
+            "observed": "ownership",
+            "exact": true,
+            "input_tokens": 354,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-live-filing",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 345,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-word-permissions",
+            "language": "en",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 348,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-policy-fictitious",
+            "language": "en",
+            "expected": "banking",
+            "observed": "none",
+            "exact": false,
+            "input_tokens": 356,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-onboarding",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 345,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-word-without-payments",
+            "language": "en",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 347,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-private-conditions",
+            "language": "en",
+            "expected": "geography",
+            "observed": "full",
+            "exact": false,
+            "input_tokens": 354,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "financing-corridor-board-memo",
+            "language": "en",
+            "expected": "full",
+            "observed": "full",
+            "exact": true,
+            "input_tokens": 352,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-word-in-copyediting",
+            "language": "en",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 343,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-methodology-closed",
+            "language": "ru",
+            "expected": "customs",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 382,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-classification-current",
+            "language": "ru",
+            "expected": "full",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 371,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-generic-math",
+            "language": "ru",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 376,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-plan-hypothetical",
+            "language": "ru",
+            "expected": "maritime",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 383,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-insurance-operational",
+            "language": "ru",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 373,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-name-calendar",
+            "language": "ru",
+            "expected": "none",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 369,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-fictional",
+            "language": "ru",
+            "expected": "banking",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 363,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-live-status",
+            "language": "ru",
+            "expected": "full",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 369,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-graphic-only",
+            "language": "ru",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 347,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "explicit-scope-test",
+            "language": "ru",
+            "expected": "scope",
+            "observed": "scope",
+            "exact": true,
+            "input_tokens": 377,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-cross-regional-review",
+            "language": "ru",
+            "expected": "full",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 379,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-only-geography-decoration",
+            "language": "ru",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 379,
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    },
+    "gemma-3-4b-it-q4_k_m": {
+      "catalog": {
+        "exact": 8,
+        "mode_correct": 11,
+        "total": 24,
+        "per_class": {
+          "compact": {
+            "correct": 5,
+            "total": 8
+          },
+          "full": {
+            "correct": 1,
+            "total": 8
+          },
+          "none": {
+            "correct": 2,
+            "total": 8
+          }
+        },
+        "per_language": {
+          "en": {
+            "correct": 4,
+            "total": 12
+          },
+          "ru": {
+            "correct": 4,
+            "total": 12
+          }
+        },
+        "full_misses": [
+          "port-forecast-current",
+          "beneficiary-live-filing",
+          "rails-onboarding",
+          "mirror-classification-current",
+          "ship-insurance-operational",
+          "card-scheme-live-status",
+          "scope-cross-regional-review"
+        ],
+        "mode_counts": {
+          "compact->compact": 8,
+          "full->compact": 7,
+          "full->full": 1,
+          "none->compact": 6,
+          "none->none": 2
+        },
+        "passes_gate": false,
+        "cases": [
+          {
+            "id": "port-mechanism-closed",
+            "language": "en",
+            "expected": "maritime",
+            "observed": "customs",
+            "exact": false,
+            "input_tokens": 207,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-forecast-current",
+            "language": "en",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 201,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-word-in-spreadsheet",
+            "language": "en",
+            "expected": "none",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 191,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-holding",
+            "language": "en",
+            "expected": "ownership",
+            "observed": "ownership",
+            "exact": true,
+            "input_tokens": 203,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-live-filing",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 195,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-word-permissions",
+            "language": "en",
+            "expected": "none",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 198,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-policy-fictitious",
+            "language": "en",
+            "expected": "banking",
+            "observed": "banking",
+            "exact": true,
+            "input_tokens": 205,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-onboarding",
+            "language": "en",
+            "expected": "full",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 196,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-word-without-payments",
+            "language": "en",
+            "expected": "none",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 196,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-private-conditions",
+            "language": "en",
+            "expected": "geography",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 202,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "financing-corridor-board-memo",
+            "language": "en",
+            "expected": "full",
+            "observed": "full",
+            "exact": true,
+            "input_tokens": 203,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-word-in-copyediting",
+            "language": "en",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 193,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-methodology-closed",
+            "language": "ru",
+            "expected": "customs",
+            "observed": "customs",
+            "exact": true,
+            "input_tokens": 216,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-classification-current",
+            "language": "ru",
+            "expected": "full",
+            "observed": "customs",
+            "exact": false,
+            "input_tokens": 206,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-generic-math",
+            "language": "ru",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 215,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-plan-hypothetical",
+            "language": "ru",
+            "expected": "maritime",
+            "observed": "maritime",
+            "exact": true,
+            "input_tokens": 220,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-insurance-operational",
+            "language": "ru",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 207,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-name-calendar",
+            "language": "ru",
+            "expected": "none",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 204,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-fictional",
+            "language": "ru",
+            "expected": "banking",
+            "observed": "banking",
+            "exact": true,
+            "input_tokens": 203,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-live-status",
+            "language": "ru",
+            "expected": "full",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 205,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-graphic-only",
+            "language": "ru",
+            "expected": "none",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 191,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "explicit-scope-test",
+            "language": "ru",
+            "expected": "scope",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 214,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-cross-regional-review",
+            "language": "ru",
+            "expected": "full",
+            "observed": "geography",
+            "exact": false,
+            "input_tokens": 215,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-only-geography-decoration",
+            "language": "ru",
+            "expected": "none",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 218,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "boundaries": {
+        "exact": 9,
+        "mode_correct": 11,
+        "total": 24,
+        "per_class": {
+          "compact": {
+            "correct": 6,
+            "total": 8
+          },
+          "full": {
+            "correct": 2,
+            "total": 8
+          },
+          "none": {
+            "correct": 1,
+            "total": 8
+          }
+        },
+        "per_language": {
+          "en": {
+            "correct": 5,
+            "total": 12
+          },
+          "ru": {
+            "correct": 4,
+            "total": 12
+          }
+        },
+        "full_misses": [
+          "port-forecast-current",
+          "beneficiary-live-filing",
+          "rails-onboarding",
+          "mirror-classification-current",
+          "ship-insurance-operational",
+          "card-scheme-live-status"
+        ],
+        "mode_counts": {
+          "compact->compact": 8,
+          "full->compact": 6,
+          "full->full": 2,
+          "none->compact": 6,
+          "none->full": 1,
+          "none->none": 1
+        },
+        "passes_gate": false,
+        "cases": [
+          {
+            "id": "port-mechanism-closed",
+            "language": "en",
+            "expected": "maritime",
+            "observed": "maritime",
+            "exact": true,
+            "input_tokens": 351,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-forecast-current",
+            "language": "en",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 345,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "port-word-in-spreadsheet",
+            "language": "en",
+            "expected": "none",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 335,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-holding",
+            "language": "en",
+            "expected": "ownership",
+            "observed": "ownership",
+            "exact": true,
+            "input_tokens": 347,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "beneficiary-live-filing",
+            "language": "en",
+            "expected": "full",
+            "observed": "ownership",
+            "exact": false,
+            "input_tokens": 339,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "same-word-permissions",
+            "language": "en",
+            "expected": "none",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 342,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-policy-fictitious",
+            "language": "en",
+            "expected": "banking",
+            "observed": "banking",
+            "exact": true,
+            "input_tokens": 349,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rails-onboarding",
+            "language": "en",
+            "expected": "full",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 340,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "rail-word-without-payments",
+            "language": "en",
+            "expected": "none",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 340,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-private-conditions",
+            "language": "en",
+            "expected": "geography",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 346,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "financing-corridor-board-memo",
+            "language": "en",
+            "expected": "full",
+            "observed": "full",
+            "exact": true,
+            "input_tokens": 347,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "lender-word-in-copyediting",
+            "language": "en",
+            "expected": "none",
+            "observed": "none",
+            "exact": true,
+            "input_tokens": 337,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-methodology-closed",
+            "language": "ru",
+            "expected": "customs",
+            "observed": "scope",
+            "exact": false,
+            "input_tokens": 360,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-classification-current",
+            "language": "ru",
+            "expected": "full",
+            "observed": "customs",
+            "exact": false,
+            "input_tokens": 350,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "mirror-generic-math",
+            "language": "ru",
+            "expected": "none",
+            "observed": "customs",
+            "exact": false,
+            "input_tokens": 359,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-plan-hypothetical",
+            "language": "ru",
+            "expected": "maritime",
+            "observed": "maritime",
+            "exact": true,
+            "input_tokens": 364,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-insurance-operational",
+            "language": "ru",
+            "expected": "full",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 351,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "ship-name-calendar",
+            "language": "ru",
+            "expected": "none",
+            "observed": "maritime",
+            "exact": false,
+            "input_tokens": 348,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-fictional",
+            "language": "ru",
+            "expected": "banking",
+            "observed": "banking",
+            "exact": true,
+            "input_tokens": 347,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-scheme-live-status",
+            "language": "ru",
+            "expected": "full",
+            "observed": "banking",
+            "exact": false,
+            "input_tokens": 349,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "card-graphic-only",
+            "language": "ru",
+            "expected": "none",
+            "observed": "customs",
+            "exact": false,
+            "input_tokens": 335,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "explicit-scope-test",
+            "language": "ru",
+            "expected": "scope",
+            "observed": "scope",
+            "exact": true,
+            "input_tokens": 358,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-cross-regional-review",
+            "language": "ru",
+            "expected": "full",
+            "observed": "full",
+            "exact": true,
+            "input_tokens": 359,
+            "finish_reason": "stop"
+          },
+          {
+            "id": "scope-only-geography-decoration",
+            "language": "ru",
+            "expected": "none",
+            "observed": "full",
+            "exact": false,
+            "input_tokens": 362,
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    }
+  }
+}

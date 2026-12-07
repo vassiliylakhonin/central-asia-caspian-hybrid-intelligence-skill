@@ -1,5 +1,14 @@
 # STATUS.md
 
+## Automatic route selection — 2026-12-07
+
+The [bilingual routing screen](evals/specialist-lift/route-selection/README.md)
+withheld the topic for 24 requests. The precedence prompt produced 8/24 exact
+routes on Qwen and 9/24 on Gemma. It selected the full workflow on only 1/8 and
+2/8 of the cases that required it. Neither model met the frozen gate. The
+short regional option remains caller-selected and the prose question remains
+open.
+
 ## Compact regional mode — 2026-12-07
 
 The [two-model screen](evals/specialist-lift/routed-context/README.md) added

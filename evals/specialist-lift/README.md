@@ -16,6 +16,8 @@ The [standalone calibration](judge-calibration/README.md) and
 [structured transfer screen](structured-transfer/README.md) track the follow-up.
 The [routed context screen](routed-context/README.md) compares compact GTTA with
 topic-specific regional references on two local models.
+The [automatic routing screen](route-selection/README.md) removes the supplied
+topic and tests compact, full-workflow and generic routes.
 
 ## Prepare and freeze
 

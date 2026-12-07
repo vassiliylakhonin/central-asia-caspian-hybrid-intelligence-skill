@@ -36,6 +36,16 @@ routing, open-ended memos, or a length-matched context control. The
 [compact regional mode](../../../docs/compact-regional-mode.md) applies the
 pattern as an option for narrow requests.
 
+An integration smoke test with Gemma exposed two prompt issues. Sending the
+entire skill in the answer-generation context led it to rewrite instructions or
+ask for the already supplied scenario. With the compact instructions and the
+single maritime card it identified the cycle-time mechanism and diagnostic port
+records, but mislabeled fictional facts as user-provided sources. The mode
+documents a separate compact handoff and tells the caller to include the known
+evidence mode. With that setup, Gemma preserved `illustrative source packet` and
+provided a mechanism and diagnostic records on two fictional requests, one
+maritime and one involving USD settlement. These were integration spot checks.
+
 ## Reproduction
 
 From the repository root, replay both model ledgers and compare the result:

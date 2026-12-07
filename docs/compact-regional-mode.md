@@ -8,6 +8,9 @@ source verification or an operational determination.
 
 Read only the sections for the named topic. If the requested topic is outside
 the table, use the full reference workflow when regional analysis is needed.
+When preparing a compact handoff to another model, give that model this page
+and the selected sections as instructions, with the scenario in the user
+message. Include the known evidence-mode label in that message.
 
 | Topic | Sections to read |
 | --- | --- |
@@ -22,11 +25,16 @@ the table, use the full reference workflow when regional analysis is needed.
   Mark proposed mechanisms as inference when the scenario leaves them unverified.
 - **Evidence to request** — Name one record or a tightly related set of records.
   State the fields, entity, period, or direction needed to test the mechanism.
+- **Evidence mode** — Use the exact label `illustrative source packet` for a
+  fictional scenario with supplied facts, `user-provided sources` for actual
+  supplied source material, or `reasoning-only` for a hypothetical mechanism
+  without evidence. A live-source-backed conclusion uses the full workflow.
 
-Include the evidence mode and preserve the root skill's treatment of unverified
-claims. If the caller specifies an output schema, use its fields for the same
-two judgments. For an explicit scope check with no regional transmission
-channel, say so and address the underlying generic mechanism if requested.
+Preserve the root skill's treatment of unverified claims. If the caller
+specifies an output schema, use its fields for the same judgments and evidence
+mode when the schema has that field. For an explicit scope check with no
+regional transmission channel, say so and address the underlying generic
+mechanism if requested.
 
 The [two-model screen](../evals/specialist-lift/routed-context/README.md) tested
 guided selection from supplied choices. Topic routing was provided in the

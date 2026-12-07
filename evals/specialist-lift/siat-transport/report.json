@@ -1,0 +1,56 @@
+{
+  "cases": {
+    "road-freight-mass": {
+      "status": "SUPPORTED",
+      "reason": null,
+      "different_fields": [],
+      "html": "3249-html",
+      "xlsx": "3249-xlsx",
+      "xlsx_observation": "national",
+      "numeric_agreement": true
+    },
+    "road-freight-turnover": {
+      "status": "SUPPORTED",
+      "reason": null,
+      "different_fields": [],
+      "html": "3269-html",
+      "xlsx": "3269-xlsx",
+      "xlsx_observation": "national",
+      "numeric_agreement": true
+    },
+    "different-measure": {
+      "status": "NEEDS_RECORD",
+      "reason": "document_comparison",
+      "different_fields": [
+        "measure",
+        "unit"
+      ],
+      "html": "3249-html",
+      "xlsx": "3269-xlsx",
+      "xlsx_observation": "national",
+      "numeric_agreement": null
+    },
+    "different-geography": {
+      "status": "NEEDS_RECORD",
+      "reason": "document_comparison",
+      "different_fields": [
+        "scope"
+      ],
+      "html": "3249-html",
+      "xlsx": "3249-xlsx",
+      "xlsx_observation": "regional",
+      "numeric_agreement": null
+    },
+    "different-period": {
+      "status": "NEEDS_RECORD",
+      "reason": "document_comparison",
+      "different_fields": [
+        "period"
+      ],
+      "html": "3249-html",
+      "xlsx": "3249-xlsx",
+      "xlsx_observation": "later",
+      "numeric_agreement": null
+    }
+  }
+}

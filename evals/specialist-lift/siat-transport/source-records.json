@@ -1,0 +1,188 @@
+{
+  "3249-html": {
+    "source_type": "primary",
+    "format": "html",
+    "language": "ru",
+    "publisher": "National Statistics Committee of the Republic of Uzbekistan",
+    "indicator": "1.06.01.0041",
+    "title": "Объем перевезенных грузов автомобильным транспортом (квартальная)",
+    "url": "https://siat.stat.uz/data/3249/?lang=ru",
+    "xlsx_download_endpoint": "https://api.siat.stat.uz/sdmx/3249/table/download/?download_format=xlsx",
+    "sha256": "eeca2f9bd5ee9ddc25a4c322a201d55f40fcdb8d05bbe71f486d2eb4e9a800a0",
+    "dates": {
+      "first_published": "2023-08-29",
+      "series_header_updated": "2026-11-04",
+      "metadata_last_modified": "2026-01-19"
+    },
+    "observations": {
+      "national": {
+        "measure": "road freight mass",
+        "unit": "million tonnes",
+        "original_unit": "млн.т",
+        "scope": "Республика Узбекистан",
+        "period": "SIAT 2026-Q1",
+        "period_label": "2026-Q1",
+        "value": "342.2",
+        "original_number": "342,2",
+        "locator": {
+          "caption": "Объем перевезенных грузов автомобильным транспортом (квартальная)",
+          "row": "Республика Узбекистан",
+          "column": "2026-Q1",
+          "unit_label": "Единица измерения",
+          "indicator_label": "Идентификационный номер индикатора (код)"
+        }
+      }
+    }
+  },
+  "3249-xlsx": {
+    "source_type": "primary",
+    "format": "xlsx",
+    "language": "ru",
+    "publisher": "National Statistics Committee of the Republic of Uzbekistan",
+    "indicator": "1.06.01.0041",
+    "title": "Объем перевезенных грузов автомобильным транспортом (квартальная)",
+    "url": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_3249.xlsx?v=1793766315888162156",
+    "xlsx_download_endpoint": "https://api.siat.stat.uz/sdmx/3249/table/download/?download_format=xlsx",
+    "sha256": "647ba56fd240d1f5ff624aeba40e5921304d0edfdcc7d1c0591998f1908b284a",
+    "dates": {
+      "first_published_F2": "2023-08-29",
+      "last_modified_F3": "2026-11-04",
+      "last_modified_F6": "2026-01-19"
+    },
+    "observations": {
+      "national": {
+        "measure": "road freight mass",
+        "unit": "million tonnes",
+        "original_unit": "млн.т",
+        "scope": "Республика Узбекистан",
+        "period": "SIAT 2026-Q1",
+        "period_label": "2026-Q1",
+        "value": "342.2",
+        "original_number": "342.2",
+        "locator": {
+          "sheet": "Ma'lumot",
+          "period": "N1",
+          "scope": "C2",
+          "value": "N2",
+          "metadata_sheet": "Metama'lumot",
+          "indicator": "F4/F7",
+          "title": "F8",
+          "unit": "F10"
+        }
+      },
+      "regional": {
+        "measure": "road freight mass",
+        "unit": "million tonnes",
+        "original_unit": "млн.т",
+        "scope": "Республика Каракалпакстан",
+        "period": "SIAT 2026-Q1",
+        "period_label": "2026-Q1",
+        "value": "9",
+        "original_number": "9",
+        "locator": {
+          "sheet": "Ma'lumot",
+          "period": "N1",
+          "scope": "C3",
+          "value": "N3",
+          "metadata_sheet": "Metama'lumot",
+          "indicator": "F4/F7",
+          "title": "F8",
+          "unit": "F10"
+        }
+      },
+      "later": {
+        "measure": "road freight mass",
+        "unit": "million tonnes",
+        "original_unit": "млн.т",
+        "scope": "Республика Узбекистан",
+        "period": "SIAT 2026-Q2",
+        "period_label": "2026-Q2",
+        "value": "736.5",
+        "original_number": "736.5",
+        "locator": {
+          "sheet": "Ma'lumot",
+          "period": "O1",
+          "scope": "C2",
+          "value": "O2",
+          "metadata_sheet": "Metama'lumot",
+          "indicator": "F4/F7",
+          "title": "F8",
+          "unit": "F10"
+        }
+      }
+    }
+  },
+  "3269-html": {
+    "source_type": "primary",
+    "format": "html",
+    "language": "ru",
+    "publisher": "National Statistics Committee of the Republic of Uzbekistan",
+    "indicator": "1.06.01.0057",
+    "title": "Объем грузооборота автомобильного транспорта (квартальная)",
+    "url": "https://siat.stat.uz/data/3269/?lang=ru",
+    "xlsx_download_endpoint": "https://api.siat.stat.uz/sdmx/3269/table/download/?download_format=xlsx",
+    "sha256": "ce819c90994746e3e4652d61cd45abb146f558b25c1b9a6bf8622a89daf6aefd",
+    "dates": {
+      "first_published": "2023-07-27",
+      "series_header_updated": "2026-11-04",
+      "metadata_last_modified": "2026-01-20"
+    },
+    "observations": {
+      "national": {
+        "measure": "road freight turnover",
+        "unit": "million tonne-km",
+        "original_unit": "млн. т-км",
+        "scope": "Республика Узбекистан",
+        "period": "SIAT 2026-Q1",
+        "period_label": "2026-Q1",
+        "value": "5766.0",
+        "original_number": "5766,0",
+        "locator": {
+          "caption": "Объем грузооборота автомобильного транспорта (квартальная)",
+          "row": "Республика Узбекистан",
+          "column": "2026-Q1",
+          "unit_label": "Единица измерения",
+          "indicator_label": "Идентификационный номер индикатора (код)"
+        }
+      }
+    }
+  },
+  "3269-xlsx": {
+    "source_type": "primary",
+    "format": "xlsx",
+    "language": "ru",
+    "publisher": "National Statistics Committee of the Republic of Uzbekistan",
+    "indicator": "1.06.01.0057",
+    "title": "Объем грузооборота автомобильного транспорта (квартальная)",
+    "url": "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_3269.xlsx?v=1793858601124736766",
+    "xlsx_download_endpoint": "https://api.siat.stat.uz/sdmx/3269/table/download/?download_format=xlsx",
+    "sha256": "d2b30c1dfdd0e55132dbc4ee944ab8bd10f986b04cad46c33caac349a2d7200e",
+    "dates": {
+      "first_published_F2": "2023-07-27",
+      "last_modified_F3": "2026-11-04",
+      "last_modified_F6": "2026-01-20"
+    },
+    "observations": {
+      "national": {
+        "measure": "road freight turnover",
+        "unit": "million tonne-km",
+        "original_unit": "млн. т-км",
+        "scope": "Республика Узбекистан",
+        "period": "SIAT 2026-Q1",
+        "period_label": "2026-Q1",
+        "value": "5766",
+        "original_number": "5766",
+        "locator": {
+          "sheet": "Ma'lumot",
+          "period": "N1",
+          "scope": "C2",
+          "value": "N2",
+          "metadata_sheet": "Metama'lumot",
+          "indicator": "F4/F7",
+          "title": "F8",
+          "unit": "F10"
+        }
+      }
+    }
+  }
+}

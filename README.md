@@ -153,6 +153,8 @@ The repository has cleared its documented Bar 2 requirements. The [first blind s
 
 On a [separate fixed-choice screen](evals/specialist-lift/structured-transfer/README.md), GTTA and GTTA with regional excerpts each got 6 of 10 regional choices right. The [synthetic judge calibration](evals/specialist-lift/judge-calibration/README.md) explains why this screen uses exact answer keys.
 
+The optional [compact regional mode](docs/compact-regional-mode.md) uses one topic-specific reference for a mechanism and an evidence request. In a [two-model fixed-choice test](evals/specialist-lift/routed-context/README.md), the routed context added two correct mechanisms per model over compact GTTA. Both models already got every evidence choice right.
+
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 
 Human review is required before operational use. The skill does not provide legal advice, sanctions clearance, or payment enforcement. The [guardrails](docs/guardrails.md) define these boundaries.

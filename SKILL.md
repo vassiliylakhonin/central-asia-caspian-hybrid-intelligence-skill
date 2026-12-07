@@ -43,6 +43,13 @@ Identify:
 
 ## Regional Logic
 
+For an explicitly requested compact answer on one named topic, use the
+[compact regional mode](docs/compact-regional-mode.md) when the user needs
+one mechanism and one verification artifact. Follow its reference selection
+and apply Evidence Discipline and Response-Mode Hard Stops. Use the full
+reference workflow below for memos, current-source conclusions, and decisions
+that depend on multiple mechanisms.
+
 For maritime fleet renewal, vessel capacity or port/rail coordination, also read
 [`docs/maritime-capacity-reasoning.md`](docs/maritime-capacity-reasoning.md).
 Distinguish payload, cycle-time, interface and demand constraints; keep cargo

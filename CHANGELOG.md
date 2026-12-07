@@ -4,6 +4,10 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added an optional compact regional mode for a single mechanism and evidence
+  request. A frozen two-model screen found two additional correct mechanism
+  selections per model over compact GTTA. Evidence and control choices were
+  correct in every condition.
 - Added an offline-replayable calibration of the focused Gemma judge and a
   separate structured screening experiment on six new fictional cases. Gemma
   failed the calibration gate. Regional excerpts tied GTTA on the fixed-key

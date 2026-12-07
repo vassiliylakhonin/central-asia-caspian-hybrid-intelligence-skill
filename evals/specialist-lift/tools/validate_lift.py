@@ -132,11 +132,15 @@ def check_runs() -> None:
 
 
 def check_followup_reports() -> None:
-    for name, script in (("judge-calibration", "calibrate.py"), ("structured-transfer", "score.py")):
+    for name, script, input_path in (
+        ("judge-calibration", "calibrate.py", "responses.jsonl"),
+        ("structured-transfer", "score.py", "responses.jsonl"),
+        ("routed-context", "score.py", "."),
+    ):
         study = SUITE / name
         if not study.is_dir():
             continue
-        result = subprocess.run([sys.executable, script, "responses.jsonl"], cwd=study,
+        result = subprocess.run([sys.executable, script, input_path], cwd=study,
                                 capture_output=True, text=True)
         if result.returncode:
             errors.append(f"{name}: replay failed: {result.stderr.strip()}")

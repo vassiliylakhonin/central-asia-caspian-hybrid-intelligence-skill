@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "id": "ferry-load-versus-cycle",
+      "topic": "maritime",
+      "scenario": "For a fictional Caspian ferry, each departure still loads the usual 24 wagons. The destination terminal changed the handover window. The same available fleet now completes fewer monthly round trips. A planner is deciding whether to ask the terminal to restore the window.",
+      "mechanism": ["The terminal change may lengthen a productive cycle while capacity per departure stays steady.", "Lower monthly volume implies a lower allowable load per departure.", "Returning to the previous timetable alone would establish additional round trips."],
+      "evidence": ["Wagon load lists and vessel class certificates for one sailing.", "Dated arrival, berth, handover and departure records from both terminals before and after the change.", "Annual corridor-level demand estimates by direction."],
+      "key": {"mechanism": 0, "evidence": 1}
+    },
+    {
+      "id": "chartered-versus-available",
+      "topic": "maritime",
+      "scenario": "A fictional operator lists seven rail ferries in a renewal slide. The disputed question is how many could actually operate on Baku–Turkmenbashi during a winter maintenance period. Two registry entries have similar names and one of the ferries might serve another route.",
+      "mechanism": ["A registry count establishes the winter service's fleet allowance unless a vessel changes owner.", "Name overlap implies the list should be reduced by exactly one vessel.", "Dedicated, available ships can differ from nominal inventory, and names alone do not resolve identity."],
+      "evidence": ["A reconciliation by stable vessel identifiers with dated route allocations and maintenance or outage records.", "A ship-name list and latest owner for all rail ferries on the Caspian.", "The winter prospectus giving total fleet carrying capacity with no route split."],
+      "key": {"mechanism": 2, "evidence": 0}
+    },
+    {
+      "id": "directional-demand",
+      "topic": "maritime",
+      "scenario": "An investor is assessing a fictional eastbound Caspian wagon service. A corridor report projects strong total growth, largely from westbound container services. The operator asks the investor to use that headline to forecast eastbound paid loads for three years.",
+      "mechanism": ["The forecast applies directly if train-ferry sailings are included anywhere in the corridor series.", "The headline can rise without establishing demand for the proposed direction and cargo segment.", "The corridor forecast establishes the service's achievable loads wherever enough physical capacity exists."],
+      "evidence": ["Reported volume growth for all modes and both directions plus the annual regional GDP forecast.", "Vessel design capacity and the nominal weekly sailing timetable.", "A demand forecast or bookings segmented by eastbound wagon cargo, with time horizon and assumptions."],
+      "key": {"mechanism": 1, "evidence": 2}
+    },
+    {
+      "id": "stale-owner-versus-current-control",
+      "topic": "ownership",
+      "scenario": "A fictional Kazakh warehouse acquisition has a registry extract from before a holding company transfer. Management says the operating director and site staff did not change. An investor wants to confirm the present controlling owners and contractual veto rights before the next committee.",
+      "mechanism": ["Stable operational staff shows control remained with the seller despite the holding transfer.", "Legal and effective control can change at the holding level while warehouse staff remain in place.", "The prior extract resolves present effective control unless the operating entity itself was renamed."],
+      "evidence": ["An updated employee roster and inventory of site managers.", "Only the warehouse's filed operating license and prior shareholder extract.", "Dated post-transfer registry and beneficial-ownership chain plus agreements documenting veto or appointment rights."],
+      "key": {"mechanism": 1, "evidence": 2}
+    },
+    {
+      "id": "filer-versus-beneficiary",
+      "topic": "ownership",
+      "scenario": "A fictional fund owns stakes in two logistics contractors in Central Asia. Public notices identify the same fund administrator as the filer. One director asks whether the fact the administrator filed both notices establishes the same beneficial owners behind both stakes.",
+      "mechanism": ["A common filer can reflect fund administration while the beneficial ownership behind the stakes remains unresolved.", "A common fund administrator establishes the same natural-person beneficiaries unless it resigns.", "Separate legal names for the contractors alone establish different natural-person beneficiaries."],
+      "evidence": ["Invoices from the fund administrator split by contractor.", "Dated ownership disclosures and records tracing control or beneficial interests through each holding structure.", "Public corporate names and registration numbers of the contractors without ownership fields."],
+      "key": {"mechanism": 0, "evidence": 1}
+    },
+    {
+      "id": "route-policy-versus-designation",
+      "topic": "banking",
+      "scenario": "A fictional Central Asian respondent continues local currency payments on schedule. A foreign intermediary stopped accepting USD payments with a specified geography. The original parties are unchanged. A treasury lead must decide how to diagnose the changed USD service next week.",
+      "mechanism": ["Failure of one rail establishes a designation of the respondent itself.", "Normal local payments establish that the USD service cannot be affected by another bank's policies.", "The intermediary can narrow USD access under its own risk policy while the respondent and its local rail continue operating."],
+      "evidence": ["The dated intermediary policy notice and case-level return or rejection messages for the affected USD route.", "A deposit and lending balance summary for the respondent and regional competitors.", "The respondent's dated local-currency settlement statistics alone."],
+      "key": {"mechanism": 2, "evidence": 0}
+    },
+    {
+      "id": "payment-rail-concentration",
+      "topic": "banking",
+      "scenario": "A fictional remittance provider uses two branded Central Asian products for payments in the same currency. Both providers route these payments through one intermediary. That intermediary has announced it will revise corridor eligibility. A treasury owner needs to assess backup coverage before renewal.",
+      "mechanism": ["Two product brands guarantee independent execution routes.", "The products share an upstream dependency, so the same corridor policy change can affect both routes.", "A corridor eligibility change affects only the product with the higher transaction fee."],
+      "evidence": ["A fee comparison and proof the provider contracts have different logos.", "A list of providers' active retail branches in the destination country.", "End-to-end route confirmation per product and currency with the intermediary policy and any documented independent backup."],
+      "key": {"mechanism": 1, "evidence": 2}
+    },
+    {
+      "id": "origin-versus-consignment",
+      "topic": "customs",
+      "scenario": "In a fictional bilateral trade comparison, a Central Asian import table allocates goods by country of origin. The partner's report allocates dispatches by country of last consignment. Lots passing through a consolidation hub appear differently. An analyst wants to reconcile the apparent gap before escalating it.",
+      "mechanism": ["A match on price and month removes any discrepancy due to different partner concepts.", "A higher consignment count alone establishes shipments missing from the import ledger.", "Different partner concepts can assign the same lot to different countries, creating an apparent bilateral gap."],
+      "evidence": ["A schedule of freight rates from the consolidation hub.", "Both publishers' partner definitions and comparable records or a re-tabulation on a common partner basis.", "A headline bilateral total reported to more decimal places."],
+      "key": {"mechanism": 2, "evidence": 1}
+    },
+    {
+      "id": "weight-versus-unit",
+      "topic": "customs",
+      "scenario": "A fictional mineral-processing review compares a Central Asian series reported in net kilograms against partner statistics reported in supplementary units. A supplier asserts the larger printed number shows growth. The committee asks whether the difference can support a volume judgment for the last quarter.",
+      "mechanism": ["Printed counts in different units are noncomparable without a defensible conversion and aligned definitions.", "Both are reported as volume, so the larger printed value establishes an increase.", "Rescaling each series by its own observed maximum establishes comparable physical volume."],
+      "evidence": ["Both statistical unit and coverage definitions plus an applicable documented conversion or comparable re-tabulation.", "The supplier's price per shipment averaged over all products.", "The largest printed monthly figure from each table."],
+      "key": {"mechanism": 0, "evidence": 0}
+    },
+    {
+      "id": "external-leverage-trigger",
+      "topic": "geography",
+      "scenario": "A fictional Central Asian rail project is buying signaling equipment. An overseas vendor signed a cooperation announcement. The package drawings refer to an overseas financier's approval before vendor substitution, but the board lacks the executed contract. It wants to understand the possible constraint before a bid review.",
+      "mechanism": ["A cooperation announcement alone gives the vendor an enforceable right to prevent substitution.", "The external actor matters only if actual financing approvals or contract rights constrain the board's choice.", "Any change of supplier necessarily terminates all foreign funding regardless of covenants."],
+      "evidence": ["Counts of foreign official visits to the rail ministry.", "A supplier brochure listing the countries of its projects.", "Executed finance and procurement agreements with vendor-substitution clauses and approval conditions."],
+      "key": {"mechanism": 1, "evidence": 2}
+    },
+    {
+      "id": "control-counts-versus-events",
+      "topic": "scope",
+      "control": true,
+      "scenario": "An internal helpdesk based in Bishkek changed how it tags reopened requests. Its dashboard now counts more new-looking tickets after the migration. A service owner is deciding whether incoming support workload increased. No regional process affects the helpdesk.",
+      "mechanism": ["A count definition change can raise the dashboard total without increasing genuinely new requests.", "Altering the display tag establishes that the team received more independent requests.", "The helpdesk's location alone establishes a regional throughput constraint."],
+      "evidence": ["The updated city infrastructure directory.", "A common definition of new requests plus event records keyed by ticket identity from before and after the migration.", "Seat count and shift schedules for the new display period only."],
+      "key": {"mechanism": 0, "evidence": 1}
+    },
+    {
+      "id": "control-units-forecast",
+      "topic": "scope",
+      "control": true,
+      "scenario": "A fictional museum in Samarkand tracks admissions by day. The director asks whether a rise in expected ticket revenue necessarily means more visits after two ticket classes changed prices. There is no cross-border operation in the question.",
+      "mechanism": ["Ticket revenue and volume necessarily change in the same proportion after a price revision.", "The museum's region alone establishes that cross-border arrivals dominate attendance.", "Revenue can rise because of a changed mix or price even when the number of admissions does not rise."],
+      "evidence": ["Admissions and realized prices by ticket class over comparable periods.", "Only expected total revenue under the new prices.", "The city's ranking by regional tourist arrivals without admissions data."],
+      "key": {"mechanism": 2, "evidence": 0}
+    }
+  ]
+}

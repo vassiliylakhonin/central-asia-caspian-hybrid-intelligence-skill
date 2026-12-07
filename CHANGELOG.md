@@ -4,6 +4,10 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added a local check for compact responses to supplied source packets, with
+  verbatim citations, declared conflicts, structured record requests, and
+  verification instructions for held responses. Archived the new eight-packet
+  evaluation and evidence-mode replay.
 - Archived an open-response screen using fictional source packets with enough,
   missing, or conflicting evidence. The compact arm passed all recorded checks
   on zero of nine cases for both local models.

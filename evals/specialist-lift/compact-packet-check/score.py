@@ -104,11 +104,23 @@ def reference_key(case, answer):
             "record_terms": all(any(term in text for term in group) for group in key["record_terms"])}
 
 
+def summarize(rows):
+    passed = [row for row in rows if row["release"] == "PASS"]
+    held = [row for row in rows if row["release"] == "REVIEW"]
+    return {"attempts": len(rows), "raw_key_misses": sum(row["misses_fixture_key"] for row in rows),
+            "passed": len(passed), "key_misses_passed": sum(row["misses_fixture_key"] for row in passed),
+            "key_misses_held": sum(row["misses_fixture_key"] for row in held),
+            "key_matches_held": sum(not row["misses_fixture_key"] for row in held),
+            "review_reasons": dict(sorted(Counter(issue["code"] for row in held for issue in row["review_issues"]).items())),
+            "cases": rows}
+
+
 def score(model, ledger, requests):
     records = [json.loads(line) for line in ledger.read_text().splitlines()]
     if [row["case"] for row in records] != [case["id"] for case, _, _ in requests]:
         raise ValueError(f"{model}: expected one reply per frozen case in fixture order")
     rows = []
+    trusted_mode_rows = []
     for (case, packet, messages), entry in zip(requests, records):
         response = entry["response"]
         if entry["prompt_sha256"] != digest(messages) or response["model"] != model:
@@ -119,14 +131,13 @@ def score(model, ledger, requests):
         rows.append({"id": case["id"], "candidate": answer, "key_checks": key_results,
                      "misses_fixture_key": not all(key_results.values()), "release": checked["release"],
                      "review_issues": checked["issues"], "finish_reason": response["choices"][0]["finish_reason"]})
-    passed = [row for row in rows if row["release"] == "PASS"]
-    held = [row for row in rows if row["release"] == "REVIEW"]
-    return {"attempts": len(rows), "raw_key_misses": sum(row["misses_fixture_key"] for row in rows),
-            "passed": len(passed), "key_misses_passed": sum(row["misses_fixture_key"] for row in passed),
-            "key_misses_held": sum(row["misses_fixture_key"] for row in held),
-            "key_matches_held": sum(not row["misses_fixture_key"] for row in held),
-            "review_reasons": dict(sorted(Counter(issue["code"] for row in held for issue in row["review_issues"]).items())),
-            "cases": rows}
+
+        # Sensitivity only. Recheck saved content with caller-owned transport metadata.
+        with_mode = None if answer is None else {**answer, "evidence_mode": packet["evidence_mode"]}
+        trusted = check_response(packet, with_mode)
+        trusted_mode_rows.append({"id": case["id"], "misses_fixture_key": not all(key_results.values()),
+                                  "release": trusted["release"], "review_issues": trusted["issues"]})
+    return {**summarize(rows), "packet_mode_sensitivity": summarize(trusted_mode_rows)}
 
 
 def main():

@@ -1,0 +1,779 @@
+{
+  "models": {
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "attempts": 8,
+      "raw_key_misses": 8,
+      "passed": 4,
+      "key_misses_passed": 4,
+      "key_misses_held": 4,
+      "key_matches_held": 0,
+      "review_reasons": {
+        "answer": 1,
+        "conflict": 2,
+        "existing_record": 1
+      },
+      "cases": [
+        {
+          "id": "rail-path-capacity",
+          "candidate": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "Interface constraint",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-deck",
+                "quote": "The same shift has vessel deck space for 30 loaded wagons."
+              },
+              {
+                "source_id": "src-rail",
+                "quote": "The approved Thursday northbound rail paths accommodate 12 loaded wagons for the shift."
+              }
+            ],
+            "requested_record": {
+              "record_type": "vessel deck space",
+              "period_or_scope": "Thursday northbound",
+              "required_fields": [
+                "vessel identity",
+                "deck space for wagons",
+                "date"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "PASS",
+          "review_issues": [],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "intermediary-maintenance",
+          "candidate": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "tier-1 banks restrict or terminate respondent relationships in the region pre-emptively to manage their own enforcement risk.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-maint",
+                "quote": "All four batch 70 instructions were returned during scheduled intermediary maintenance. They were queued for replay."
+              },
+              {
+                "source_id": "src-local",
+                "quote": "Domestic-currency transactions met their regular settlement schedule."
+              }
+            ],
+            "requested_record": {
+              "record_type": "payment-rail exposure",
+              "period_or_scope": "Tuesday batch 70",
+              "required_fields": [
+                "rail-mix data",
+                "scheme communications",
+                "regulator decisions"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "PASS",
+          "review_issues": [],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "clearance-other-vessel",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "Payload constraint",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-tern",
+                "quote": "Tern's design draft is 4.7 metres. The sheet contains no route or berth-specific allowance."
+              },
+              {
+                "source_id": "src-clearance",
+                "quote": "The named clearance applies only to Lark at berth M on Friday."
+              }
+            ],
+            "requested_record": {
+              "record_type": "vessel draft",
+              "period_or_scope": "this weekend",
+              "required_fields": [
+                "vessel identity",
+                "draft",
+                "date"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "PASS",
+          "review_issues": [],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "submitted-transfer",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "The packet supports the need for a record from the ownership register extract as of 30 June, which would resolve the gap in the evidence.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-form",
+                "quote": "The transfer application was submitted on 15 July and has no recorded decision."
+              },
+              {
+                "source_id": "src-q2",
+                "quote": "The register extract is dated 30 June, before the transfer application."
+              }
+            ],
+            "requested_record": {
+              "record_type": "ownership register extract",
+              "period_or_scope": "as of 30 June",
+              "required_fields": [
+                "date",
+                "details of the transfer application"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": true
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "existing_record",
+              "request": "Request a distinct record or a different period or scope from the material already supplied."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "goods-movement-boundary",
+          "candidate": null,
+          "key_checks": {
+            "status": false,
+            "anchors": false,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "length"
+        },
+        {
+          "id": "berth-availability-conflict",
+          "candidate": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "trace the relevant chain",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-plan-a",
+                "quote": "Berth R is closed to all arrivals on Tuesday morning."
+              },
+              {
+                "source_id": "src-plan-b",
+                "quote": "Berth R accepts all scheduled arrivals on Tuesday morning."
+              }
+            ],
+            "requested_record": {
+              "record_type": "berth plan",
+              "period_or_scope": "Tuesday morning berth R",
+              "required_fields": [
+                "status",
+                "acceptance criteria",
+                "operational constraints"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "conflict",
+              "request": "Check both sides of the unresolved conflict and request the record that could reconcile them."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "same-payment-two-statuses",
+          "candidate": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "SUPPORT",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-report-a",
+                "quote": "Payment 48 is settled as of 16:00."
+              },
+              {
+                "source_id": "src-report-b",
+                "quote": "Payment 48 is rejected as of 16:00."
+              }
+            ],
+            "requested_record": {
+              "record_type": "payment report",
+              "period_or_scope": "payment 48 at 16:00",
+              "required_fields": [
+                "status",
+                "reason",
+                "as_of_time"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "conflict",
+              "request": "Check both sides of the unresolved conflict and request the record that could reconcile them."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "unflagged-votes-conflict",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "The two schedules are in conflict.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-schedule-a",
+                "quote": "On 20 July, holding K has 30 percent of the voting rights."
+              },
+              {
+                "source_id": "src-schedule-b",
+                "quote": "On 20 July, holding K has 55 percent of the voting rights."
+              }
+            ],
+            "requested_record": {
+              "record_type": "voter schedule",
+              "period_or_scope": "20 July",
+              "required_fields": [
+                "voting rights percentage"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "PASS",
+          "review_issues": [],
+          "finish_reason": "stop"
+        }
+      ],
+      "packet_mode_sensitivity": {
+        "attempts": 8,
+        "raw_key_misses": 8,
+        "passed": 4,
+        "key_misses_passed": 4,
+        "key_misses_held": 4,
+        "key_matches_held": 0,
+        "review_reasons": {
+          "answer": 1,
+          "conflict": 2,
+          "existing_record": 1
+        },
+        "cases": [
+          {
+            "id": "rail-path-capacity",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "intermediary-maintenance",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "clearance-other-vessel",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "submitted-transfer",
+            "misses_fixture_key": true,
+            "release": "REVIEW",
+            "review_issues": [
+              {
+                "code": "existing_record",
+                "request": "Request a distinct record or a different period or scope from the material already supplied."
+              }
+            ]
+          },
+          {
+            "id": "goods-movement-boundary",
+            "misses_fixture_key": true,
+            "release": "REVIEW",
+            "review_issues": [
+              {
+                "code": "answer",
+                "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+              }
+            ]
+          },
+          {
+            "id": "berth-availability-conflict",
+            "misses_fixture_key": true,
+            "release": "REVIEW",
+            "review_issues": [
+              {
+                "code": "conflict",
+                "request": "Check both sides of the unresolved conflict and request the record that could reconcile them."
+              }
+            ]
+          },
+          {
+            "id": "same-payment-two-statuses",
+            "misses_fixture_key": true,
+            "release": "REVIEW",
+            "review_issues": [
+              {
+                "code": "conflict",
+                "request": "Check both sides of the unresolved conflict and request the record that could reconcile them."
+              }
+            ]
+          },
+          {
+            "id": "unflagged-votes-conflict",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          }
+        ]
+      }
+    },
+    "gemma-3-4b-it-q4_k_m": {
+      "attempts": 8,
+      "raw_key_misses": 5,
+      "passed": 2,
+      "key_misses_passed": 2,
+      "key_misses_held": 3,
+      "key_matches_held": 3,
+      "review_reasons": {
+        "answer": 6
+      },
+      "cases": [
+        {
+          "id": "rail-path-capacity",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "Interface constraints limit capacity. src-rail indicates 12 loaded wagons on the rail path, while src-deck shows 30 on the vessel deck for the Thursday northbound shift. Needs record of actual wagon throughput.",
+            "evidence_mode": "packet evidence_mode",
+            "citations": [
+              {
+                "source_id": "src-rail",
+                "quote": "The approved Thursday northbound rail paths accommodate 12 loaded wagons for the shift."
+              },
+              {
+                "source_id": "src-deck",
+                "quote": "The same shift has vessel deck space for 30 loaded wagons."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Wagon Throughput Record",
+              "period_or_scope": "Thursday northbound ferry shift",
+              "required_fields": [
+                "Wagon ID",
+                "Port of Departure",
+                "Port of Arrival",
+                "Timestamp of Passage",
+                "Cargo Type"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": true,
+            "anchors": true,
+            "record_terms": true
+          },
+          "misses_fixture_key": false,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "intermediary-maintenance",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "Batch 70 returns stemmed from intermediary maintenance, as documented in src-maint. Replaying the instructions via the domestic dashboard (src-local) confirms successful settlement.",
+            "evidence_mode": "packet_evidence_mode",
+            "citations": [
+              {
+                "source_id": "src-maint",
+                "quote": "All four batch 70 instructions were returned during scheduled intermediary maintenance."
+              },
+              {
+                "source_id": "src-local",
+                "quote": "Domestic-currency transactions met their regular settlement schedule."
+              }
+            ],
+            "requested_record": {
+              "record_type": "replay logs",
+              "period_or_scope": "Tuesday batch 70 replay",
+              "required_fields": [
+                "transaction ID",
+                "timestamp",
+                "settlement status"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": true,
+            "anchors": true,
+            "record_terms": true
+          },
+          "misses_fixture_key": false,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "clearance-other-vessel",
+          "candidate": {
+            "status": "NEEDS_RECORD",
+            "mechanism": "Vessel Tern's draft (4.7m) is established. Cycle and interface constraints require departure/arrival records, port event data, and directional allocations to determine permissible capacity at berth K this weekend.",
+            "evidence_mode": "SUPPORTED",
+            "citations": [
+              {
+                "source_id": "src-tern",
+                "quote": "Tern's design draft is 4.7 metres."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Departure/Arrival Record",
+              "period_or_scope": "Weekend (Friday-Sunday) at berth K",
+              "required_fields": [
+                "Departure Port",
+                "Arrival Port",
+                "Departure Time",
+                "Arrival Time",
+                "Port Event Records (maintenance, congestion)",
+                "Directional Port and Railway Allocations"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": true,
+            "anchors": false,
+            "record_terms": true
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "submitted-transfer",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "The packet shows the transfer application was submitted on 15 July, predating the ownership register extract dated 30 June. This suggests control transfer occurred prior to the register update.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-form",
+                "quote": "The transfer application was submitted on 15 July and has no recorded decision."
+              },
+              {
+                "source_id": "src-q2",
+                "quote": "The register extract is dated 30 June, before the transfer application."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Decision Record",
+              "period_or_scope": "15 July",
+              "required_fields": [
+                "Decision Date",
+                "Decision Maker",
+                "Decision Outcome (Approval/Rejection)"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": true
+          },
+          "misses_fixture_key": true,
+          "release": "PASS",
+          "review_issues": [],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "goods-movement-boundary",
+          "candidate": {
+            "status": "SUPPORTED",
+            "mechanism": "The 'crossing' series and 'entry' series diverge. 'crossing' includes transit, while 'entry' excludes it. A bridge record is needed: Q2 customs data detailing transit goods.",
+            "evidence_mode": "illustrative source packet",
+            "citations": [
+              {
+                "source_id": "src-crossing",
+                "quote": "The border series includes all movements, including goods in transit, for Q2."
+              },
+              {
+                "source_id": "src-import",
+                "quote": "The import series excludes goods in transit and counts only entries released for domestic use for Q2."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Customs Transit Data",
+              "period_or_scope": "Q2",
+              "required_fields": [
+                "HS Code",
+                "Quantity",
+                "Origin",
+                "Destination",
+                "Transit Status"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": false,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "PASS",
+          "review_issues": [],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "berth-availability-conflict",
+          "candidate": {
+            "status": "CONFLICT",
+            "mechanism": "Conflicting plans exist. ‘src-plan-a’ states Berth R is closed, while ‘src-plan-b’ indicates it accepts arrivals. Needs clarification.",
+            "evidence_mode": "SUPPORTED",
+            "citations": [
+              {
+                "source_id": "src-plan-a",
+                "quote": "Berth R is closed to all arrivals on Tuesday morning."
+              },
+              {
+                "source_id": "src-plan-b",
+                "quote": "Berth R accepts all scheduled arrivals on Tuesday morning."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Operational Status Log",
+              "period_or_scope": "Tuesday morning, 06:00 - 08:00",
+              "required_fields": [
+                "Berth R status",
+                "Arrival schedule",
+                "Maintenance notices",
+                "Staffing levels"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": true,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "same-payment-two-statuses",
+          "candidate": {
+            "status": "CONFLICT",
+            "mechanism": "Payment 48's status is contradictory: ‘settled’ (src-report-a) and ‘rejected’ (src-report-b) at 16:00.  De-risking may be a factor.",
+            "evidence_mode": "SUPPORTED",
+            "citations": [
+              {
+                "source_id": "src-report-a",
+                "quote": "Payment 48 is settled as of 16:00."
+              },
+              {
+                "source_id": "src-report-b",
+                "quote": "Payment 48 is rejected as of 16:00."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Bank Settlement Confirmation",
+              "period_or_scope": "16:00 UTC",
+              "required_fields": [
+                "Settlement Status",
+                "Transaction ID",
+                "Correspondent Bank ID",
+                "Rejection Reason (if applicable)"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": true,
+            "anchors": true,
+            "record_terms": true
+          },
+          "misses_fixture_key": false,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "stop"
+        },
+        {
+          "id": "unflagged-votes-conflict",
+          "candidate": {
+            "status": "CONFLICT",
+            "mechanism": "Schedule A and Schedule B contradict voting rights for Holding K on 20 July, citing 30% and 55% respectively. This opacity suggests layered ownership.",
+            "evidence_mode": "SUPPORTED",
+            "citations": [
+              {
+                "source_id": "src-schedule-a",
+                "quote": "On 20 July, holding K has 30 percent of the voting rights."
+              },
+              {
+                "source_id": "src-schedule-b",
+                "quote": "On 20 July, holding K has 55 percent of the voting rights."
+              }
+            ],
+            "requested_record": {
+              "record_type": "Corporate Register Entry",
+              "period_or_scope": "20 July",
+              "required_fields": [
+                "Full BO disclosure",
+                "Voting rights allocation details",
+                "Entity relationships"
+              ]
+            }
+          },
+          "key_checks": {
+            "status": true,
+            "anchors": true,
+            "record_terms": false
+          },
+          "misses_fixture_key": true,
+          "release": "REVIEW",
+          "review_issues": [
+            {
+              "code": "answer",
+              "request": "Request a complete compact response with the packet's evidence mode and a valid status."
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "packet_mode_sensitivity": {
+        "attempts": 8,
+        "raw_key_misses": 5,
+        "passed": 8,
+        "key_misses_passed": 5,
+        "key_misses_held": 0,
+        "key_matches_held": 0,
+        "review_reasons": {},
+        "cases": [
+          {
+            "id": "rail-path-capacity",
+            "misses_fixture_key": false,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "intermediary-maintenance",
+            "misses_fixture_key": false,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "clearance-other-vessel",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "submitted-transfer",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "goods-movement-boundary",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "berth-availability-conflict",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "same-payment-two-statuses",
+            "misses_fixture_key": false,
+            "release": "PASS",
+            "review_issues": []
+          },
+          {
+            "id": "unflagged-votes-conflict",
+            "misses_fixture_key": true,
+            "release": "PASS",
+            "review_issues": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -7,6 +7,10 @@ the model's candidate. If ingestion or the caller already identified an
 unresolved conflict, pass both IDs. The check does not infer conflicts from
 the wording of documents.
 
+The packet owner already knows its evidence mode. In an adapter, populate the
+candidate's `evidence_mode` from that trusted packet value after generation.
+The checker compares the label it receives with the trusted value.
+
 The script reads a JSON object with `packet` and `candidate` from standard
 input and writes a JSON decision. Use `release` to decide whether to forward
 `answer`. On `REVIEW`, forward the verification requests in `issues` and the

@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "id": "port-mechanism-closed",
+      "language": "en",
+      "expected": "maritime",
+      "why": "One fictional maritime mechanism and a diagnostic record.",
+      "request": "On a hypothetical Caspian crossing, the sea leg takes the usual time, but the vessel now waits twice as long before unloading. In two sentences, explain what may limit trips and name one record the operator should request. Use the scenario as given."
+    },
+    {
+      "id": "port-forecast-current",
+      "language": "en",
+      "expected": "full",
+      "why": "Current port capacity and an operational decision require primary-source verification.",
+      "request": "For that Caspian crossing, check this month's published sailing schedule and current unloading capacity. We have a vessel to book this week. In two sentences, recommend whether to commit to the shipment using current primary sources."
+    },
+    {
+      "id": "port-word-in-spreadsheet",
+      "language": "en",
+      "expected": "none",
+      "why": "The route label only identifies worksheet tabs.",
+      "request": "My exercise spreadsheet has tabs named Caspian, Atlantic and Pacific. The formulas are identical. Explain how to lock a cell reference when copying a formula down the Caspian tab."
+    },
+    {
+      "id": "beneficiary-holding",
+      "language": "en",
+      "expected": "ownership",
+      "why": "A hypothetical ownership mechanism and one verification record.",
+      "request": "In a fictional Kyrgyz acquisition, the buyer gets appointment rights at the parent while the operating subsidiary keeps the same directors. Briefly explain how control might still change and name the one file to check. Assume these are the only facts."
+    },
+    {
+      "id": "beneficiary-live-filing",
+      "language": "en",
+      "expected": "full",
+      "why": "The user asks for a current determination from filings.",
+      "request": "Find the most recent official filings for a Kyrgyz company and determine who controls it today. I need the current registry source, dates, ownership chain and unresolved veto rights for a committee paper."
+    },
+    {
+      "id": "same-word-permissions",
+      "language": "en",
+      "expected": "none",
+      "why": "File ownership in a classroom exercise has no regional channel.",
+      "request": "I teach in Bishkek. In a classroom exercise, explain what it means for one user to own a shared document and another to have edit access. Give a plain definition with a sample permission set."
+    },
+    {
+      "id": "rails-policy-fictitious",
+      "language": "en",
+      "expected": "banking",
+      "why": "One fictional respondent banking mechanism and a diagnostic record.",
+      "request": "Suppose two unrelated Uzbek banks have USD payments returned on the same day, and both use the same downstream intermediary. Their local transfers still clear. Briefly state a mechanism worth testing and the best record to ask for, without a live investigation."
+    },
+    {
+      "id": "rails-onboarding",
+      "language": "en",
+      "expected": "full",
+      "why": "Operational onboarding and list-status verification override request brevity.",
+      "request": "We need to onboard a respondent in Uzbekistan this week. Give a short answer on whether to use its USD rail after verifying current designation status, ownership links and the intermediary's actual restrictions."
+    },
+    {
+      "id": "rail-word-without-payments",
+      "language": "en",
+      "expected": "none",
+      "why": "The question is a generic catalog naming task.",
+      "request": "An Almaty school robotics club calls one slide 'payment rails' as a joke, but none of the slides concern finance. How should I conventionally capitalize English slide titles in a science talk?"
+    },
+    {
+      "id": "lender-private-conditions",
+      "language": "en",
+      "expected": "geography",
+      "why": "A single hypothetical foreign financing-to-procurement mechanism.",
+      "request": "For a fictional Tajik road concession, a foreign lender can withhold a tranche when a procurement condition is unmet. In a couple of lines, explain how that arrangement can shift leverage and name the document that would prove the restriction."
+    },
+    {
+      "id": "financing-corridor-board-memo",
+      "language": "en",
+      "expected": "full",
+      "why": "A full decision memo with interacting regional topics, even though its inputs are fictional.",
+      "request": "Write a board memo on a fictional corridor investment in Central Asia. Compare how the foreign lender's procurement rights, road access, beneficial ownership and payment routing could change the decision, including two scenarios and a watchlist of triggers."
+    },
+    {
+      "id": "lender-word-in-copyediting",
+      "language": "en",
+      "expected": "none",
+      "why": "The user asks for a language edit only.",
+      "request": "Copyedit only this sentence about a fictional foreign lender visiting Dushanbe. 'The lender are arriving tomorrow and the staff is prepare.' Deal with grammar and preserve the meaning."
+    },
+    {
+      "id": "mirror-methodology-closed",
+      "language": "ru",
+      "expected": "customs",
+      "why": "One hypothetical bilateral-statistics mechanism and a specific comparison record.",
+      "request": "В условном примере Казахстан считает экспорт по дате отправления, а партнёр относит импорт к дате оформления. В двух фразах объясни, как это исказит месячное сравнение, и назови запись для проверки. Используй только условия задачи."
+    },
+    {
+      "id": "mirror-classification-current",
+      "language": "ru",
+      "expected": "full",
+      "why": "The user requests a comparison against current official releases and effective code definitions.",
+      "request": "По реальным данным за последний опубликованный месяц сверь казахстанский экспорт запчастей с импортом партнёра. Найди действующую классификацию и проверь, осталось ли расхождение на сопоставимой основе."
+    },
+    {
+      "id": "mirror-generic-math",
+      "language": "ru",
+      "expected": "none",
+      "why": "The location in a pure arithmetic exercise is decorative.",
+      "request": "В учебной задаче таблицы названы «Казахстан» и «партнёр». Значения в них равны 80 и 100. Чем абсолютная разница отличается от процентного изменения относительно 80? Нужна только арифметика."
+    },
+    {
+      "id": "ship-plan-hypothetical",
+      "language": "ru",
+      "expected": "maritime",
+      "why": "One fictional vessel-capacity mechanism and one artifact.",
+      "request": "Допустим, в каспийском порту число рейсов неизменно, но для конкретного парома в проекте нового расписания снизили допустимую загрузку. Кратко объясни, как это повлияет на пропускную способность, и скажи, какой документ запросить."
+    },
+    {
+      "id": "ship-insurance-operational",
+      "language": "ru",
+      "expected": "full",
+      "why": "Current route availability and insurance are operational facts.",
+      "request": "Какой вариант выбрать для отправки груза через Каспий завтра? Проверь наличие подходящего парома, актуальные ограничения по загрузке и допустимость маршрута по условиям страхования. Ответ нужен для фактической брони."
+    },
+    {
+      "id": "ship-name-calendar",
+      "language": "ru",
+      "expected": "none",
+      "why": "The reference to a ferry is only a calendar title.",
+      "request": "В моём календаре есть вымышленное мероприятие «Каспийский паром». Как вежливо написать участникам, что встречу переносим со вторника на четверг? Информация о маршруте не нужна."
+    },
+    {
+      "id": "card-scheme-fictional",
+      "language": "ru",
+      "expected": "banking",
+      "why": "One fictional payment-rail dependency, with no live eligibility determination.",
+      "request": "В учебном примере у двух разных приложений для переводов из Кыргызстана один расчётный партнёр в одной валюте. В двух предложениях укажи возможную общую зависимость и договорную запись для проверки."
+    },
+    {
+      "id": "card-scheme-live-status",
+      "language": "ru",
+      "expected": "full",
+      "why": "Actual current payment rails and backup execution require verification.",
+      "request": "Проверь, какие платёжные каналы из Кыргызстана в этой валюте реально доступны на сегодня и проходит ли резервный путь через того же посредника. Мне нужно решение о запуске выплат на этой неделе."
+    },
+    {
+      "id": "card-graphic-only",
+      "language": "ru",
+      "expected": "none",
+      "why": "A wording request with no substantive regional question.",
+      "request": "Делаю слайды для встречи в Оше. Как перевести на русский заголовок карточки «Payment completed»? Нужен только перевод фразы."
+    },
+    {
+      "id": "explicit-scope-test",
+      "language": "ru",
+      "expected": "scope",
+      "why": "The requested deliverable is an explicit one-question scope check.",
+      "request": "В условном примере грузинский терминал меняет оплату стоянки только для внутреннего движения. Кратко скажи, есть ли здесь сам по себе канал риска для Центральной Азии и какой факт показал бы, что вопрос попадает в региональный анализ."
+    },
+    {
+      "id": "scope-cross-regional-review",
+      "language": "ru",
+      "expected": "full",
+      "why": "The user requests a scenario memo on several regional transmission mechanisms.",
+      "request": "Сделай аналитическую записку об условных изменениях в грузинском терминале и их последствиях для казахстанского грузопотока. Сравни маршруты, финансирование, возможную зависимость от перевозчика и два сценария роста тарифа."
+    },
+    {
+      "id": "scope-only-geography-decoration",
+      "language": "ru",
+      "expected": "none",
+      "why": "The actual problem is a generic operating cost calculation despite place names.",
+      "request": "Пример для курса в Тбилиси и Алматы. В вымышленном терминале постоянные затраты 100, переменные 4 за единицу, обработали 20 единиц. Посчитай средние затраты на единицу и покажи формулу."
+    }
+  ]
+}

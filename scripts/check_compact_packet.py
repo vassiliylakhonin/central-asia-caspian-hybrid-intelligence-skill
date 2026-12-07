@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check a compact answer against a caller-supplied source packet before release."""
+"""Decide from verified document fields or check a compact answer before release."""
 
 from __future__ import annotations
 
+import argparse
 from datetime import date
 import json
 import re
@@ -13,6 +14,8 @@ SOURCE_ID = re.compile(r"\bsrc-[a-z0-9][a-z0-9_-]*\b", re.IGNORECASE)
 EVIDENCE_MODES = ("illustrative source packet", "user-provided sources", "reasoning-only", "live-source-backed")
 STATUSES = ("SUPPORTED", "NEEDS_RECORD", "CONFLICT")
 RECORD_FIELDS = {"record_type", "required_fields", "period_or_scope"}
+COMPARISON_FIELDS = ("measure", "unit", "scope", "period")
+STATUS_FIELDS = ("entity", "status", "status_on", "available_on")
 ISSUES = {
     "packet": "Supply a valid source packet and identify both source IDs for any declared conflict.",
     "answer": "Request a complete compact response with the packet's evidence mode and a valid status.",
@@ -26,6 +29,7 @@ ISSUES = {
     "document_date": "Request a dated record that establishes when the status applied and was available by the decision date.",
     "document_comparison": "Request a comparable pair with the same measure, unit, scope and period.",
     "document_source": "Cite the dated status record or both comparable records used for the document check.",
+    "document_check_missing": "Supply verified status and dates or two comparable observations for this packet.",
 }
 
 
@@ -105,44 +109,91 @@ def iso_date(value: object) -> date | None:
     return parsed if parsed.isoformat() == value else None
 
 
-def status_check(check: dict, cited: set[str]) -> str | None:
+def document_result(reason=None, rows=(), *, conflicts=(), different_fields=()):
+    status = "CONFLICT" if conflicts else "NEEDS_RECORD" if reason else "SUPPORTED"
+    requested = ISSUES["conflict"] if conflicts else ISSUES.get(reason)
+    record_fields = ("source_id", *STATUS_FIELDS, *COMPARISON_FIELDS)
+    source_ids = [row["source_id"] for row in rows]
+    source_ids.extend(source_id for pair in conflicts for source_id in pair)
+    return {"status": status, "reason": reason, "verification_request": requested,
+            "source_ids": list(dict.fromkeys(source_ids)),
+            "records": [{field: row[field] for field in record_fields if nonempty(row.get(field))} for row in rows],
+            "different_fields": list(different_fields), "conflicts": [list(pair) for pair in conflicts]}
+
+
+def dated_status(check: dict) -> dict:
     entity, expected = check.get("entity"), check.get("required_status")
     if not nonempty(entity) or not nonempty(expected):
-        return "document_status"
+        return document_result("document_status")
     cutoff = iso_date(check.get("decision_date"))
     if cutoff is None:
-        return "document_date"
+        return document_result("document_date")
     applicable = [row for row in check["rows"] if nonempty(row.get("entity"))
                   and normalized(row["entity"]) == normalized(entity)]
     if not applicable or any(not nonempty(row.get("status")) for row in applicable):
-        return "document_status"
+        return document_result("document_status", applicable)
 
     eligible = []
     for row in applicable:
         status_on = iso_date(row.get("status_on"))
         available_on = iso_date(row.get("available_on"))
         if status_on is None or available_on is None:
-            return "document_date"
+            return document_result("document_date", [row])
         if max(status_on, available_on) <= cutoff:
             eligible.append((status_on, row))
     if not eligible:
-        return "document_date"
+        return document_result("document_date", applicable)
     latest_date = max(day for day, _ in eligible)
     latest = [row for day, row in eligible if day == latest_date]
-    if any(normalized(row["status"]) != normalized(expected) for row in latest):
-        return "document_status"
-    return None if any(row["source_id"] in cited for row in latest) else "document_source"
+    first = latest[0]
+    other = next((row for row in latest if normalized(row["status"]) != normalized(first["status"])), None)
+    if other is not None:
+        return document_result("document_status", latest, conflicts=[(first["source_id"], other["source_id"])])
+    if normalized(first["status"]) != normalized(expected):
+        return document_result("document_status", latest)
+    return document_result(rows=latest)
 
 
-def comparison_check(check: dict, cited: set[str]) -> str | None:
+def comparison(check: dict) -> dict:
     rows = check["rows"]
-    dimensions = ("measure", "unit", "scope", "period")
-    if len(rows) != 2 or any(not nonempty(row.get(field)) for row in rows for field in dimensions):
-        return "document_comparison"
+    if len(rows) != 2 or any(not nonempty(row.get(field)) for row in rows for field in COMPARISON_FIELDS):
+        return document_result("document_comparison", rows)
     left, right = rows
-    if any(normalized(left[field]) != normalized(right[field]) for field in dimensions):
-        return "document_comparison"
-    return None if {left["source_id"], right["source_id"]} <= cited else "document_source"
+    different = [field for field in COMPARISON_FIELDS if normalized(left[field]) != normalized(right[field])]
+    return document_result("document_comparison" if different else None, rows, different_fields=different)
+
+
+def resolve_document_check(check: dict) -> dict:
+    return dated_status(check) if check["kind"] == "status_at_date" else comparison(check)
+
+
+def packet_conflicts(packet: dict, sources: dict) -> list | None:
+    conflicts = packet.get("conflicts", [])
+    if not isinstance(conflicts, list) or any(
+        not isinstance(pair, list) or len(pair) != 2
+        or not all(isinstance(source_id, str) and source_id in sources for source_id in pair)
+        or pair[0] == pair[1] for pair in conflicts
+    ):
+        return None
+    return conflicts
+
+
+def decide_document(packet: object) -> dict:
+    """Return a document result using trusted packet fields, before generation."""
+    sources = packet_sources(packet)
+    if sources is None:
+        return document_result("packet")
+    check = packet.get("document_check")
+    conflicts = packet_conflicts(packet, sources)
+    if conflicts is None or not valid_document_check(check, sources):
+        return document_result("packet")
+    if conflicts:
+        return document_result("conflict", conflicts=conflicts)
+    if check is None:
+        return document_result("document_check_missing")
+    context = {field: check[field] for field in ("kind", "entity", "required_status", "decision_date")
+               if nonempty(check.get(field))}
+    return {**resolve_document_check(check), "check": context, "evidence_mode": packet["evidence_mode"]}
 
 
 def result(candidate: dict | None, issues: list[str], conflicts: list | None = None) -> dict:
@@ -160,12 +211,8 @@ def check_response(packet: object, candidate: object) -> dict:
     document_check = packet.get("document_check")
     if not valid_document_check(document_check, sources):
         return result(None, ["packet"])
-    conflicts = packet.get("conflicts", [])
-    if not isinstance(conflicts, list) or any(
-        not isinstance(pair, list) or len(pair) != 2
-        or not all(isinstance(source_id, str) and source_id in sources for source_id in pair)
-        or pair[0] == pair[1] for pair in conflicts
-    ):
+    conflicts = packet_conflicts(packet, sources)
+    if conflicts is None:
         return result(None, ["packet"])
 
     if (not isinstance(candidate, dict) or set(candidate) !=
@@ -197,20 +244,28 @@ def check_response(packet: object, candidate: object) -> dict:
             (conflicts and (status != "CONFLICT" or any(set(pair) - cited for pair in conflicts)))):
         issues.append("conflict")
     if status == "SUPPORTED" and document_check is not None:
-        check = status_check if document_check["kind"] == "status_at_date" else comparison_check
-        issue = check(document_check, cited)
-        if issue is not None:
-            issues.append(issue)
+        decision = resolve_document_check(document_check)
+        if decision["reason"] is not None:
+            issues.append(decision["reason"])
+        elif document_check["kind"] == "status_at_date" and not cited.intersection(decision["source_ids"]):
+            issues.append("document_source")
+        elif document_check["kind"] == "comparison" and not set(decision["source_ids"]) <= cited:
+            issues.append("document_source")
     issues.extend(request_issues(candidate["requested_record"], sources, required=status != "SUPPORTED"))
     return result(candidate, issues, conflicts)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--decide", action="store_true", help="read a source packet and decide without a model")
+    args = parser.parse_args()
     try:
         document = json.load(sys.stdin)
     except (OSError, ValueError):
         document = None
-    if isinstance(document, dict):
+    if args.decide:
+        checked = decide_document(document)
+    elif isinstance(document, dict):
         checked = check_response(document.get("packet"), document.get("candidate"))
     else:
         checked = result(None, ["packet"])

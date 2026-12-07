@@ -85,6 +85,23 @@ with no `document_check` use the citation and conflict checks described above.
   source records. Matching fields establish comparability for this check.
   Numerical interpretation and any conversion use their own evidence.
 
+### Decide before composing an answer
+
+For one of these document questions with trusted fields, run the same script
+with `--decide`, passing the `packet` object by itself:
+
+```sh
+python3 scripts/check_compact_packet.py --decide < source-packet.json
+```
+
+Use the returned `status`, `source_ids`, and `records` directly. A supported
+result includes the eligible status row or the comparable pair. A missing
+record result names the verification needed. A conflict includes the source
+pair. A noncomparable pair identifies differing fields when both records
+provide those fields. A later record may appear as context for a missing-date
+decision, with its actual date preserved. If a model explains the result,
+keep the decision and source references from the script in the response.
+
 `PASS` confirms these mechanical checks. A verbatim quote can still be
 irrelevant or misinterpreted. The check catches literal reuse of provided text
 or a matching supplied title and scope, while paraphrased duplication may need

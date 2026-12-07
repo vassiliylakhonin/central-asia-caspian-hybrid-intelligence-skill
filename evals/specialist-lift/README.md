@@ -24,6 +24,8 @@ The [compact packet check comparison](compact-packet-check/README.md) measures
 which documented fixture misses reach release after a mechanical check.
 The [typed document checks comparison](typed-document-checks/README.md) measures
 the effect of caller-attested status, date and measurement fields on release.
+The [document-first replay](document-first/README.md) compares resolving those
+fields before generation with checking the candidate after generation.
 
 ## Prepare and freeze
 

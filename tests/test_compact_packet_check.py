@@ -5,7 +5,7 @@ import subprocess
 import sys
 import unittest
 
-from scripts.check_compact_packet import check_response
+from scripts.check_compact_packet import check_response, decide_document
 
 
 class CompactPacketCheckTests(unittest.TestCase):
@@ -175,3 +175,54 @@ class TypedDocumentChecksTests(unittest.TestCase):
         _, row = self.status_check()
         row["source_id"] = "src-unknown"
         self.assert_review("packet")
+
+    def test_decides_from_latest_eligible_record_without_a_candidate(self):
+        check, row = self.status_check()
+        check["rows"].append({**row, "source_id": "src-second", "status": "revoked",
+                              "status_on": "2026-07-11", "available_on": "2026-07-13"})
+        decision = decide_document(self.packet)
+        self.assertEqual(decision["status"], "SUPPORTED")
+        self.assertEqual(decision["source_ids"], ["src-first"])
+        self.assertEqual(decision["records"][0]["status"], "completed")
+        self.assertEqual(decision["check"]["decision_date"], "2026-07-12")
+
+    def test_explains_a_positive_claim_outside_the_cutoff(self):
+        _, row = self.status_check()
+        row["available_on"] = "2026-07-13"
+        result = decide_document(self.packet)
+        self.assertEqual((result["status"], result["reason"]), ("NEEDS_RECORD", "document_date"))
+        self.assertEqual(result["records"][0]["available_on"], "2026-07-13")
+        self.assertIn("available by the decision date", result["verification_request"])
+
+    def test_reports_same_day_conflict_and_keeps_legacy_release_code(self):
+        check, row = self.status_check()
+        check["rows"].append({**row, "source_id": "src-second", "status": "pending"})
+        decision = decide_document(self.packet)
+        self.assertEqual(decision["status"], "CONFLICT")
+        self.assertEqual(decision["source_ids"], ["src-first", "src-second"])
+        self.assertEqual(decision["conflicts"], [["src-first", "src-second"]])
+        self.assert_review("document_status")
+
+    def test_declared_conflicts_take_precedence_without_a_candidate(self):
+        self.status_check()
+        self.packet["conflicts"] = [["src-first", "src-second"]]
+        decision = decide_document(self.packet)
+        self.assertEqual((decision["status"], decision["reason"]), ("CONFLICT", "conflict"))
+        self.assertEqual(decision["source_ids"], ["src-first", "src-second"])
+
+    def test_comparison_identifies_differing_fields(self):
+        row = self.compare()
+        row.update(unit="tonnes", scope="all berths")
+        result = decide_document(self.packet)
+        self.assertEqual(result["status"], "NEEDS_RECORD")
+        self.assertEqual(result["different_fields"], ["unit", "scope"])
+        self.assertEqual(result["source_ids"], ["src-first", "src-second"])
+
+    def test_optional_metadata_and_new_cli_entry_point(self):
+        self.assertEqual(decide_document(self.packet)["reason"], "document_check_missing")
+        self.assertEqual(check_response(self.packet, self.answer)["release"], "PASS")
+        self.compare()
+        executable = Path(__file__).resolve().parents[1] / "scripts/check_compact_packet.py"
+        checked = subprocess.run([sys.executable, str(executable), "--decide"], check=True,
+                                 capture_output=True, text=True, input=json.dumps(self.packet))
+        self.assertEqual(json.loads(checked.stdout)["status"], "SUPPORTED")

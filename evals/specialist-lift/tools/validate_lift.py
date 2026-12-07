@@ -140,11 +140,15 @@ def check_followup_reports() -> None:
         ("compact-evidence", "score.py", "."),
         ("compact-packet-check", "score.py", "."),
         ("typed-document-checks", "replay.py", "."),
+        ("document-first", "replay.py", None),
     ):
         study = SUITE / name
         if not study.is_dir():
             continue
-        result = subprocess.run([sys.executable, script, input_path], cwd=study,
+        command = [sys.executable, script]
+        if input_path is not None:
+            command.append(input_path)
+        result = subprocess.run(command, cwd=study,
                                 capture_output=True, text=True)
         if result.returncode:
             errors.append(f"{name}: replay failed: {result.stderr.strip()}")

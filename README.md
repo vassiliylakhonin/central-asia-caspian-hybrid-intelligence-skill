@@ -163,6 +163,8 @@ The [compact packet check](docs/compact-packet-check.md) separates quoted source
 
 With caller-verified document fields, it also checks status by a cutoff date and whether a pair of measurements is comparable. In a [separate nine-packet test](evals/specialist-lift/typed-document-checks/README.md), those checks held all three previously released `SUPPORTED` responses on negative fixtures. All 11 status-and-citation matches passed.
 
+For a narrow question with verified annotations, [decide from the packet before generation](docs/compact-packet-check.md#decide-before-composing-an-answer). The decision-first path matched all ten new scripted probes and removed three unnecessary record requests in the [replay of archived Qwen replies](evals/specialist-lift/document-first/README.md).
+
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 
 Human review is required before operational use. The skill does not provide legal advice, sanctions clearance, or payment enforcement. The [guardrails](docs/guardrails.md) define these boundaries.

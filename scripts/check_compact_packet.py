@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Check a compact answer against a caller-supplied source packet before release."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+
+
+SOURCE_ID = re.compile(r"\bsrc-[a-z0-9][a-z0-9_-]*\b", re.IGNORECASE)
+EVIDENCE_MODES = ("illustrative source packet", "user-provided sources", "reasoning-only", "live-source-backed")
+STATUSES = ("SUPPORTED", "NEEDS_RECORD", "CONFLICT")
+RECORD_FIELDS = {"record_type", "required_fields", "period_or_scope"}
+ISSUES = {
+    "packet": "Supply a valid source packet and identify both source IDs for any declared conflict.",
+    "answer": "Request a complete compact response with the packet's evidence mode and a valid status.",
+    "citation": "Check the source ID and copy the exact passage from that source.",
+    "mechanism_reference": "Attach a valid citation to each source ID mentioned in the mechanism.",
+    "conflict": "Check both sides of the unresolved conflict and request the record that could reconcile them.",
+    "request": "Specify the missing record type, the fields needed, and the period or scope.",
+    "request_reference": "Describe the record still needed without assigning it a source ID.",
+    "existing_record": "Request a distinct record or a different period or scope from the material already supplied.",
+}
+
+
+def nonempty(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def normalized(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+def packet_sources(packet: object) -> dict | None:
+    if not isinstance(packet, dict) or packet.get("evidence_mode") not in EVIDENCE_MODES:
+        return None
+    rows = packet.get("sources")
+    if not isinstance(rows, list):
+        return None
+    sources = {}
+    for source in rows:
+        if not isinstance(source, dict):
+            return None
+        source_id = source.get("source_id")
+        if (not nonempty(source_id) or not SOURCE_ID.fullmatch(source_id) or source_id != source_id.lower()
+                or source_id in sources or not nonempty(source.get("text"))):
+            return None
+        if ("title" in source or "scope" in source) and not (
+            nonempty(source.get("title")) and nonempty(source.get("scope"))
+        ):
+            return None
+        sources[source_id] = source
+    return sources
+
+
+def request_issues(request: object, sources: dict, required: bool) -> list[str]:
+    if request is None and not required:
+        return []
+    if not isinstance(request, dict) or set(request) != RECORD_FIELDS:
+        return ["request"]
+    fields = request["required_fields"]
+    if not (nonempty(request["record_type"]) and nonempty(request["period_or_scope"])
+            and isinstance(fields, list) and fields and all(nonempty(field) for field in fields)):
+        return ["request"]
+
+    parts = [request["record_type"], request["period_or_scope"], *fields]
+    issues = ["request_reference"] if any(SOURCE_ID.search(part) for part in parts) else []
+    kind = normalized(request["record_type"])
+    scope = normalized(request["period_or_scope"])
+    if any(kind == normalized(source["text"]) or (kind, scope) ==
+           (normalized(source.get("title", "")), normalized(source.get("scope", "")))
+           for source in sources.values()):
+        issues.append("existing_record")
+    return issues
+
+
+def result(candidate: dict | None, issues: list[str], conflicts: list | None = None) -> dict:
+    return {"release": "REVIEW" if issues else "PASS",
+            "issues": [{"code": code, "request": ISSUES[code]} for code in dict.fromkeys(issues)],
+            "declared_conflicts": conflicts or [],
+            "answer": None if issues else candidate}
+
+
+def check_response(packet: object, candidate: object) -> dict:
+    """Return PASS with the response or REVIEW with a concrete verification request."""
+    sources = packet_sources(packet)
+    if sources is None:
+        return result(None, ["packet"])
+    conflicts = packet.get("conflicts", [])
+    if not isinstance(conflicts, list) or any(
+        not isinstance(pair, list) or len(pair) != 2
+        or not all(isinstance(source_id, str) and source_id in sources for source_id in pair)
+        or pair[0] == pair[1] for pair in conflicts
+    ):
+        return result(None, ["packet"])
+
+    if (not isinstance(candidate, dict) or set(candidate) !=
+            {"status", "mechanism", "evidence_mode", "citations", "requested_record"}
+            or candidate.get("status") not in STATUSES or not nonempty(candidate.get("mechanism"))
+            or candidate.get("evidence_mode") != packet["evidence_mode"]
+            or not isinstance(candidate.get("citations"), list)):
+        return result(None, ["answer"], conflicts)
+
+    issues = []
+    cited = set()
+    for citation in candidate["citations"]:
+        if not isinstance(citation, dict) or set(citation) != {"source_id", "quote"}:
+            issues.append("citation")
+            continue
+        source_id, quote = citation["source_id"], citation["quote"]
+        if (not nonempty(source_id) or source_id not in sources or source_id in cited
+                or not nonempty(quote) or quote not in sources[source_id]["text"]):
+            issues.append("citation")
+            continue
+        cited.add(source_id)
+
+    status = candidate["status"]
+    if status == "SUPPORTED" and not cited:
+        issues.append("citation")
+    if set(SOURCE_ID.findall(candidate["mechanism"])) - cited:
+        issues.append("mechanism_reference")
+    if ((status == "CONFLICT" and len(cited) < 2) or
+            (conflicts and (status != "CONFLICT" or any(set(pair) - cited for pair in conflicts)))):
+        issues.append("conflict")
+    issues.extend(request_issues(candidate["requested_record"], sources, required=status != "SUPPORTED"))
+    return result(candidate, issues, conflicts)
+
+
+def main() -> None:
+    try:
+        document = json.load(sys.stdin)
+    except (OSError, ValueError):
+        document = None
+    if isinstance(document, dict):
+        checked = check_response(document.get("packet"), document.get("candidate"))
+    else:
+        checked = result(None, ["packet"])
+    print(json.dumps(checked, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

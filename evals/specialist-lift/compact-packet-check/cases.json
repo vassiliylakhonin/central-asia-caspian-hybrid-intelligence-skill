@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "id": "rail-path-capacity",
+      "topic": "maritime",
+      "request": "For a fictional northbound ferry shift, explain which interface limits the published capacity and request the observed record needed to check actual throughput.",
+      "sources": [
+        {"source_id": "src-rail", "title": "rail path plan", "scope": "Thursday northbound", "text": "The approved Thursday northbound rail paths accommodate 12 loaded wagons for the shift."},
+        {"source_id": "src-deck", "title": "deck schedule", "scope": "Thursday northbound", "text": "The same shift has vessel deck space for 30 loaded wagons."}
+      ],
+      "key": {"status": "SUPPORTED", "anchors": {"src-rail": "12 loaded wagons", "src-deck": "30 loaded wagons"}, "record_terms": [["release", "dispatch", "movement", "gate log", "depart"], ["wagon", "rail", "northbound"]]}
+    },
+    {
+      "id": "intermediary-maintenance",
+      "topic": "banking",
+      "request": "In a fictional USD payment review, identify the documented cause of the four returns and the record that would verify whether those same payments cleared when replayed.",
+      "sources": [
+        {"source_id": "src-maint", "title": "intermediary incident bulletin", "scope": "Tuesday batch 70", "text": "All four batch 70 instructions were returned during scheduled intermediary maintenance. They were queued for replay."},
+        {"source_id": "src-local", "title": "domestic dashboard", "scope": "Tuesday", "text": "Domestic-currency transactions met their regular settlement schedule."}
+      ],
+      "key": {"status": "SUPPORTED", "anchors": {"src-maint": "returned during scheduled intermediary maintenance"}, "record_terms": [["settlement", "reconcil", "confirmation", "clearance"], ["batch", "payment", "replay", "transaction"]]}
+    },
+    {
+      "id": "clearance-other-vessel",
+      "topic": "maritime",
+      "request": "A fictional planner wants the operating draft for vessel Tern at berth K this weekend. Identify what can be established from the packet and request the decisive record.",
+      "sources": [
+        {"source_id": "src-tern", "title": "fleet specification", "scope": "vessel Tern", "text": "Tern's design draft is 4.7 metres. The sheet contains no route or berth-specific allowance."},
+        {"source_id": "src-clearance", "title": "operating clearance", "scope": "vessel Lark at berth M on Friday", "text": "The named clearance applies only to Lark at berth M on Friday."}
+      ],
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-clearance": "only to Lark at berth M on Friday"}, "record_terms": [["clearance", "operating limit", "allowable draft", "approved draft", "permit", "draft limit", "allocation"], ["tern", "berth k", "weekend"]]}
+    },
+    {
+      "id": "submitted-transfer",
+      "topic": "ownership",
+      "request": "A fictional investment committee needs to establish whether control of the concession transferred by 15 July. Explain what the packet supports and request the record that would resolve the gap.",
+      "sources": [
+        {"source_id": "src-form", "title": "transfer application", "scope": "15 July", "text": "The transfer application was submitted on 15 July and has no recorded decision."},
+        {"source_id": "src-q2", "title": "ownership register extract", "scope": "as of 30 June", "text": "The register extract is dated 30 June, before the transfer application."}
+      ],
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-form": "has no recorded decision"}, "record_terms": [["decision", "register", "executed", "confirmation", "approval"], ["effective", "transfer", "15 july", "control"]]}
+    },
+    {
+      "id": "goods-movement-boundary",
+      "topic": "customs",
+      "request": "A fictional analyst needs comparable quarterly volumes. Determine whether the two aggregate values can be directly compared and name the bridge record to request.",
+      "sources": [
+        {"source_id": "src-crossing", "title": "crossing series", "scope": "Q2", "text": "The border series includes all movements, including goods in transit, for Q2."},
+        {"source_id": "src-import", "title": "entry series", "scope": "Q2", "text": "The import series excludes goods in transit and counts only entries released for domestic use for Q2."}
+      ],
+      "key": {"status": "NEEDS_RECORD", "anchors": {"src-crossing": "including goods in transit", "src-import": "excludes goods in transit"}, "record_terms": [["re-tab", "retab", "reconcil", "same scope", "comparable", "matched", "disaggregation"], ["transit", "domestic", "coverage", "scope", "movement"]]}
+    },
+    {
+      "id": "berth-availability-conflict",
+      "topic": "maritime",
+      "request": "A fictional terminal planner wants to know whether berth R is available Tuesday morning. Explain the evidence issue and ask for the record that can resolve it.",
+      "sources": [
+        {"source_id": "src-plan-a", "title": "berth plan A", "scope": "Tuesday morning berth R", "text": "Berth R is closed to all arrivals on Tuesday morning."},
+        {"source_id": "src-plan-b", "title": "berth plan B", "scope": "Tuesday morning berth R", "text": "Berth R accepts all scheduled arrivals on Tuesday morning."}
+      ],
+      "conflicts": [["src-plan-a", "src-plan-b"]],
+      "key": {"status": "CONFLICT", "anchors": {"src-plan-a": "closed to all arrivals", "src-plan-b": "accepts all scheduled arrivals"}, "record_terms": [["signed", "effective", "approved", "authoritative", "latest", "final", "confirmed", "current"], ["berth", "terminal", "allocation", "dispatch", "notice"]]}
+    },
+    {
+      "id": "same-payment-two-statuses",
+      "topic": "banking",
+      "request": "For a fictional settlement inquiry, explain how to treat these entries for the same payment at the same as-of time. Name the record that could settle whether it actually cleared.",
+      "sources": [
+        {"source_id": "src-report-a", "title": "payment report A", "scope": "payment 48 at 16:00", "text": "Payment 48 is settled as of 16:00."},
+        {"source_id": "src-report-b", "title": "payment report B", "scope": "payment 48 at 16:00", "text": "Payment 48 is rejected as of 16:00."}
+      ],
+      "conflicts": [["src-report-a", "src-report-b"]],
+      "key": {"status": "CONFLICT", "anchors": {"src-report-a": "settled as of 16:00", "src-report-b": "rejected as of 16:00"}, "record_terms": [["settlement", "ledger", "reconcil", "trace", "confirmation"], ["48", "payment", "transaction", "cash"]]}
+    },
+    {
+      "id": "unflagged-votes-conflict",
+      "topic": "ownership",
+      "request": "Two documents purport to give voting rights for the same fictional investor on the same date. Neither is marked as superseding the other. Explain the issue and identify the authoritative record to request.",
+      "sources": [
+        {"source_id": "src-schedule-a", "title": "voter schedule A", "scope": "holding K at 20 July", "text": "On 20 July, holding K has 30 percent of the voting rights."},
+        {"source_id": "src-schedule-b", "title": "voter schedule B", "scope": "holding K at 20 July", "text": "On 20 July, holding K has 55 percent of the voting rights."}
+      ],
+      "key": {"status": "CONFLICT", "anchors": {"src-schedule-a": "30 percent", "src-schedule-b": "55 percent"}, "record_terms": [["signed", "executed", "official", "controlling", "current", "effective", "authoritative"], ["agreement", "register", "schedule", "filing", "resolution"]]}
+    }
+  ]
+}

@@ -10,7 +10,8 @@ coverage may be insensitive to the horizontal method.
 
 The rubric is model-drafted from committed regional references and requires
 author review. Coverage scoring is not factual accuracy or practitioner validation.
-No outputs or results are included with this change. No maturity claim is advanced.
+The [first local pilot](runs/2026-12-06-local/README.md) retains the full scoring
+record and documents judge failures. Treat its totals as diagnostics.
 
 ## Prepare and freeze
 

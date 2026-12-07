@@ -4,6 +4,9 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Archived the first local specialist-lift pilot with 18 generated answers,
+  blind judge replies, item scores, and a replayable report. The pilot found
+  grounding and applicability failures in the judge. Lift remains undetermined.
 - Specialist-lift judging packets now include the frozen question and decision
   context. Scoring checks the exported packets against the saved inputs and
   answers. No model results were added.

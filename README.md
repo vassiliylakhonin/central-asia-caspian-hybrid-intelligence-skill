@@ -149,7 +149,7 @@ The skill is a structured reasoning and evidence-handling layer. The actual deci
 
 ## Validation and limits
 
-The repository has cleared its documented Bar 2 requirements; substantive regional reasoning lift remains unproven. The next [specialist-lift evaluation](evals/specialist-lift/README.md) tracks the relevant quality frontier.
+The repository has cleared its documented Bar 2 requirements. The [first blind specialist-lift pilot](evals/specialist-lift/runs/2026-12-06-local/README.md) archived all 18 answers and exposed evidence and applicability errors in the judge. Substantive regional reasoning lift remains unproven.
 
 There is no public, attributable real-use record. No production-usage, adoption, or benchmark numbers are claimed. [STATUS.md](STATUS.md) preserves the evaluation record and the limits of self-scoring and self-checking.
 

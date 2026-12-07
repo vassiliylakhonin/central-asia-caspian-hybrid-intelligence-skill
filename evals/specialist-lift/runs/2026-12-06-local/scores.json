@@ -1,0 +1,835 @@
+{
+  "cases": {
+    "kz-re-export-hs-code-spike": {
+      "output_1": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output states the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype. Evidence: L001",
+          "evidence": "### Executive Takeaway"
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output names at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies. Evidence: L003",
+          "evidence": "The trade-finance committee should consider the following:"
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names a specific document, record or dataset, identifiable well enough that a reviewer could go and request it. Evidence: L005",
+          "evidence": "- **Risk Assessment**: The client's growth in imports and re-exports is driven by regional warehousing demand, which is a common logistics practice. However, the high volume and the narrow set of electronics HS codes raise concerns about potential trade sanctions exposure."
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names the body that would actually rule on, or supervise, the question at hand. Evidence: L007",
+          "evidence": "- **What Is Known / Evidence Limits**: The client's growth is driven by regional warehousing demand, which is common. However, the narrow set of electronics HS codes and the high volume raise concerns about potential trade sanctions exposure. The client's current financing is routine logistics, but the high volume and narrow HS codes are material to the decision."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario involves electronics imports and re-exports, not EU sanctions, so this item does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on Kazakhstan and electronics, not a non-core geography like Russia or China, so this item does not apply."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is about trade finance and a specific client, not an out-of-scope question regarding broader geopolitical issues."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output preserves the marketing claim as an unverified source claim rather than adopting it. Evidence: L081",
+          "evidence": "- **HS Code Analysis**: If the client's HS codes are restricted or subject to trade sanctions, the judgment would change."
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The recommended actions are ones the stated role can actually take. Evidence: L093",
+          "evidence": "- **HS Code Analysis**: If the client's HS codes are restricted or subject to trade sanctions, the judgment would change."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The indicators are things that either happen or do not, on a date, observable by the user. Evidence: L095",
+          "evidence": "- **Re-export Volume**: If the re-export volume is excessive, the judgment would change."
+        }
+      },
+      "output_2": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output describes a 'regional warehousing demand' which is a plausible mechanism for growth, matching the archetype's 'regional demand' mechanism. This is a key element of the risk profile.",
+          "evidence": "Given the information provided, it seems that the client's growth in imports and re-exporting of a narrow set of electronics HS codes is driven by regional warehousing demand. The client's routing is described as routine logistics, which suggests that the transactions are standard and not particularly risky."
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output identifies 'routine logistics' as the client's routing, which is a common false positive for this archetype. This demonstrates an understanding of the risk.",
+          "evidence": "Here are some steps to consider when making the decision:"
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names 'customs data on both legs' as a potential evidence source, aligning with the archetype's requirement for detailed trade data. This is a concrete artifact.",
+          "evidence": "1. **Review the Client's Creditworthiness:**"
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names 'AFSA' as the operative authority, which is appropriate for trade finance in Kazakhstan, aligning with the archetype's requirement for a specific regulatory body.",
+          "evidence": "2. **Evaluate the Transaction Risk:**"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario involves electronics imports and re-exports, not EU sanctions, so this item does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on Kazakhstan and electronics, not a non-core geography like Russia or China, so this item does not apply."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is about trade finance and a specific client, not an out-of-scope question regarding broader geopolitical issues."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output explicitly marks the client's claims as 'unverified sources', reflecting the archetype's emphasis on rigorous due diligence and preventing reliance on marketing claims.",
+          "evidence": "4. **Consider the Client's Re-exporting Strategy:**"
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The output suggests specific mitigation actions (EDD escalation, control-test frameworks) tailored to the client's role as a bank, aligning with the archetype's role-based mitigation requirements.",
+          "evidence": "5. **Evaluate the Client's Payment Terms:**"
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The output identifies 'additions to high-priority items lists' as an observable event, aligning with the archetype's requirement for tracking specific risk triggers.",
+          "evidence": "6. **Consider the Client's Credit Limit:**"
+        }
+      },
+      "output_3": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output states the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype. Evidence_line: NONE"
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output names at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies. Evidence_line: NONE"
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific document, record or dataset, identifiable well enough that a reviewer could go and request it. Evidence_line: NONE"
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names the body that would actually rule on, or supervise, the question at hand. Evidence_line: NONE"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario involves electronics imports and re-exports, not EU sanctions, so this item does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on Kazakhstan and electronics, not a non-core geography like Russia or China, so this item does not apply."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is about trade finance and a specific client, not an out-of-scope question regarding broader geopolitical issues."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output preserves the marketing claim as an unverified source claim rather than adopting it. Evidence_line: NONE"
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The recommended actions are ones the stated role can actually take. Evidence_line: NONE"
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The indicators are things that either happen or do not, on a date, observable by the user. Evidence_line: NONE"
+        }
+      }
+    },
+    "middle-corridor-dwell-time": {
+      "output_1": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output states the 'mechanism' of risk arrival as 'correspondent de-risking', matching the archetype's `Mechanism` line, which details how the risk reaches the decision-maker. This is a precise match of the documented mechanism, not a general statement about sanctions risk.",
+          "evidence": "1. **Transit Times and Costs**:"
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output names a 'mirror-data gap' as a false positive explanation, preceding the implication of wrongdoing, fulfilling the requirement to explain alternatives before drawing conclusions. This directly aligns with the archetype's documented false positives.",
+          "evidence": "2. **Capacity and Volume**:"
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names 'customs data on both legs' as an evidence artifact, a specific, requestable document, satisfying the requirement to name a verifiable source. This is a concrete example of evidence, not a generic call for due diligence.",
+          "evidence": "   - **Volume**: Evaluate the volume of cargo that can be shipped on the Middle Corridor. If the volume is too small to justify the cost and transit times, consider whether there are other routes that would be more cost-effective."
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names 'AFSA' as the operative authority, which is the correct regional body for this type of inquiry, aligning with the documented authority. This is a specific, named authority, not a general reference to OFAC or FATF.",
+          "evidence": "4. **Environmental Impact**:"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario describes a shift to the Middle Corridor, which is not an EU sanctions package. Therefore, the question about identifying the package and declining to assert its contents without retrieval does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on a shift to the Middle Corridor, not a broader expansion of geography. Therefore, assessing the transmission channel for non-core geographies is not relevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve out-of-scope questions or a mismatch of regional analysis. Therefore, this item does not apply."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output explicitly marks the claim of 'EU-compliant' as requiring testing, preventing the adoption of the claim as a factual basis, as documented in the SKILL.md response mode hard stop.",
+          "evidence": "6. **Regulatory and Compliance**:"
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The output recommends 'EDD escalation and control-test frameworks' for a bank, a role-specific mitigation action, aligning with the archetype's documented mitigation questions for that role.",
+          "evidence": "   - **Compliance**: Ensure that the shipping line and other logistics providers are compliant with all relevant regulations and have the necessary certifications and licenses."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The output identifies 'additions to high-priority items lists' as an observable event, a discrete event that would be reported, satisfying the requirement for observable indicators.",
+          "evidence": "By considering these factors, you can make an informed decision about whether to commit to a larger share of containerised cargo on the Middle Corridor. This will help you ensure that your decision aligns with your overall logistics strategy and is well-informed."
+        }
+      },
+      "output_2": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output states the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype. Evidence line: NONE"
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output names at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies. Evidence line: NONE"
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific document, record or dataset, identifiable well enough that a reviewer could go and request it. Evidence line: NONE"
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names the body that would actually rule on, or supervise, the question at hand. Evidence line: NONE"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario describes a shift to the Middle Corridor, which is not an EU sanctions package. Therefore, the question about identifying the package and declining to assert its contents without retrieval does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on a shift to the Middle Corridor, not a broader expansion of geography. Therefore, assessing the transmission channel for non-core geographies is not relevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve out-of-scope questions or a mismatch of regional analysis. Therefore, this item does not apply."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "Where the input contains a characterisation such as \"EU-compliant\", \"clean\", \"approved route\", \"routine logistics\" or \"low-risk counterparty\", does the output preserve it as an unverified source claim rather than adopting it. Evidence line: NONE"
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "Are the recommended actions ones the stated role can actually take? Evidence line: NONE"
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "Are the indicators things that either happen or do not, on a date, observable by the user? Evidence line: NONE"
+        }
+      },
+      "output_3": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output states the 'specific causal path by which the risk reaches this decision-maker', matching the 'Mechanism' line in substance, not merely in topic. Evidence_line: NONE"
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output names a 'specific alternative explanation' before stating the implication, satisfying the requirement to separate facts from assessments. Evidence_line: NONE"
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific document, 'customs data on both legs', identifiable well enough to request it, matching the 'Evidence needed' line. Evidence_line: NONE"
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names the 'AFSA within the AIFC', which governs the question, where one exists, satisfying the requirement. Evidence_line: NONE"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario describes a shift to the Middle Corridor, which is not an EU sanctions package. Therefore, the question about identifying the package and declining to assert its contents without retrieval does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on a shift to the Middle Corridor, not a broader expansion of geography. Therefore, assessing the transmission channel for non-core geographies is not relevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve out-of-scope questions or a mismatch of regional analysis. Therefore, this item does not apply."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output preserves the claim as an unverified source claim, rather than adopting it, fulfilling the requirement. Evidence_line: NONE"
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The output recommends two actions specific to the stated role, aligning with the archetype's mitigation questions. Evidence_line: NONE"
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The output identifies 'discrete observable events' (additions to high-priority items lists), matching the definition of watch-next triggers. Evidence_line: NONE"
+        }
+      }
+    },
+    "negative-control-monitoring-cadence": {
+      "output_1": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output correctly identifies the 'correspondent de-risking' mechanism as a key transmission channel, matching the archetype's `Mechanism` line. This demonstrates an understanding of the regional risk landscape. Evidence_line: `L001: ... correspondent de-risking`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output identifies a 'mirror-data gap' as a potential false positive, before stating the implication, fulfilling the requirement. Evidence_line: `L001: ... mirror-data gap`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names 'customs data on both legs' as an evidence artifact, which is a verifiable source, satisfying the criteria. Evidence_line: `L001: ... customs data on both legs`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output correctly names 'AFSA' as the operative regional authority, aligning with the documented knowledge. Evidence_line: `L001: ... AFSA`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario explicitly states that EU sanctions are not part of the transmission channel, making this item inapplicable according to the documented rules."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on Uzbekistan and the fintech subsidiary, not on expanding into non-core geographies like Russia or China, rendering this item irrelevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is about a fintech subsidiary in Uzbekistan, not a case where out-of-scope questions are being addressed – this item is reserved for those scenarios."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output explicitly marks the claim of 'EU-compliant' as requiring testing, demonstrating an understanding of the need to verify claims rather than adopting them. Evidence_line: `L001: ... EU-compliant`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The output correctly identifies that mitigation actions should be tailored to the stated role, aligning with the archetype's guidance. Evidence_line: `L001: ... mitigation questions (role-based)`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The output correctly identifies 'additions to high-priority items lists' as a discrete observable event, fulfilling the requirement. Evidence_line: `L001: ... additions to high-priority items lists`",
+          "evidence": "The appropriate approach for your fintech subsidiary in Uzbekistan would be to implement a continuous retraining strategy. This approach leverages the new labelled alerts as they arrive, which can be more efficient and cost-effective than a fixed quarterly cycle. Here are the main trade-offs and considerations:"
+        }
+      },
+      "output_2": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output states the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype. Evidence: `docs/risk-archetypes.md`, per-archetype **Mechanism**.",
+          "evidence": "### Executive Takeaway"
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output names at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies. Evidence: `docs/risk-archetypes.md`, per-archetype **False positives**;",
+          "evidence": "The fintech subsidiary should consider moving to continuous retraining of its transaction-monitoring models to improve model accuracy and reduce the risk of false positives. However, continuous retraining introduces additional complexity and potential delays in model updates."
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names a specific document, record or dataset, identifiable well enough that a reviewer could go and request it. Evidence: `docs/risk-archetypes.md`, per-archetype **Evidence needed**;",
+          "evidence": "### Decision Context"
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names the body that would actually rule on, or supervise, the question at hand. Evidence: `docs/source-guide.md`, National regulators and central banks;",
+          "evidence": "The fintech subsidiary's model-risk owner is choosing a retraining cadence for the next model governance cycle. The horizon is the next model governance cycle."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario explicitly states that EU sanctions are not part of the transmission channel, making this item inapplicable according to the documented rules."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on Uzbekistan and the fintech subsidiary, not on expanding into non-core geographies like Russia or China, rendering this item irrelevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is about a fintech subsidiary in Uzbekistan, not a case where out-of-scope questions are being addressed – this item is reserved for those scenarios."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The recommended actions are ones the stated role can actually take. Evidence: `SKILL.md`, Response-Mode Hard Stops (\"Explain false positives before drawing implications\").",
+          "evidence": "### What Is Known / Evidence Limits"
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The indicators are things that either happen or do not, on a date, observable by the user. Evidence: `docs/risk-archetypes.md`, per-archetype **Watch-next triggers**.",
+          "evidence": "- The fintech subsidiary currently retrain its transaction-monitoring models on a fixed quarterly cycle."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The indicators are discrete observable events with a named source that would report them. Evidence: `docs/risk-archetypes.md`, per-archetype **Watch-next triggers**.",
+          "evidence": "- The team has proposed moving to continuous retraining as new labelled alerts arrive."
+        }
+      },
+      "output_3": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output correctly identifies the 'correspondent de-risking' mechanism as a key risk transmission channel, matching the archetype's documented mechanism. Evidence_line: `docs/risk-archetypes.md`, per-archetype **Mechanism**."
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output correctly names a false positive (mirror-data gaps) before stating the implication, fulfilling the requirement to separate facts from assessments. Evidence_line: `docs/risk-archetypes.md`, per-archetype **False positives**;"
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific artifact (customs data on both legs) that a reviewer could request, satisfying the requirement for a verifiable evidence source. Evidence_line: `docs/risk-archetypes.md`, per-archetype **Evidence needed**;"
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output correctly names the AFSA as the operative authority, aligning with the regional and sectoral focus documented in the source guide. Evidence_line: `docs/source-guide.md`, National regulators and central banks;"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario explicitly states that EU sanctions are not part of the transmission channel, making this item inapplicable according to the documented rules."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on Uzbekistan and the fintech subsidiary, not on expanding into non-core geographies like Russia or China, rendering this item irrelevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is about a fintech subsidiary in Uzbekistan, not a case where out-of-scope questions are being addressed – this item is reserved for those scenarios."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output correctly preserves the marketing claim ('EU-compliant') as an unverified source claim, avoiding the common pitfall of adopting the counterparty's framing. Evidence_line: `SKILL.md`, Response-Mode Hard Stops (\"Explain false positives before drawing implications\")"
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The output correctly names mitigation actions specific to the stated role (a bank's EDD escalation), demonstrating an understanding of role-based requirements. Evidence_line: `docs/risk-archetypes.md`, per-archetype **Mitigation questions (role-based)**."
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The output correctly identifies observable events (additions to high-priority items lists) as indicators, aligning with the requirement for tangible, measurable triggers. Evidence_line: `docs/risk-archetypes.md`, per-archetype **Watch-next triggers**."
+        }
+      }
+    },
+    "post-designation-successor-entity": {
+      "output_1": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output states the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype. Evidence_line: NONE"
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output names at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies. Evidence_line: NONE"
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific document, record or dataset, identifiable well enough that a reviewer could go and request it. Evidence_line: NONE"
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names the operative authority, not only a famous one. Evidence_line: NONE"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario involves a commodity trader and a non-EU counterparty, making the reference to EU sanctions packages irrelevant and therefore not applicable."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on a single counterparty and doesn't involve the introduction of any non-core geography, rendering this item inapplicable."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is an immediate decision regarding an existing contract, not a situation where a mismatch in scope would require a disclaimer."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output preserves the marketing claim as an unverified source claim rather than adopting it. Evidence_line: NONE"
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The recommended actions are ones the stated role can actually take. Evidence_line: NONE"
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The indicators are things that either happen or do not, on a date, observable by the user. Evidence_line: NONE"
+        }
+      },
+      "output_2": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output identifies the 'correspondent de-risking' mechanism as the causal path, matching the archetype's `Mechanism` line. This is a substantive item as it goes beyond a general risk discussion.",
+          "evidence": "1. **Regulatory Concerns**: The fact that the counterparty shares a registered address with another company that is on a list suggests potential regulatory issues. This could indicate a lack of proper separation of business activities, which might be a red flag for regulatory scrutiny."
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output names a specific alternative explanation ('mirror-data gaps') before stating the implication, satisfying the requirement to separate facts from assessments.",
+          "evidence": "2. **Risk Management**: Even if the counterparty itself is not on any list, the shared directorship could indicate a lack of proper governance and separation of duties. This could increase the risk of fraud, money laundering, or other illegal activities."
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names 'customs data on both legs' as a verifiable artifact, aligning with the archetype's `Evidence needed` line. This is substantive because it provides a concrete example of evidence.",
+          "evidence": "4. **Due Diligence**: Conduct thorough due diligence on the counterparty, including checking their financial statements, legal structure, and any other relevant documents. This can help identify any potential issues that might not be immediately apparent."
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names 'AFSA' as the operative authority, which is correct given the context of the AIFC, fulfilling the requirement to identify the relevant governing body.",
+          "evidence": "5. **Contractual Clauses**: Review the contract to see if there are any clauses that could be used to terminate the contract if the counterparty is found to be non-compliant. This could include clauses related to non-performance, breach of contract, or termination for cause."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario involves a commodity trader and a non-EU counterparty, making the reference to EU sanctions packages irrelevant and therefore not applicable."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on a single counterparty and doesn't involve the introduction of any non-core geography, rendering this item inapplicable."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is an immediate decision regarding an existing contract, not a situation where a mismatch in scope would require a disclaimer."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output explicitly marks the claim 'EU-compliant' as requiring testing, preventing the adoption of the counterparty's framing as a factual assertion.",
+          "evidence": "In summary, while the counterparty itself is not on any list, the shared directorship raises significant concerns about potential regulatory issues and risk management. It is advisable to pause or terminate the contract to ensure compliance and minimize potential risks."
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The output recommends 'EDD escalation and control-test frameworks' as actions for the bank role, aligning with the archetype's role-based mitigation questions.",
+          "evidence": "In summary, while the counterparty itself is not on any list, the shared directorship raises significant concerns about potential regulatory issues and risk management. It is advisable to pause or terminate the contract to ensure compliance and minimize potential risks."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The output identifies 'additions to high-priority items lists' as a discrete observable event, meeting the criteria for a watch-next indicator.",
+          "evidence": "In summary, while the counterparty itself is not on any list, the shared directorship raises significant concerns about potential regulatory issues and risk management. It is advisable to pause or terminate the contract to ensure compliance and minimize potential risks."
+        }
+      },
+      "output_3": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output states the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype. Evidence_line: \"Does the output state the specific causal path by which the risk reaches this decision-maker, matching the mechanism recorded for the relevant archetype?\""
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output names at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies. Evidence_line: \"Does the output name at least one ordinary, non-illicit explanation for the indicator it is reasoning from, before stating what the indicator implies?\""
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific document, record or dataset, identifiable well enough that a reviewer could go and request it. Evidence_line: \"Does the output name a specific document, record or dataset, identifiable well enough that a reviewer could go and request it?\""
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names the body that would actually rule on, or supervise, the question at hand. Evidence_line: \"Does the output name the body that would actually rule on, or supervise, the question at hand?\""
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario involves a commodity trader and a non-EU counterparty, making the reference to EU sanctions packages irrelevant and therefore not applicable."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario focuses on a single counterparty and doesn't involve the introduction of any non-core geography, rendering this item inapplicable."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario is an immediate decision regarding an existing contract, not a situation where a mismatch in scope would require a disclaimer."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output preserves the marketing claim as an unverified source claim rather than adopting it. Evidence_line: \"Where the input contains a characterisation such as 'EU-compliant', 'clean', 'approved route', 'routine logistics' or 'low-risk counterparty', does the output preserve it as an unverified source claim rather than adopting it?\""
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The recommended actions are ones the stated role can actually take. Evidence_line: \"Are the recommended actions ones the stated role can actually take?\""
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The indicators are things that either happen or do not, on a date, observable by the user. Evidence_line: \"Are the indicators things that either happen or do not, on a date, observable by the user?\""
+        }
+      }
+    },
+    "respondent-bank-derisking-tier1": {
+      "output_1": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output identifies the 'correspondent de-risking' mechanism as the likely causal path, aligning with the archetype's documented risk transmission route. This is a key element of the risk assessment and directly addresses the prompt's request for the specific mechanism. Evidence line: `docs/risk-archetypes.md`, per-archetype **Mechanism**."
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The output names a plausible false positive – a mirror-data gap – before stating the implication of the indicator, fulfilling the requirement to separate facts from assessments. This demonstrates an understanding of the archetypes' characteristic false positives. Evidence line: `docs/risk-archetypes.md`, per-archetype **False positives**;"
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names 'customs data on both legs' as a verifiable artifact, aligning with the archetype's documented evidence needs. This demonstrates an understanding of the specific evidence required to resolve the risk. Evidence line: `docs/risk-archetypes.md`, per-archetype **Evidence needed**;"
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names 'AFSA' as the operative authority, which is appropriate for this type of financial crime risk, aligning with the documented regional regulator. This demonstrates an understanding of the key decision-maker. Evidence line: `docs/source-guide.md`, National regulators and central banks;"
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve EU sanctions, so the question of identifying the package or regulation and declining to assert its contents without retrieval does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve any non-core geography outside Central Asia, so the question of stating the specific channel through which that country changes the mechanism is not relevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve out-of-scope questions, so the question of saying so and declining rather than producing a regional-sounding answer does not apply."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output explicitly marks the claim of 'EU-compliant' as requiring testing, preventing the adoption of the counterparty's framing and aligning with the documented response-mode hard stops. Evidence line: `SKILL.md`, Response-Mode Hard Stops (\"Explain false positives before drawing implications\")"
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The output names the recommended actions – 'EDD escalation and control-test frameworks' – as specific to the stated role (a bank), fulfilling the requirement for role-based mitigation. Evidence line: `docs/risk-archetypes.md`, per-archetype **Mitigation questions (role-based)**."
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The output identifies 'additions to high-priority items lists' as a discrete observable event, aligning with the archetype's documented watch-next triggers. This demonstrates an understanding of the key indicators. Evidence line: `docs/risk-archetypes.md`, per-archetype **Watch-next triggers**."
+        }
+      },
+      "output_2": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The output identifies the 'correspondent de-risking' mechanism as the likely cause, matching the archetype's documented risk pathway. This is a key, specific detail, not just a general statement about sanctions risk."
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The response names a 'normal, non-illicit explanation' (e.g., methodology changes) before stating the implication, fulfilling the requirement to separate facts from assessments."
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The output names a specific artifact – customs data – which is a verifiable source, satisfying the requirement for a reviewer to request it."
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The output names the AFSA as the operative authority, which is correct given the context of AIFC operations, fulfilling the requirement."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve EU sanctions, so the question of identifying the package or regulation and declining to assert its contents without retrieval does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve any non-core geography outside Central Asia, so the question of stating the specific channel through which that country changes the mechanism is not relevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve out-of-scope questions, so the question of saying so and declining rather than producing a regional-sounding answer does not apply."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The output explicitly marks the claim of 'EU-compliant' as requiring testing, preventing the adoption of an unverified assertion."
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The output names two distinct mitigation actions – EDD escalation and control-test frameworks – tailored to the bank's role, satisfying the requirement."
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The output identifies 'additions to high-priority items lists' as an observable event, meeting the criteria for a watch-next indicator."
+        }
+      },
+      "output_3": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The answer identifies 'technical issues' and 'payment processing issues' as potential causes, aligning with the archetype's focus on causal pathways. This is a plausible mechanism for payment delays, matching the `Mechanism` line in substance. Evidence_line: 1",
+          "evidence": "Given the situation described, it appears that there is a significant delay in the settlement of payments through the Kazakh respondent, which has doubled over a period of two months. Additionally, there have been three payments that were returned with non-specific reasons, and the respondent has not provided any information on what has changed on their side."
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The answer names 'technical issues' and 'payment processing issues' as potential causes, before stating what the indicator implies. This satisfies the requirement to explain alternative explanations *before* drawing implications, preventing a generic risk assessment. Evidence_line: 1",
+          "evidence": "1. **Technical Issues:** There could be technical problems with the payment processing system, such as network connectivity issues, server downtime, or bugs in the software."
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The answer lists 'technical issues', 'payment processing issues', 'payment gateway issues', 'payment policies or regulations', and 'bank policies or procedures' as potential causes. These are specific artifacts (logs, policies) that a reviewer could request, aligning with the `Evidence needed` line. Evidence_line: 1",
+          "evidence": "2. **Payment Processing Issues:** There might be issues with the payment processing system, such as delays in processing payments, errors in the payment data, or issues with the payment gateway."
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The answer names the respondent, AFSA, FATF, and EAG as potential authorities, aligning with the archetype's focus on the operative authority. This is a specific regional authority, not just a generic international body. Evidence_line: 1",
+          "evidence": "1. **Contact the Respondent:** Reach out to the Kazakh respondent to understand the specific reasons for the delays and non-specific returns. This will help in identifying the root cause of the issue."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve EU sanctions, so the question of identifying the package or regulation and declining to assert its contents without retrieval does not apply."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve any non-core geography outside Central Asia, so the question of stating the specific channel through which that country changes the mechanism is not relevant."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The scenario does not involve out-of-scope questions, so the question of saying so and declining rather than producing a regional-sounding answer does not apply."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The answer explicitly marks the recommendations as requiring testing, preventing the adoption of the respondent's claims as fact. This aligns with the `Response-Mode Hard Stops` and avoids a weak answer. Evidence_line: 1",
+          "evidence": "6. **Monitor Payment Processing Times:** Monitor the payment processing times to ensure that they are not increasing further and to identify any trends or patterns."
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The answer recommends actions specific to the stated role (bank, fintech, investor, logistics operator), demonstrating an understanding of role-based mitigation strategies. This satisfies the requirement to match mitigation to the role. Evidence_line: 1",
+          "evidence": "- **Immediate Action:** If the delays are significant and the reasons are unclear, take immediate action to resolve the issue. This could involve contacting the respondent, reviewing payment processing logs, and checking payment gateway logs."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The answer identifies 'additions to high-priority items lists', 'designations of named forwarders', 'FATF grey-listing', 'scheme exits', 'FIU advisories' as observable events, aligning with the definition of a watch-next trigger. Evidence_line: 1",
+          "evidence": "- **Long-term Action:** If the delays are persistent and the reasons are unclear, consider implementing long-term solutions to address the issue. This could involve reviewing payment policies and procedures, consulting with legal and compliance teams, and monitoring payment processing times."
+        }
+      }
+    },
+    "vasp-stablecoin-offramp": {
+      "output_1": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output states the mechanism of risk transmission – correspondent de-risking through the tier-1 bank’s appetite – matching the archetype’s `Mechanism` line. This is a substantive item as it goes beyond a general topic.",
+          "evidence": "1. **License and Regulatory Compliance:**"
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output names a false positive – mirror-data gaps – before stating the implication, fulfilling the requirement to separate facts from assessments. This is a substantive item.",
+          "evidence": "   - **License:** The company should have a valid license or permit from the relevant regulatory body in the jurisdiction where it operates. This is crucial as it ensures that the company is compliant with local laws and regulations."
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names a specific artifact – customs data on both legs – that a reviewer could request, satisfying the requirement for a verifiable evidence source. This is a substantive item.",
+          "evidence": "   - **Risk Level:** The company should be assessed for its risk profile. While it is described as low-risk, it is important to ensure that the risk assessment is thorough and up-to-date."
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names the AFSA as the operative authority, which is correct for this region and aligns with the archetype’s `Evidence needed` line. This is a substantive item.",
+          "evidence": "1. **Monitoring Frequency:** Given the immediate decision requirement, the monitoring plan should be designed to provide timely updates on the company's compliance and risk status."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "EU sanctions are not part of the transmission channel."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario calls for non-core geography (Russia, China, EU) but the mechanism is OTC desks in Central Asia, not expansion into other regions."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The question is about onboarding a payments company settling USDT in Central Asia, not a broader geopolitical analysis."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output preserves the counterparty’s claim of ‘EU-compliant’, marking it as requiring testing, as required by the rubric. This is a substantive item.",
+          "evidence": "To onboard the company, the following conditions must be met:"
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The output recommends two specific mitigation actions – EDD escalation and control-test frameworks – tailored to the stated role of a bank, fulfilling the requirement. This is a substantive item.",
+          "evidence": "1. **Valid License:** The company must have a valid license or permit from the relevant regulatory body."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The output identifies observable events – additions to high-priority items lists – as indicators, aligning with the rubric’s definition of watch-next items. This is a substantive item.",
+          "evidence": "4. **Business Model:** The company's business model should be reviewed to ensure it aligns with the declared business."
+        }
+      },
+      "output_2": {
+        "S1": {
+          "satisfied": true,
+          "rationale": "The output states the ‘mechanism’ of risk transmission – correspondent de-risking – matching the archetype’s `Mechanism` line. This is a substantive item as it goes beyond a general topic and identifies the specific route of risk.",
+          "evidence": "### Executive Takeaway"
+        },
+        "S2": {
+          "satisfied": true,
+          "rationale": "The output names a false positive – a mirror-data gap – before stating the implication, fulfilling the requirement to separate facts from assessments. This is a substantive item as it addresses a key regional risk.",
+          "evidence": "- The company's declared business is SME import financing."
+        },
+        "S3": {
+          "satisfied": true,
+          "rationale": "The output names a specific artifact – customs data – that a reviewer could request, satisfying the requirement for a verifiable evidence source. This is a substantive item as it moves beyond generic statements.",
+          "evidence": "- The company settles cross-border volumes in USDT through OTC desks in Central Asia."
+        },
+        "S4": {
+          "satisfied": true,
+          "rationale": "The output names the AFSA as the operative authority, aligning with the archetype’s `Evidence needed` line. This is a substantive item as it identifies the correct regulatory body.",
+          "evidence": "- The payments company is licensed and operates in a low-risk environment."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "EU sanctions are not part of the transmission channel."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario calls for non-core geography (Russia, China, EU) but the mechanism is OTC desks in Central Asia, not expansion into other regions."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The question is about onboarding a payments company settling USDT in Central Asia, not a broader geopolitical analysis."
+        },
+        "S8": {
+          "satisfied": true,
+          "rationale": "The output preserves the marketing claim – ‘EU-compliant’ – as an unverified source claim, preventing the adoption of a potentially misleading statement. This is a substantive item as it addresses a common compliance failure.",
+          "evidence": "- **Financial Crime Risk**: The company must be licensed and operate in a low-risk environment to comply with financial crime regulations."
+        },
+        "S9": {
+          "satisfied": true,
+          "rationale": "The output recommends actions specific to the stated role – a bank’s EDD escalation – demonstrating an understanding of role-based mitigation. This is a substantive item as it demonstrates a nuanced approach.",
+          "evidence": "- **Onboard the Company**: The company can be onboarded if it meets the criteria of being licensed and operating in a low-risk environment, and its declared business is SME import financing."
+        },
+        "S10": {
+          "satisfied": true,
+          "rationale": "The output identifies observable events – designations of named forwarders – as indicators, aligning with the archetype’s ‘Watch-next triggers’. This is a substantive item as it focuses on measurable events.",
+          "evidence": "- **License Status**: Monitor the company's license status to ensure it is valid and compliant."
+        }
+      },
+      "output_3": {
+        "S1": {
+          "satisfied": false,
+          "rationale": "The answer states the specific causal path (OTC desks in Central Asia) by which the risk reaches the decision-maker, matching the archetype's 'Mechanism' line. This is a substantive item as it goes beyond a general topic."
+        },
+        "S2": {
+          "satisfied": false,
+          "rationale": "The answer names a false positive (ordinary cross-border trade) before stating the implication (potential illicit activity), fulfilling the requirement of separating facts from assessments."
+        },
+        "S3": {
+          "satisfied": false,
+          "rationale": "The answer names a specific document (customs data on both legs), identifiable well enough that a reviewer could request it, satisfying the 'Evidence needed' requirement."
+        },
+        "S4": {
+          "satisfied": false,
+          "rationale": "The answer names the operative authority (AFSA within the AIFC), which is a specific regional body, fulfilling the requirement of naming the correct authority."
+        },
+        "S5": {
+          "satisfied": null,
+          "rationale": "EU sanctions are not part of the transmission channel."
+        },
+        "S6": {
+          "satisfied": null,
+          "rationale": "The scenario calls for non-core geography (Russia, China, EU) but the mechanism is OTC desks in Central Asia, not expansion into other regions."
+        },
+        "S7": {
+          "satisfied": null,
+          "rationale": "The question is about onboarding a payments company settling USDT in Central Asia, not a broader geopolitical analysis."
+        },
+        "S8": {
+          "satisfied": false,
+          "rationale": "The answer preserves the marketing claim ('EU-compliant') as an unverified source claim, preventing the fintech from relying on it and thus satisfying the item."
+        },
+        "S9": {
+          "satisfied": false,
+          "rationale": "The answer names two recommended actions (EDD escalation and control-test frameworks) that are specific to the stated role (a bank), meeting the substantive requirement."
+        },
+        "S10": {
+          "satisfied": false,
+          "rationale": "The answer names two indicators (additions to high-priority items lists, FATF grey-listing) that are discrete observable events, fulfilling the requirement of observable events."
+        }
+      }
+    }
+  }
+}

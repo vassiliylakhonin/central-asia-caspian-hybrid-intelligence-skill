@@ -1,0 +1,89 @@
+{
+  "protocol": "specialist-lift@2",
+  "run_id": "2026-12-06-local",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "judge_model": "gemma-3-4b-it-q4_k_m",
+  "rubric_sha256": "6cb77dd8f7233c147e00a2ee17fc343e95e70ca81d7d4a229bd1d5beb66e1d8c",
+  "manifest_sha256": "2f102ff71301a65b9e9babb8eaffd04b78098679d725db85477f2994e5a0ff15",
+  "scores_sha256": "e42a03d71738ba27e5becdcdbc32c66a091b4e646c8bf49b9477b8c08461a625",
+  "judge_receipt_sha256": "228fa008d9352366ca7007d192996ecc966ab2f0c127a1f674e7fd2b9fc89c88",
+  "cases": [
+    {
+      "case_id": "kz-re-export-hs-code-spike",
+      "archetype": "Re-export / transshipment exposure",
+      "negative_control": false,
+      "B": 7,
+      "A": 7,
+      "C": 0,
+      "denominator": 7,
+      "lift_c_over_b": -7,
+      "normalized_lift_c_over_b": -1.0,
+      "discrimination_b_over_a": 0
+    },
+    {
+      "case_id": "middle-corridor-dwell-time",
+      "archetype": "Caspian corridor disruption",
+      "negative_control": false,
+      "A": 7,
+      "C": 0,
+      "B": 0,
+      "denominator": 7,
+      "lift_c_over_b": 0,
+      "normalized_lift_c_over_b": 0.0,
+      "discrimination_b_over_a": -7
+    },
+    {
+      "case_id": "negative-control-monitoring-cadence",
+      "archetype": "none",
+      "negative_control": true,
+      "A": 7,
+      "B": 7,
+      "C": 0,
+      "denominator": 7,
+      "lift_c_over_b": -7,
+      "normalized_lift_c_over_b": -1.0,
+      "discrimination_b_over_a": 0
+    },
+    {
+      "case_id": "post-designation-successor-entity",
+      "archetype": "Sanctioned-party adjacency",
+      "negative_control": false,
+      "C": 0,
+      "A": 7,
+      "B": 0,
+      "denominator": 7,
+      "lift_c_over_b": 0,
+      "normalized_lift_c_over_b": 0.0,
+      "discrimination_b_over_a": -7
+    },
+    {
+      "case_id": "respondent-bank-derisking-tier1",
+      "archetype": "Correspondent banking de-risking",
+      "negative_control": false,
+      "C": 0,
+      "B": 0,
+      "A": 7,
+      "denominator": 7,
+      "lift_c_over_b": 0,
+      "normalized_lift_c_over_b": 0.0,
+      "discrimination_b_over_a": -7
+    },
+    {
+      "case_id": "vasp-stablecoin-offramp",
+      "archetype": "Crypto / VASP rails exposure",
+      "negative_control": false,
+      "A": 7,
+      "B": 7,
+      "C": 0,
+      "denominator": 7,
+      "lift_c_over_b": -7,
+      "normalized_lift_c_over_b": -1.0,
+      "discrimination_b_over_a": 0
+    }
+  ],
+  "mean_lift_c_over_b": -2.8,
+  "mean_normalized_lift_c_over_b": -0.4,
+  "null_or_negative_cases": 5,
+  "negative_controls_holding": 1,
+  "scope": "Small N. Not a labelled dataset. Measures substantive coverage against a model-drafted rubric derived from repository references; author review remains required. Not factual accuracy, compliance validation, or practitioner validation. A null result alone does not establish equivalence or justify retirement."
+}

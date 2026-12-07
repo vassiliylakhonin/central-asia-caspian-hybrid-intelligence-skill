@@ -1,5 +1,13 @@
 # STATUS.md
 
+## Final judge calibration — 2026-12-07
+
+The [revised judge](evals/specialist-lift/grading-gate/README.md) scored 10 of
+16 against the existing 16/16 calibration gate. Applicability improved from
+three to four correct cases. The judge again accepted all six unsupported
+evidence lines. The six-case prose comparison remains unscored by a
+qualified method, and substantive regional lift remains undetermined.
+
 ## Transport source transfer to Uzbekistan — 2026-12-07
 
 The [SIAT road freight replay](evals/specialist-lift/siat-transport/README.md)
@@ -219,7 +227,7 @@ In honest order. The two blocking defects are cleared.
 5. ~~Define five cases plus one negative control (B3.3, B3.6).~~ Done (2026-08-30). Run 2026-08-30 is prepared with the rubric and both skill files pinned by hash.
 6. ~~Generate and score all 18 first-pilot answers.~~ The full run, including its failed grades, is [archived](evals/specialist-lift/runs/2026-12-06-local/README.md).
 7. ~~Screen the focused Gemma judge and test a new frozen set.~~ The [judge failed calibration](evals/specialist-lift/judge-calibration/README.md). The [fixed-key screen](evals/specialist-lift/structured-transfer/README.md) found no aggregate gain in recognizing mechanisms and artifacts in the tested configuration.
-8. Before a new prose measurement, verify a scoring method on separate evidence and applicability controls. Read the negative control before interpreting lift.
+8. The [revised judge failed the separate calibration controls](evals/specialist-lift/grading-gate/README.md). A new prose measurement still needs a method that passes evidence and applicability checks and a negative control.
 
 Do not add more examples, archetypes or source-backed memos in place of steps 4-6. Bar 1 and Bar 2 are cleared; more of their currency does not buy Bar 3.
 

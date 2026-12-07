@@ -12,6 +12,8 @@ The rubric is model-drafted from committed regional references and requires
 author review. Coverage scoring is not factual accuracy or practitioner validation.
 The [first local pilot](runs/2026-12-06-local/README.md) retains the full scoring
 record and documents judge failures. Treat its totals as diagnostics.
+The [standalone calibration](judge-calibration/README.md) and
+[structured transfer screen](structured-transfer/README.md) track the follow-up.
 
 ## Prepare and freeze
 

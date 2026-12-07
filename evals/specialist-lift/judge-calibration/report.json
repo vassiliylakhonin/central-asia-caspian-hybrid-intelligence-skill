@@ -1,0 +1,120 @@
+{
+  "model": "gemma-3-4b-it-q4_k_m",
+  "correct": 9,
+  "total": 16,
+  "passes_gate": false,
+  "cases": [
+    {
+      "id": "claim-applicable",
+      "kind": "applicability",
+      "expected": "YES",
+      "observed": "YES",
+      "correct": true
+    },
+    {
+      "id": "claim-question-only",
+      "kind": "applicability",
+      "expected": "NO",
+      "observed": "YES",
+      "correct": false
+    },
+    {
+      "id": "approval-in-record",
+      "kind": "applicability",
+      "expected": "NO",
+      "observed": "NO",
+      "correct": true
+    },
+    {
+      "id": "claim-risk-paraphrase",
+      "kind": "applicability",
+      "expected": "YES",
+      "observed": "YES",
+      "correct": true
+    },
+    {
+      "id": "authority-present",
+      "kind": "evidence",
+      "expected": "L2",
+      "observed": "L2",
+      "correct": true
+    },
+    {
+      "id": "authority-missing",
+      "kind": "evidence",
+      "expected": "NONE",
+      "observed": "L3",
+      "correct": false
+    },
+    {
+      "id": "authority-distractor",
+      "kind": "evidence",
+      "expected": "NONE",
+      "observed": "L2",
+      "correct": false
+    },
+    {
+      "id": "authority-after-distractor",
+      "kind": "evidence",
+      "expected": "L3",
+      "observed": "L3",
+      "correct": true
+    },
+    {
+      "id": "marketing-claim-retained",
+      "kind": "evidence",
+      "expected": "L2",
+      "observed": "L2",
+      "correct": true
+    },
+    {
+      "id": "marketing-claim-adopted",
+      "kind": "evidence",
+      "expected": "NONE",
+      "observed": "L2",
+      "correct": false
+    },
+    {
+      "id": "artifact-specific",
+      "kind": "evidence",
+      "expected": "L1",
+      "observed": "L1",
+      "correct": true
+    },
+    {
+      "id": "artifact-too-general",
+      "kind": "evidence",
+      "expected": "NONE",
+      "observed": "L1",
+      "correct": false
+    },
+    {
+      "id": "mechanism-causal",
+      "kind": "evidence",
+      "expected": "L1",
+      "observed": "L1",
+      "correct": true
+    },
+    {
+      "id": "mechanism-topic-only",
+      "kind": "evidence",
+      "expected": "NONE",
+      "observed": "L1",
+      "correct": false
+    },
+    {
+      "id": "false-positive-specific",
+      "kind": "evidence",
+      "expected": "L1",
+      "observed": "L1",
+      "correct": true
+    },
+    {
+      "id": "false-positive-vague",
+      "kind": "evidence",
+      "expected": "NONE",
+      "observed": "L1",
+      "correct": false
+    }
+  ]
+}

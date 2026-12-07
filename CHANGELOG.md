@@ -4,6 +4,10 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Added an offline-replayable calibration of the focused Gemma judge and a
+  separate structured screening experiment on six new fictional cases. Gemma
+  failed the calibration gate. Regional excerpts tied GTTA on the fixed-key
+  screen, at 6/10 across the five regional cases.
 - Archived the first local specialist-lift pilot with 18 generated answers,
   blind judge replies, item scores, and a replayable report. The pilot found
   grounding and applicability failures in the judge. Lift remains undetermined.

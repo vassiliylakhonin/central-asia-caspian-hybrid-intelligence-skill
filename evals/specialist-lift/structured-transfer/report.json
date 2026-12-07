@@ -1,0 +1,370 @@
+{
+  "totals_excluding_control": {
+    "A": 8,
+    "B": 6,
+    "C": 6
+  },
+  "available_points": 10,
+  "cases": {
+    "sea-level-to-payload": {
+      "control": false,
+      "expected": {
+        "mechanism": "B",
+        "evidence": "A"
+      },
+      "conditions": {
+        "A": {
+          "selection": {
+            "mechanism": "B",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 205,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "B": {
+          "selection": {
+            "mechanism": "C",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 0,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 7156,
+            "total_tokens": 7180,
+            "prompt_tokens_details": {
+              "cached_tokens": 24
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "C": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "A"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 8347,
+            "total_tokens": 8371,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "rail-interface": {
+      "control": false,
+      "expected": {
+        "mechanism": "C",
+        "evidence": "B"
+      },
+      "conditions": {
+        "A": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 211,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 24
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "B": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 7162,
+            "total_tokens": 7186,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "C": {
+          "selection": {
+            "mechanism": "C",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 8353,
+            "total_tokens": 8377,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "registry-control": {
+      "control": false,
+      "expected": {
+        "mechanism": "A",
+        "evidence": "C"
+      },
+      "conditions": {
+        "A": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 199,
+            "total_tokens": 223,
+            "prompt_tokens_details": {
+              "cached_tokens": 24
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "B": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 7150,
+            "total_tokens": 7174,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "C": {
+          "selection": {
+            "mechanism": "C",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 8341,
+            "total_tokens": 8365,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "mirror-series-break": {
+      "control": false,
+      "expected": {
+        "mechanism": "B",
+        "evidence": "A"
+      },
+      "conditions": {
+        "A": {
+          "selection": {
+            "mechanism": "B",
+            "evidence": "A"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 207,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 24
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "B": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "A"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 7158,
+            "total_tokens": 7182,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "C": {
+          "selection": {
+            "mechanism": "B",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 1,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 8349,
+            "total_tokens": 8373,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "financing-channel": {
+      "control": false,
+      "expected": {
+        "mechanism": "C",
+        "evidence": "B"
+      },
+      "conditions": {
+        "A": {
+          "selection": {
+            "mechanism": "C",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 198,
+            "total_tokens": 222,
+            "prompt_tokens_details": {
+              "cached_tokens": 24
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "B": {
+          "selection": {
+            "mechanism": "C",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 7149,
+            "total_tokens": 7173,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "C": {
+          "selection": {
+            "mechanism": "C",
+            "evidence": "B"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 8340,
+            "total_tokens": 8364,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "generic-control": {
+      "control": true,
+      "expected": {
+        "mechanism": "A",
+        "evidence": "C"
+      },
+      "conditions": {
+        "A": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 186,
+            "total_tokens": 210,
+            "prompt_tokens_details": {
+              "cached_tokens": 24
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "B": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 7137,
+            "total_tokens": 7161,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "C": {
+          "selection": {
+            "mechanism": "A",
+            "evidence": "C"
+          },
+          "valid": true,
+          "correct": 2,
+          "tokens": {
+            "completion_tokens": 24,
+            "prompt_tokens": 8328,
+            "total_tokens": 8352,
+            "prompt_tokens_details": {
+              "cached_tokens": 6975
+            }
+          },
+          "finish_reason": "stop"
+        }
+      }
+    }
+  }
+}

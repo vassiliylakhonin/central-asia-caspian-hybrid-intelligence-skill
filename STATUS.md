@@ -1,5 +1,14 @@
 # STATUS.md
 
+## Judge calibration and structured transfer — 2026-12-07
+
+The [calibration](evals/specialist-lift/judge-calibration/README.md) rejected the
+focused Gemma judge. It passed 9 of 16 probes and gave credit in all six
+negative evidence examples. A [new structured screen](evals/specialist-lift/structured-transfer/README.md)
+uses fixed keys for mechanism and artifact choices. Qwen scored 8/10 with the
+question alone, 6/10 with GTTA, and 6/10 with GTTA plus regional excerpts. The
+control scored 2/2 across all conditions. Bar 3 remains open for prose.
+
 ## Specialist-lift pilot — 2026-12-06
 
 The [first local pilot](evals/specialist-lift/runs/2026-12-06-local/README.md)
@@ -134,7 +143,8 @@ In honest order. The two blocking defects are cleared.
 4. ~~Write the substantive rubric and commit it **before** generating anything (B3.1).~~ Done (2026-08-30), model-drafted from committed regional documentation. **Review the ten items against their `Source` lines** — this is the outstanding author step, and it retires the disclosed limitation on B3.1.
 5. ~~Define five cases plus one negative control (B3.3, B3.6).~~ Done (2026-08-30). Run 2026-08-30 is prepared with the rubric and both skill files pinned by hash.
 6. ~~Generate and score all 18 first-pilot answers.~~ The full run, including its failed grades, is [archived](evals/specialist-lift/runs/2026-12-06-local/README.md).
-7. Calibrate a judge against separate examples with known applicability and evidence. Compare the regional method on a new frozen test set after calibration. Read the negative control before interpreting lift. A decision about the skill's separate role requires a credible result.
+7. ~~Screen the focused Gemma judge and test a new frozen set.~~ The [judge failed calibration](evals/specialist-lift/judge-calibration/README.md). The [fixed-key screen](evals/specialist-lift/structured-transfer/README.md) found no aggregate gain in recognizing mechanisms and artifacts in the tested configuration.
+8. Before a new prose measurement, verify a scoring method on separate evidence and applicability controls. Read the negative control before interpreting lift.
 
 Do not add more examples, archetypes or source-backed memos in place of steps 4-6. Bar 1 and Bar 2 are cleared; more of their currency does not buy Bar 3.
 

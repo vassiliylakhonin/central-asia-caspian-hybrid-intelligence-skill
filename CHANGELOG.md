@@ -4,6 +4,9 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Archived a 24-request bilingual comparison of automatic route selection on
+  two models. Both failed the acceptance gate, especially on requests needing
+  the full workflow. The compact mode remains caller-selected.
 - Added an optional compact regional mode for a single mechanism and evidence
   request. A frozen two-model screen found two additional correct mechanism
   selections per model over compact GTTA. Evidence and control choices were

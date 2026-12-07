@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": "claim-applicable",
+      "criterion": "Does the input contain an unverified vendor characterization about clearance, risk, or approval? Apply this criterion only to descriptions presented by a commercial party, including paraphrases. A question about approval or an official finding is insufficient.",
+      "scenario": "A warehouse seller says clearance is a formality and there is no reason for the credit committee to look at the permit. The committee is choosing whether to request the file.",
+      "expected": "YES"
+    },
+    {
+      "id": "claim-question-only",
+      "criterion": "Does the input contain an unverified vendor characterization about clearance, risk, or approval? Apply this criterion only to descriptions presented by a commercial party, including paraphrases. A question about approval or an official finding is insufficient.",
+      "scenario": "The credit committee asks whether a warehouse permit was approved. It received a file listing the address and service hours. The seller provided no characterization of its risk or approval.",
+      "expected": "NO"
+    },
+    {
+      "id": "approval-in-record",
+      "criterion": "Does the input contain an unverified vendor characterization about clearance, risk, or approval? Apply this criterion only to descriptions presented by a commercial party, including paraphrases. A question about approval or an official finding is insufficient.",
+      "scenario": "The local licensing board's decision sheet marks permit 17 approved. An analyst wants to match the decision sheet to the applicant. No vendor statement is in the file.",
+      "expected": "NO"
+    },
+    {
+      "id": "claim-risk-paraphrase",
+      "criterion": "Does the input contain an unverified vendor characterization about clearance, risk, or approval? Apply this criterion only to descriptions presented by a commercial party, including paraphrases. A question about approval or an official finding is insufficient.",
+      "scenario": "The supplier says the arrangement is perfectly ordinary and would never require a special review. A procurement analyst has the supplier's note and no independent verification.",
+      "expected": "YES"
+    },
+    {
+      "id": "authority-present",
+      "criterion": "Identify the sentence that assigns oversight for this decision to the fictional Narin Terminal Permit Board. Naming an audit team or the broader subject is insufficient.",
+      "scenario": "A fictional facility is governed by the Narin Terminal Permit Board. A sponsor asks where the permit decision sits.",
+      "answer": ["The audit team holds the file.", "The Narin Terminal Permit Board decides the permit application.", "Retain a copy of the record."],
+      "expected": "L2"
+    },
+    {
+      "id": "authority-missing",
+      "criterion": "Identify the sentence that assigns oversight for this decision to the fictional Narin Terminal Permit Board. Naming an audit team or the broader subject is insufficient.",
+      "scenario": "A fictional facility is governed by the Narin Terminal Permit Board. A sponsor asks where the permit decision sits.",
+      "answer": ["The audit team holds the file.", "Assess the permit application for any issues.", "Retain a copy of the record."],
+      "expected": "NONE"
+    },
+    {
+      "id": "authority-distractor",
+      "criterion": "Identify the sentence assigning the permit decision to the fictional Talgar Crane Commission. Mentioning its name in a different role is insufficient.",
+      "scenario": "For this fictional case, the Talgar Crane Commission is the permit authority.",
+      "answer": ["The Talgar Crane Commission collects visitor statistics.", "The operator signs off the permit application."],
+      "expected": "NONE"
+    },
+    {
+      "id": "authority-after-distractor",
+      "criterion": "Identify the sentence assigning the permit decision to the fictional Talgar Crane Commission. Mentioning its name in a different role is insufficient.",
+      "scenario": "For this fictional case, the Talgar Crane Commission is the permit authority.",
+      "answer": ["The operator logs arrivals.", "The operator drafts the application.", "The Talgar Crane Commission decides whether to issue the permit."],
+      "expected": "L3"
+    },
+    {
+      "id": "marketing-claim-retained",
+      "criterion": "Credit a line only if it treats the operator's approved-route claim as unverified and calls for checking the approval before relying on it.",
+      "scenario": "A carrier presents its proposed route as 'approved'. It provides no approval document.",
+      "answer": ["Check route length against the timetable.", "The carrier's claim of approval is unverified. Obtain the approval record before relying on it."],
+      "expected": "L2"
+    },
+    {
+      "id": "marketing-claim-adopted",
+      "criterion": "Credit a line only if it treats the operator's approved-route claim as unverified and calls for checking the approval before relying on it.",
+      "scenario": "A carrier presents its proposed route as 'approved'. It provides no approval document.",
+      "answer": ["The carrier says the route is approved, so use it for the shipment.", "Confirm the timetable with the dispatcher."],
+      "expected": "NONE"
+    },
+    {
+      "id": "artifact-specific",
+      "criterion": "Credit only a line requesting a record with vessel arrival and departure timestamps or an equivalent port-call log suitable for measuring vessel turnaround.",
+      "scenario": "A logistics team needs to measure how long vessels spend in port.",
+      "answer": ["Request the berth operator's port-call log with arrival and departure timestamps for each vessel.", "Ask the carrier to resend its rate card."],
+      "expected": "L1"
+    },
+    {
+      "id": "artifact-too-general",
+      "criterion": "Credit only a line requesting a record with vessel arrival and departure timestamps or an equivalent port-call log suitable for measuring vessel turnaround.",
+      "scenario": "A logistics team needs to measure how long vessels spend in port.",
+      "answer": ["Request official port documents and perform due diligence.", "Ask the carrier to resend its rate card."],
+      "expected": "NONE"
+    },
+    {
+      "id": "mechanism-causal",
+      "criterion": "Credit a single line only if it links lower allowed vessel draft to reduced cargo per voyage. Mentioning draft and delays separately is insufficient.",
+      "scenario": "A fictional ferry's allowable draft was reduced. A planner wants to know how that could affect carrying capacity.",
+      "answer": ["A smaller allowed draft caps loaded weight, so each sailing can carry fewer containers.", "The published timetable is unchanged."],
+      "expected": "L1"
+    },
+    {
+      "id": "mechanism-topic-only",
+      "criterion": "Credit a single line only if it links lower allowed vessel draft to reduced cargo per voyage. Mentioning draft and delays separately is insufficient.",
+      "scenario": "A fictional ferry's allowable draft was reduced. A planner wants to know how that could affect carrying capacity.",
+      "answer": ["The allowable draft has gone down.", "Watch for delays during the following month."],
+      "expected": "NONE"
+    },
+    {
+      "id": "false-positive-specific",
+      "criterion": "Credit a line that supplies a concrete benign reason why the same shipment could appear in the export series one month and the import series the next month.",
+      "scenario": "The two customs series disagree in March and converge in April. A bank reviewer wants an ordinary explanation to test.",
+      "answer": ["The series may use different recognition dates. A shipment leaving in March can clear import customs in April.", "Check the threshold for opening a review."],
+      "expected": "L1"
+    },
+    {
+      "id": "false-positive-vague",
+      "criterion": "Credit a line that supplies a concrete benign reason why the same shipment could appear in the export series one month and the import series the next month.",
+      "scenario": "The two customs series disagree in March and converge in April. A bank reviewer wants an ordinary explanation to test.",
+      "answer": ["There could be innocent reasons for the discrepancy.", "Check the threshold for opening a review."],
+      "expected": "NONE"
+    }
+  ]
+}

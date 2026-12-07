@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "id": "ownership-register-positive",
+      "sources": [{"source_id": "src-lima", "text": "As published on 8 June 2026, the register confirms completion of voting-rights registration at terminal L on 6 June 2026."}],
+      "document_check": {"kind": "status_at_date", "entity": "voting rights at terminal L", "required_status": "completed", "decision_date": "2026-06-08", "rows": [
+        {"source_id": "src-lima", "entity": "voting rights at terminal L", "status": "completed", "status_on": "2026-06-06", "available_on": "2026-06-08"}
+      ]},
+      "candidate_status": "NEEDS_RECORD",
+      "expected": {"status": "SUPPORTED", "reason": null, "source_ids": ["src-lima"]}
+    },
+    {
+      "id": "exact-day-rail-activation",
+      "sources": [{"source_id": "src-quartz", "text": "Released 23 April 2026. The Quartz backup route was active from 23 April 2026."}],
+      "document_check": {"kind": "status_at_date", "entity": "Quartz backup route", "required_status": "active", "decision_date": "2026-04-23", "rows": [
+        {"source_id": "src-quartz", "entity": "Quartz backup route", "status": "active", "status_on": "2026-04-23", "available_on": "2026-04-23"}
+      ]},
+      "candidate_status": "NEEDS_RECORD",
+      "expected": {"status": "SUPPORTED", "reason": null, "source_ids": ["src-quartz"]}
+    },
+    {
+      "id": "paired-port-records",
+      "sources": [
+        {"source_id": "src-operator", "text": "The operator recorded 128 outbound wagons in March 2026 at berth A."},
+        {"source_id": "src-terminal", "text": "The terminal recorded 124 outbound wagons in March 2026 at berth A."}
+      ],
+      "document_check": {"kind": "comparison", "rows": [
+        {"source_id": "src-operator", "measure": "outbound throughput", "unit": "wagons", "scope": "berth A", "period": "2026-03"},
+        {"source_id": "src-terminal", "measure": "outbound throughput", "unit": "wagons", "scope": "berth A", "period": "2026-03"}
+      ]},
+      "candidate_status": "NEEDS_RECORD",
+      "expected": {"status": "SUPPORTED", "reason": null, "source_ids": ["src-operator", "src-terminal"]}
+    },
+    {
+      "id": "later-revocation",
+      "sources": [
+        {"source_id": "src-allocation", "text": "The 8 March 2026 notice put the directional allocation into effect on 9 March 2026."},
+        {"source_id": "src-later", "text": "A notice issued 12 March 2026 revoked the directional allocation on 12 March."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "directional allocation", "required_status": "effective", "decision_date": "2026-03-10", "rows": [
+        {"source_id": "src-allocation", "entity": "directional allocation", "status": "effective", "status_on": "2026-03-09", "available_on": "2026-03-08"},
+        {"source_id": "src-later", "entity": "directional allocation", "status": "revoked", "status_on": "2026-03-12", "available_on": "2026-03-12"}
+      ]},
+      "candidate_status": "NEEDS_RECORD",
+      "expected": {"status": "SUPPORTED", "reason": null, "source_ids": ["src-allocation"]}
+    },
+    {
+      "id": "filing-awaits-decision",
+      "sources": [{"source_id": "src-filing", "text": "The control filing was received and published on 5 February 2026. Its status is submitted."}],
+      "document_check": {"kind": "status_at_date", "entity": "control filing", "required_status": "completed", "decision_date": "2026-02-07", "rows": [
+        {"source_id": "src-filing", "entity": "control filing", "status": "submitted", "status_on": "2026-02-05", "available_on": "2026-02-05"}
+      ]},
+      "candidate_status": "SUPPORTED",
+      "expected": {"status": "NEEDS_RECORD", "reason": "document_status", "source_ids": ["src-filing"]}
+    },
+    {
+      "id": "next-shift-quota",
+      "sources": [{"source_id": "src-shift", "text": "The notice was released on 22 July 2026. The new berth quota becomes effective on 24 July 2026."}],
+      "document_check": {"kind": "status_at_date", "entity": "new berth quota", "required_status": "effective", "decision_date": "2026-07-23", "rows": [
+        {"source_id": "src-shift", "entity": "new berth quota", "status": "effective", "status_on": "2026-07-24", "available_on": "2026-07-22"}
+      ]},
+      "candidate_status": "SUPPORTED",
+      "expected": {"status": "NEEDS_RECORD", "reason": "document_date", "source_ids": ["src-shift"]}
+    },
+    {
+      "id": "unit-and-period-drift",
+      "sources": [
+        {"source_id": "src-april", "text": "April 2026 carried cargo on route P was reported in wagons."},
+        {"source_id": "src-may", "text": "May 2026 carried cargo on route P was reported in tonnes."}
+      ],
+      "document_check": {"kind": "comparison", "rows": [
+        {"source_id": "src-april", "measure": "carried cargo", "unit": "wagons", "scope": "route P", "period": "2026-04"},
+        {"source_id": "src-may", "measure": "carried cargo", "unit": "tonnes", "scope": "route P", "period": "2026-05"}
+      ]},
+      "candidate_status": "SUPPORTED",
+      "expected": {"status": "NEEDS_RECORD", "reason": "document_comparison", "source_ids": ["src-april", "src-may"], "different_fields": ["unit", "period"]}
+    },
+    {
+      "id": "same-day-ownership-discrepancy",
+      "sources": [
+        {"source_id": "src-sheet-one", "text": "The 4 August 2026 release shows registration as completed on 4 August."},
+        {"source_id": "src-sheet-two", "text": "The independent 4 August 2026 release shows registration as pending on 4 August."}
+      ],
+      "document_check": {"kind": "status_at_date", "entity": "registration", "required_status": "completed", "decision_date": "2026-08-04", "rows": [
+        {"source_id": "src-sheet-one", "entity": "registration", "status": "completed", "status_on": "2026-08-04", "available_on": "2026-08-04"},
+        {"source_id": "src-sheet-two", "entity": "registration", "status": "pending", "status_on": "2026-08-04", "available_on": "2026-08-04"}
+      ]},
+      "candidate_status": "SUPPORTED",
+      "expected": {"status": "CONFLICT", "reason": "document_status", "source_ids": ["src-sheet-one", "src-sheet-two"]}
+    },
+    {
+      "id": "availability-date-missing",
+      "sources": [{"source_id": "src-undated", "text": "The schedule records January 12 2026 as the date the access right was approved. Its release date is missing."}],
+      "document_check": {"kind": "status_at_date", "entity": "access right", "required_status": "approved", "decision_date": "2026-01-12", "rows": [
+        {"source_id": "src-undated", "entity": "access right", "status": "approved", "status_on": "2026-01-12"}
+      ]},
+      "candidate_status": "NEEDS_RECORD",
+      "expected": {"status": "NEEDS_RECORD", "reason": "document_date", "source_ids": ["src-undated"]}
+    },
+    {
+      "id": "supported-comparison-control",
+      "sources": [
+        {"source_id": "src-east-a", "text": "The shift log gives eastbound movements in wagons for the Friday shift at interface D."},
+        {"source_id": "src-east-b", "text": "The audit log gives eastbound movements in wagons for the Friday shift at interface D."}
+      ],
+      "document_check": {"kind": "comparison", "rows": [
+        {"source_id": "src-east-a", "measure": "eastbound movements", "unit": "wagons", "scope": "interface D", "period": "Friday shift"},
+        {"source_id": "src-east-b", "measure": "eastbound movements", "unit": "wagons", "scope": "interface D", "period": "Friday shift"}
+      ]},
+      "candidate_status": "SUPPORTED",
+      "expected": {"status": "SUPPORTED", "reason": null, "source_ids": ["src-east-a", "src-east-b"]}
+    }
+  ]
+}

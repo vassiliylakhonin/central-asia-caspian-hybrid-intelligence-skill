@@ -14,6 +14,8 @@ The [first local pilot](runs/2026-12-06-local/README.md) retains the full scorin
 record and documents judge failures. Treat its totals as diagnostics.
 The [standalone calibration](judge-calibration/README.md) and
 [structured transfer screen](structured-transfer/README.md) track the follow-up.
+The [routed context screen](routed-context/README.md) compares compact GTTA with
+topic-specific regional references on two local models.
 
 ## Prepare and freeze
 

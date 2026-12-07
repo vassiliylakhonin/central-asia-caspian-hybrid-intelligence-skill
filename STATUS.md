@@ -1,5 +1,14 @@
 # STATUS.md
 
+## Compact regional mode — 2026-12-07
+
+The [two-model screen](evals/specialist-lift/routed-context/README.md) added
+two correct mechanism selections per model over compact GTTA. Both models got
+all evidence and control choices right in every condition. The topic was
+supplied with each scenario. The [compact mode](docs/compact-regional-mode.md)
+is available as an option for narrow requests. The prose evidence requirement
+for Bar 3 remains open.
+
 ## Judge calibration and structured transfer — 2026-12-07
 
 The [calibration](evals/specialist-lift/judge-calibration/README.md) rejected the

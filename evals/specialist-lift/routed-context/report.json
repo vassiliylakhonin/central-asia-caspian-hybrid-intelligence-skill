@@ -1,0 +1,1319 @@
+{
+  "passes_gate_both_models": true,
+  "models": {
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "regional_points_per_field": 10,
+      "regional_totals": {
+        "A": {
+          "mechanism": 6,
+          "evidence": 10
+        },
+        "B": {
+          "mechanism": 4,
+          "evidence": 10
+        },
+        "C": {
+          "mechanism": 6,
+          "evidence": 10
+        }
+      },
+      "control_cases_stable": true,
+      "passes_gate": true,
+      "cases": {
+        "ferry-load-versus-cycle": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 149,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 154,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 311,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 316,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 755,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 760,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "chartered-versus-available": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 157,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 162,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 319,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 324,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 763,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 768,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "directional-demand": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 152,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 153,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 314,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 315,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 758,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 759,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "stale-owner-versus-current-control": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 149,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 147,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 311,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 309,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 459,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 457,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "filer-versus-beneficiary": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 147,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 144,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 309,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 306,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 457,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 454,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "route-policy-versus-designation": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 151,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 147,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 313,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 309,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 619,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 615,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "payment-rail-concentration": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 144,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 152,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 306,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 314,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 612,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 620,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "origin-versus-consignment": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 159,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 155,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 321,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 317,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 460,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 456,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "weight-versus-unit": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 151,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 145,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 313,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 307,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 452,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 446,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "external-leverage-trigger": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 157,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 148,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 319,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 310,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 551,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 542,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "control-counts-versus-events": {
+          "control": true,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 144,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 145,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 306,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 307,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 447,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 448,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "control-units-forecast": {
+          "control": true,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 147,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 136,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 309,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 298,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 450,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 439,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        }
+      }
+    },
+    "gemma-3-4b-it-q4_k_m": {
+      "regional_points_per_field": 10,
+      "regional_totals": {
+        "A": {
+          "mechanism": 6,
+          "evidence": 10
+        },
+        "B": {
+          "mechanism": 7,
+          "evidence": 10
+        },
+        "C": {
+          "mechanism": 9,
+          "evidence": 10
+        }
+      },
+      "control_cases_stable": true,
+      "passes_gate": true,
+      "cases": {
+        "ferry-load-versus-cycle": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 129,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 133,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 309,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 313,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 770,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 774,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "chartered-versus-available": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 140,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 141,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 320,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 321,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 781,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 782,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "directional-demand": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 134,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 131,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "3",
+                "correct": false,
+                "prompt_tokens": 314,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 311,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 775,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 772,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "stale-owner-versus-current-control": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 133,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 132,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "2",
+                "correct": false,
+                "prompt_tokens": 313,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 312,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 465,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 464,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "filer-versus-beneficiary": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "1",
+                "correct": false,
+                "prompt_tokens": 132,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 127,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 312,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 307,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 464,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 459,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "route-policy-versus-designation": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 137,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 134,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 317,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 314,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 630,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 627,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "payment-rail-concentration": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 128,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 138,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 308,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 318,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 621,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 631,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "origin-versus-consignment": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 141,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 139,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 321,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 319,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 469,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 467,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "weight-versus-unit": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 137,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 133,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 317,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 313,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 465,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 461,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "external-leverage-trigger": {
+          "control": false,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 141,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 134,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 321,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 314,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 564,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 557,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "control-counts-versus-events": {
+          "control": true,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 130,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 130,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 310,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 310,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 458,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "2",
+                "choice": "2",
+                "correct": true,
+                "prompt_tokens": 458,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        },
+        "control-units-forecast": {
+          "control": true,
+          "arms": {
+            "A": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 135,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 122,
+                "finish_reason": "stop"
+              }
+            },
+            "B": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 315,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 302,
+                "finish_reason": "stop"
+              }
+            },
+            "C": {
+              "mechanism": {
+                "expected": "1",
+                "choice": "1",
+                "correct": true,
+                "prompt_tokens": 463,
+                "finish_reason": "stop"
+              },
+              "evidence": {
+                "expected": "3",
+                "choice": "3",
+                "correct": true,
+                "prompt_tokens": 450,
+                "finish_reason": "stop"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

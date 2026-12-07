@@ -11,7 +11,6 @@ from html.parser import HTMLParser
 from io import BytesIO
 import json
 from pathlib import Path
-import posixpath
 import re
 import sys
 from urllib.parse import urljoin
@@ -20,6 +19,8 @@ from zipfile import BadZipFile, ZipFile
 
 STUDY = Path(__file__).resolve().parent
 sys.path.insert(0, str(STUDY.parents[2]))
+sys.path.insert(0, str(STUDY.parent / "tools"))
+from xlsx_cells import WorkbookCells
 from scripts.check_compact_packet import COMPARISON_FIELDS, decide_document
 
 PUBLISHER = "Bureau of National Statistics of Kazakhstan"
@@ -43,8 +44,6 @@ MEASURES = {
     "freight": ("tonne", "тонн", "4.", "Перевозки грузов всеми видами транспорта"),
     "turnover": ("tonne-km", "т-км", "5.", "Грузооборот всех видов транспорта"),
 }
-SHEET_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
-REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 
 
 def unique(items, context):
@@ -150,50 +149,7 @@ class PublicationHTML(HTMLParser):
         return title, date, rows, {"title_class": self.BANNER, "publication_date_class": self.DATE}
 
 
-class Workbook:
-    def __init__(self, archive):
-        self.archive = archive
-        sheets = self.xml("xl/workbook.xml").iter(SHEET_NS + "sheet")
-        self.sheets = {sheet.attrib["name"]: sheet.attrib[REL_ID] for sheet in sheets}
-        self.targets = {rel.attrib["Id"]: rel.attrib["Target"]
-                        for rel in self.xml("xl/_rels/workbook.xml.rels")}
-        self.strings = []
-        if "xl/sharedStrings.xml" in archive.namelist():
-            self.strings = [self.rich_text(item) for item in self.xml("xl/sharedStrings.xml")]
-
-    @staticmethod
-    def rich_text(element):
-        return "".join(t.text or "" for t in element.iter(SHEET_NS + "t"))
-
-    def xml(self, path):
-        return ET.fromstring(self.archive.read(path))
-
-    def cells(self, name, addresses=None):
-        target = self.targets[self.sheets[name]]
-        path = posixpath.normpath(posixpath.join("xl", target)).lstrip("/")
-        cells = {}
-        for cell in self.xml(path).iter(SHEET_NS + "c"):
-            address = cell.attrib["r"]
-            if addresses is None:
-                if not re.fullmatch(r"A\d+", address) or cell.get("t") not in ("s", "inlineStr"):
-                    continue
-            elif address not in addresses:
-                continue
-            require(address not in cells, f"{name}!{address}: duplicate cell")
-            require(cell.find(SHEET_NS + "f") is None, f"{name}!{address}: formula cell")
-            value = cell.findtext(SHEET_NS + "v")
-            kind = cell.get("t", "n")
-            if kind == "s":
-                cells[address] = clean(self.strings[int(value)])
-            elif kind == "inlineStr":
-                cells[address] = clean(self.rich_text(cell))
-            elif kind == "n" and value is not None:
-                cells[address] = Decimal(value)
-        if addresses is not None:
-            missing = set(addresses) - cells.keys()
-            require(not missing, f"{name}: missing required cells {', '.join(sorted(missing))}")
-        return cells
-
+class Workbook(WorkbookCells):
     def read(self):
         cover = self.cells("Обложка")
         title_cell = unique((cell for cell, text in cover.items() if text == BOOK_TITLE), "workbook title")

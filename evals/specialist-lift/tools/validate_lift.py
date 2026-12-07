@@ -142,6 +142,7 @@ def check_followup_reports() -> None:
         ("typed-document-checks", "replay.py", "."),
         ("document-first", "replay.py", None),
         ("bns-transport", "replay.py", None),
+        ("siat-transport", "replay.py", None),
     ):
         study = SUITE / name
         if not study.is_dir():

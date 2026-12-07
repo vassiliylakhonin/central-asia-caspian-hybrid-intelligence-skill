@@ -1,5 +1,15 @@
 # STATUS.md
 
+## Transport source transfer to Uzbekistan — 2026-12-07
+
+The [SIAT road freight replay](evals/specialist-lift/siat-transport/README.md)
+uses the unchanged compact packet decision with fields extracted from a
+second statistical publisher. Both national indicators agree across HTML
+and XLSX for `2026-Q1`. Three controls using different measures,
+geographies or period labels require a different record. The source
+records preserve SIAT's period labels and the metadata dates available in
+each format.
+
 ## Official transport source extraction — 2026-12-07
 
 The [Kazakhstan BNS transport replay](evals/specialist-lift/bns-transport/README.md)

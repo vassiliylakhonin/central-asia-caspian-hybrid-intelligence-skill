@@ -1,13 +1,17 @@
 # Central Asia + Caspian
 
-**Turn regional exposure questions into decision memos about routes, ownership, and how risk spreads.**
+**Draft decision memos on Central Asian and Caspian trade, banking, and energy.**
+
+[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Reproduce a transport data check**](evals/specialist-lift/bns-transport/README.md)
+
+Give your agent a decision and, for a sourced memo, the records behind it. The skill asks it to trace transport routes, payment flows, and ownership links, then separate what the evidence supports from what might change the decision.
+
+> **Real data, reproducible check.** Kazakhstan’s Bureau of National Statistics reported **163.3 million tonnes** of freight for January–February 2026. Its workbook lists **163,303.85 thousand tonnes** for the same period. The [replay](evals/specialist-lift/bns-transport/README.md) reconciles the units and rounding across eight comparisons without a model. Both formats come from the same publisher: agreement is a consistency check, not independent corroboration.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-A specialist reasoning skill for AI agents working on Central Asia and the Caspian. Use it for a banking relationship, a trade corridor, or an energy project where the regional details change the decision.
-
-[Try the skill](#start-with-the-skill) · [Worked examples](examples/README.md) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
+[Worked examples](examples/README.md) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
 
 ## See the questions it adds
 

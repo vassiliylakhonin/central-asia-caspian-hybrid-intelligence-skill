@@ -20,6 +20,8 @@ The [automatic routing screen](route-selection/README.md) removes the supplied
 topic and tests compact, full-workflow and generic routes.
 The [compact evidence screen](compact-evidence/README.md) supplies the topic
 and measures status, citations and document requests in open responses.
+The [compact packet check comparison](compact-packet-check/README.md) measures
+which documented fixture misses reach release after a mechanical check.
 
 ## Prepare and freeze
 

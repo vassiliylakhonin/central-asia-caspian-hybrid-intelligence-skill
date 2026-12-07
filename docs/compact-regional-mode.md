@@ -36,6 +36,11 @@ mode when the schema has that field. For an explicit scope check with no
 regional transmission channel, say so and address the underlying generic
 mechanism if requested.
 
+When the answer relies on a supplied document packet, use the
+[compact packet check](compact-packet-check.md) before forwarding the structured
+answer. Preserve any declared conflict from the input and keep quotations
+separate from the description of a record still needed.
+
 The [two-model screen](../evals/specialist-lift/routed-context/README.md) tested
 guided selection from supplied choices. Topic routing was provided in the
 fixtures. The results support offering this option for narrow questions.

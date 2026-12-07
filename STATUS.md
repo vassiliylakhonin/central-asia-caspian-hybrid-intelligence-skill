@@ -1,5 +1,14 @@
 # STATUS.md
 
+## Compact packet release check — 2026-12-07
+
+The [packet check](docs/compact-packet-check.md) validates source IDs and quotes,
+declared conflicts, and the structured description of a record still needed.
+On [eight new packets](evals/specialist-lift/compact-packet-check/README.md),
+16 generated candidates included 13 fixture misses. With trusted evidence-mode
+metadata, the check held four misses and passed nine. All three fixture matches
+passed. Factual grounding and automatic conflict detection remain open.
+
 ## Compact open responses from evidence packets — 2026-12-07
 
 The [nine-packet screen](evals/specialist-lift/compact-evidence/README.md)

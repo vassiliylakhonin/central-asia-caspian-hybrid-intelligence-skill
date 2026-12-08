@@ -66,8 +66,10 @@ def estimate_caspian_capacity(scenario: dict) -> str:
     an optional ``draft_constraint`` of caller-supplied depth/clearance/design
     draft figures) and optional ``interface_constraints`` (name,
     tonnes_per_year). Every figure is ``{"low": ..., "high": ..., "source":
-    ...}``; a figure without a source is rejected, never defaulted. The tool
-    holds no sea-level or port-depth data. Returns a low/high capacity range,
+    ...}``; a figure without a source is rejected, never defaulted. Unit is
+    optional only when the value already uses the expected field unit.
+    Incompatible units, non-finite values and unknown fields are rejected.
+    The tool holds no sea-level or port-depth data. Returns a low/high capacity range,
     the binding constraint, and the arithmetic assumptions. The result is
     arithmetic on the caller's inputs, not a finding about current operations.
     """

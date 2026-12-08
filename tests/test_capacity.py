@@ -113,6 +113,69 @@ class CapacityEstimateTests(unittest.TestCase):
         self.assertEqual(estimate_capacity_json(scenario()), estimate_capacity_json(scenario()))
 
 
+    def test_incompatible_units_are_rejected(self):
+        for group_key, wrong_unit in (
+            ("payload_tonnes_per_departure", "kg"),
+            ("payload_tonnes_per_departure", "t/year"),
+            ("cycle_hours", "days"),
+            ("operating_days_per_year", "h"),
+        ):
+            with self.subTest(field=group_key, unit=wrong_unit):
+                bad = scenario()
+                bad["vessel_groups"][0][group_key]["unit"] = wrong_unit
+                self.assertEqual(
+                    json.loads(estimate_capacity_json(bad))["status"], "invalid_input"
+                )
+        bad = scenario()
+        bad["interface_constraints"][0]["tonnes_per_year"]["unit"] = "TEU/year"
+        self.assertEqual(json.loads(estimate_capacity_json(bad))["status"], "invalid_input")
+
+    def test_legacy_missing_units_use_field_units_without_conversion(self):
+        s = scenario()
+        del s["vessel_groups"][0]["payload_tonnes_per_departure"]["unit"]
+        s["interface_constraints"][0]["tonnes_per_year"]["unit"] = " "
+        result = json.loads(estimate_capacity_json(s))
+        self.assertEqual(result["status"], "estimate")
+        self.assertEqual(result["vessel_groups"][0]["inputs"]["payload_tonnes_per_departure"]["unit"],
+                         "t/departure")
+        self.assertEqual(result["interface_constraints"][0]["tonnes_per_year"]["unit"], "t/year")
+
+    def test_nonfinite_boolean_and_overflow_inputs_never_emit_nonstandard_json(self):
+        def reject_constant(value):
+            raise AssertionError(f"nonstandard JSON number {value}")
+        for value in (float("nan"), float("inf"), float("-inf"), True, 1e308):
+            with self.subTest(value=value):
+                bad = scenario()
+                bad["vessel_groups"][0]["payload_tonnes_per_departure"] = figure(value, value)
+                result = json.loads(estimate_capacity_json(bad), parse_constant=reject_constant)
+                self.assertEqual(result["status"], "invalid_input")
+                self.assertNotIn("fleet_capacity_tonnes_per_year", result)
+
+    def test_group_rejects_typo_and_physically_invalid_quantities(self):
+        for field, value in (
+            ("cycles_hours", figure(96, 100)),
+            ("vessels", figure(1.5, 2)),
+            ("operating_days_per_year", figure(360, 367)),
+        ):
+            with self.subTest(field=field):
+                bad = scenario()
+                bad["vessel_groups"][0][field] = value
+                self.assertEqual(
+                    json.loads(estimate_capacity_json(bad))["status"], "invalid_input"
+                )
+
+    def test_binding_constraint_compares_unrounded_values(self):
+        s = scenario()
+        s["vessel_groups"][0].update(vessels=figure(1, 1),
+                                    payload_tonnes_per_departure=figure(100.04, 100.04),
+                                    cycle_hours=figure(24, 24),
+                                    operating_days_per_year=figure(1, 1))
+        s["interface_constraints"][0]["tonnes_per_year"] = figure(100.03, 100.03)
+        result = json.loads(estimate_capacity_json(s))
+        self.assertEqual(result["binding_constraint"]["low"], "Aktau rail allocation")
+        self.assertEqual(result["usable_throughput_tonnes_per_year"]["low"], 100.0)
+
+
 def draft_constraint(depth_low, depth_high, clearance_low=0.5, clearance_high=1.0,
                      design_low=5.0, design_high=5.5, tpm_low=800, tpm_high=900):
     return {
@@ -189,6 +252,26 @@ class DraftConstraintTests(unittest.TestCase):
         self.assertFalse(
             any("sea-level" in a for a in payload["arithmetic_assumptions"])
         )
+
+
+    def test_draft_payload_is_not_rounded_before_annual_capacity(self):
+        s = scenario(interface_constraints=[])
+        s["vessel_groups"][0].update(
+            vessels=figure(1, 1), payload_tonnes_per_departure=figure(0.04, 0.04),
+            cycle_hours=figure(2.4, 2.4), operating_days_per_year=figure(300, 300),
+            draft_constraint=draft_constraint(9, 10),
+        )
+        result = json.loads(estimate_capacity_json(s))
+        group = result["vessel_groups"][0]
+        self.assertEqual(group["capacity_tonnes_per_year"], {"low": 120.0, "high": 120.0})
+        self.assertEqual(group["draft"]["effective_payload_tonnes_per_departure"]["low"], 0.0)
+
+    def test_wrong_draft_unit_is_rejected(self):
+        s = scenario()
+        draft = draft_constraint(6.0, 6.5)
+        draft["available_depth_m"]["unit"] = "ft"
+        s["vessel_groups"][0]["draft_constraint"] = draft
+        self.assertEqual(json.loads(estimate_capacity_json(s))["status"], "invalid_input")
 
 
 if __name__ == "__main__":

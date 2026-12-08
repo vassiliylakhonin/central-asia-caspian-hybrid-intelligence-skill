@@ -10,35 +10,40 @@
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "valid_for_supplied_xsd",
       "combined_result": "pass",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "format",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "valid_for_supplied_xsd",
       "combined_result": "pass",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "reorder",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "valid_for_supplied_xsd",
       "combined_result": "pass",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "equivalent_decimal",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "valid_for_supplied_xsd",
       "combined_result": "pass",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "display_only",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "valid_for_supplied_xsd",
       "combined_result": "pass",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "carrier_changed",
@@ -47,7 +52,8 @@
       "combined_result": "review",
       "review_fields": [
         "carrier"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "role_swap",
@@ -57,7 +63,8 @@
       "review_fields": [
         "consignee",
         "consignor"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "location_changed",
@@ -66,7 +73,8 @@
       "combined_result": "review",
       "review_fields": [
         "delivery_country"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "weight_changed",
@@ -75,7 +83,8 @@
       "combined_result": "review",
       "review_fields": [
         "goods.weight"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "quantity_changed",
@@ -84,7 +93,8 @@
       "combined_result": "review",
       "review_fields": [
         "goods.quantity"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "line_lost",
@@ -93,7 +103,8 @@
       "combined_result": "review",
       "review_fields": [
         "goods.set"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "duplicate_line",
@@ -102,7 +113,8 @@
       "combined_result": "review",
       "review_fields": [
         "goods.keys"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "missing_carrier",
@@ -111,7 +123,8 @@
       "combined_result": "review",
       "review_fields": [
         "carrier.missing"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "wrong_reference",
@@ -120,35 +133,60 @@
       "combined_result": "review",
       "review_fields": [
         "reference"
-      ]
+      ],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "invalid_country_code",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "invalid_for_supplied_xsd",
       "combined_result": "reject",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "unsupported_tonne_unit",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "invalid_for_supplied_xsd",
       "combined_result": "reject",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "missing_required_consignment",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "invalid_for_supplied_xsd",
       "combined_result": "reject",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
     },
     {
       "case": "malformed",
       "sender_schema": "valid_for_supplied_xsd",
       "receiver_schema": "malformed",
       "combined_result": "reject",
-      "review_fields": []
+      "review_fields": [],
+      "agreed_line_key": "SequenceNumeric"
+    },
+    {
+      "case": "equal_mass_reordered_renumbered",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "goods.line_identity_unconfirmed"
+      ],
+      "agreed_line_key": null
+    },
+    {
+      "case": "equal_mass_unchanged_no_key",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "goods.line_identity_unconfirmed"
+      ],
+      "agreed_line_key": null
     }
   ]
 }

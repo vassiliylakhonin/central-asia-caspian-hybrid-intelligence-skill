@@ -12,6 +12,9 @@ from validate_pairs import bundle_guard, parser, validate
 
 ENTRY = "eCMR_100pD25A.xsd"
 VERSION = "100.D25A"
+# This test profile explicitly treats SequenceNumeric as a shared, stable key.
+SYNTHETIC_STABLE_KEY = "SequenceNumeric"
+UNCONFIRMED_LINE_KEY_CASES = {"equal_mass_reordered_renumbered", "equal_mass_unchanged_no_key"}
 ARCHIVE_SHA256 = "1b9a32fdec961d53db3ea285642e6fd1004a1fd7ad888f3f49ae867a1ea9f325"
 R = "urn:un:unece:uncefact:data:standard:eCMR:100"
 A = "urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
@@ -37,6 +40,8 @@ CASES = [
  ("invalid_country_code", "reject", []), ("unsupported_tonne_unit", "reject", []),
  ("missing_required_consignment", "reject", []),
  ("malformed", "reject", []),
+ ("equal_mass_reordered_renumbered", "review", ["goods.line_identity_unconfirmed"]),
+ ("equal_mass_unchanged_no_key", "review", ["goods.line_identity_unconfirmed"]),
 ]
 
 
@@ -51,7 +56,7 @@ def add(node, label, value=None, ns=A, **attrs):
     return e
 
 
-def doc(n):
+def doc(n, case=None):
     root = E.Element(f'{{{R}}}eCMR', nsmap={'rsm': R, 'ram': A})
     header = add(root, "ExchangedDocument", ns=R)
     add(header, "ID", f"DEMO-{n:03}")
@@ -66,7 +71,12 @@ def doc(n):
         add(row, "SequenceNumeric", i)
         add(row, "GrossWeightMeasure", kg, unitCode="KGM")
         # Package count is modeled by the package element, not TariffQuantity.
-        add(add(row, "TransportLogisticsPackage"), "ItemQuantity", 10*i+n)
+        if case in UNCONFIRMED_LINE_KEY_CASES:
+            # Distinct cargo identities, but the same mass and package count.
+            row.find(path("GrossWeightMeasure")).text = "1250.00000"
+            add(row, "GlobalID", f"DEMO-ROW-{i}")
+        add(add(row, "TransportLogisticsPackage"), "ItemQuantity",
+            12 if case in UNCONFIRMED_LINE_KEY_CASES else 10*i+n)
     return root
 
 
@@ -109,6 +119,10 @@ def mutate(root, case):
         w.set("unitCode", "TNE")
     elif case == "reorder":
         c.append(rows(c)[0])
+    elif case == "equal_mass_reordered_renumbered":
+        c.append(rows(c)[0])
+        for i, row in enumerate(rows(c), 1):
+            row.find(path("SequenceNumeric")).text = str(i)
     elif case == "display_only":
         add(root.find(f'{{{R}}}ExchangedDocument'), "Remarks", "Fictional receiver display note")
     elif case == "missing_required_consignment":
@@ -133,7 +147,9 @@ def cargo(c):
     return result or None
 
 
-def compare(left, right):
+def compare(left, right, *, agreed_line_key=None):
+    if agreed_line_key not in (None, SYNTHETIC_STABLE_KEY):
+        raise ValueError("unsupported agreed line key")
     a, b = [cons(E.parse(str(f), parser()).getroot()) for f in (left, right)]
     ref = a.findtext(path("ID"))
     if not ref or ref != b.findtext(path("ID")):
@@ -145,6 +161,9 @@ def compare(left, right):
             out.append(field + ".missing")
         elif x != y:
             out.append(field)
+    if agreed_line_key is None:
+        # An ordinal or populated ID alone does not prove common row identity.
+        return sorted([*out, "goods.line_identity_unconfirmed"])
     x, y = cargo(a), cargo(b)
     if x is None or y is None:
         out.append("goods.keys")
@@ -185,18 +204,29 @@ def run(archive, emit=None):
             fixture = (emit or folder) / case
             fixture.mkdir(parents=True, exist_ok=True)
             a, b = fixture / "sender.xml", fixture / "receiver.xml"
-            a.write_bytes(E.tostring(doc(n), encoding="UTF-8"))
-            b.write_bytes(mutate(doc(n), case))
+            a.write_bytes(E.tostring(doc(n, case), encoding="UTF-8"))
+            b.write_bytes(mutate(doc(n, case), case))
+            key = None if case in UNCONFIRMED_LINE_KEY_CASES else SYNTHETIC_STABLE_KEY
             va, vb = validate(a, schema), validate(b, schema)
             assert va == "valid_for_supplied_xsd", (case, va, schema.error_log)
             if vb != "valid_for_supplied_xsd":
                 status, codes = "reject", []
             else:
-                codes = compare(a, b)
+                if case in UNCONFIRMED_LINE_KEY_CASES:
+                    assert compare(a, b, agreed_line_key=SYNTHETIC_STABLE_KEY) == [], (
+                        case, "negative control must look unchanged under ordinal-only matching")
+                if case == "equal_mass_reordered_renumbered":
+                    left_ids, right_ids = [
+                        [row.findtext(path("GlobalID")) for row in rows(cons(E.parse(str(f), parser()).getroot()))]
+                        for f in (a, b)
+                    ]
+                    assert len(set(left_ids)) == 2 and right_ids == left_ids[::-1]
+                codes = compare(a, b, agreed_line_key=key)
                 status = "review" if codes else "pass"
             assert (status, codes) == (expected, expected_codes), (case, status, codes, vb)
             receipts.append({"case": case, "sender_schema": va, "receiver_schema": vb,
-                             "combined_result": status, "review_fields": codes})
+                             "combined_result": status, "review_fields": codes,
+                             "agreed_line_key": key})
     return {"schema_version": VERSION, "root_xsd": ENTRY, "archive_sha256": ARCHIVE_SHA256,
             "xsd_count": len(names_seen), "input":"synthetic", "results": receipts}
 

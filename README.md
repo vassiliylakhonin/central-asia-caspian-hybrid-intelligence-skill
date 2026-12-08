@@ -44,6 +44,13 @@ Loading this skill does not run either companion or authorize an action. AI draf
 
 This is a reasoning skill and decision framework, not a live intelligence feed. The included experimental MCP server implements three deterministic, data-free tools: `estimate_caspian_capacity` combines caller-supplied figures (each with a caller-stated source) into a capacity range, `draft_field_dd_checklist` returns a template of document requests and questions for local counsel, and `audit_trade_packet` cross-checks caller-supplied trade-document fields (HS codes, amounts, currencies, dates, named parties, Incoterms allocation) for internal consistency, with a per-field verdict and a worst-of aggregate that routes unverifiable fields to human review. Its screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
 
+For `audit_trade_packet`, supply amounts as number strings with a dot for decimals
+(prefer `"1250.00"` with no grouping). Unambiguous three-digit grouping is
+accepted, but inputs such as `"12,50"` or an otherwise unqualified single comma
+like `"1,250"` must be normalized from the source before submission. Amount
+and currency disagreements list duplicate display names separately by packet
+position.
+
 ## Start with the skill
 
 **No package installation is required.** Attach the skill file or paste it into your agent’s instruction context.

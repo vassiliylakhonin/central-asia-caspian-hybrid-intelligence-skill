@@ -18,3 +18,13 @@ jobs:
         run: python3 -m pip install -e .
       - name: Test packaging invariants and the unavailable MCP contract
         run: python3 -m unittest discover -s tests -v
+      - name: Install the eCMR offline fixture test dependency
+        run: python3 -m pip install 'lxml>=5,<7'
+      - name: Reproduce synthetic eCMR fixture bytes and comparisons
+        run: python3 -m unittest discover -s examples/ecmr-d25a-handoff -p 'test_offline_fixtures.py' -v
+      - name: Reproduce the archived CIM/SMGS synthetic comparison
+        working-directory: examples/cim-smgs-handoff
+        run: |
+          python3 evaluate.py > "${RUNNER_TEMP}/cim-smgs-replay.txt"
+          diff -u results.txt "${RUNNER_TEMP}/cim-smgs-replay.txt"
+          python3 -m unittest -v test.py

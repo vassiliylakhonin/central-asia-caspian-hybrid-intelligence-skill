@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from typing import Any, Literal, Optional
 
@@ -49,7 +49,11 @@ FIELD_TO_CHECKS: dict[str, tuple[str, ...]] = {
     "incoterms": ("incoterms_allocation",),
 }
 
-_AMOUNT_RE = re.compile(r"^-?\d+(\.\d+)?$")
+# A dot is the only decimal mark in this caller-supplied field. Separators
+# can be stripped only after validating complete three-digit groups.
+_PLAIN_AMOUNT_RE = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
+_GROUPED_AMOUNT_RE = re.compile(r"-?[0-9]{1,3}(?:[ ,][0-9]{3})+(?:\.[0-9]+)?")
+_GROUP_SPACES = str.maketrans({"\u00a0": " ", "\u202f": " "})
 _CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
 
 # Legal-form suffixes stripped when comparing party names. Normalization is
@@ -106,12 +110,18 @@ class TradeDocument(BaseModel):
     @classmethod
     def _amount_format(cls, value: Optional[str]) -> Optional[str]:
         if value is not None:
-            normalized = re.sub(r"[\s,]", "", value)
-            if not _AMOUNT_RE.fullmatch(normalized):
-                raise ValueError(
-                    f"amount must be a plain number (digits, optional . decimals), got {value!r}"
-                )
-            return normalized
+            text = value.strip().translate(_GROUP_SPACES)
+            if _PLAIN_AMOUNT_RE.fullmatch(text):
+                return text
+            # An integer portion containing just one comma and no other
+            # separator could be either a decimal comma or a grouping mark.
+            ambiguous = "." not in text and " " not in text and text.count(",") == 1
+            if _GROUPED_AMOUNT_RE.fullmatch(text) and not ambiguous:
+                return text.replace(" ", "").replace(",", "")
+            raise ValueError(
+                "amount must use a dot for decimals and correct three-digit grouping; "
+                f"normalize ambiguous commas before submitting, got {value!r}"
+            )
         return value
 
     @field_validator("currency")
@@ -336,11 +346,23 @@ def _normalize_party(name: str) -> str:
     return " ".join(t for t in tokens if t not in _LEGAL_SUFFIXES)
 
 
+def _supplied_values(documents: list[TradeDocument], field: str) -> list[tuple[str, str]]:
+    names = [_document_name(document) for document in documents]
+    counts = Counter(names)
+    supplied = []
+    for position, (name, document) in enumerate(zip(names, documents), start=1):
+        value = getattr(document, field)
+        if value is not None:
+            label = f"{name} [document #{position}]" if counts[name] > 1 else name
+            supplied.append((label, value))
+    return supplied
+
+
 def _check_amounts(documents: list[TradeDocument]) -> list[dict[str, Any]]:
     from decimal import Decimal
 
-    with_amount = [d for d in documents if d.amount is not None]
-    if len(with_amount) < 2:
+    supplied = _supplied_values(documents, "amount")
+    if len(supplied) < 2:
         return [
             {
                 "check": "amount_consistency",
@@ -348,8 +370,8 @@ def _check_amounts(documents: list[TradeDocument]) -> list[dict[str, Any]]:
                 "detail": "Fewer than two documents carry an amount.",
             }
         ]
-    values = {_document_name(d): Decimal(d.amount) for d in with_amount}
-    distinct = sorted(set(values.values()))
+    values = [(label, Decimal(value)) for label, value in supplied]
+    distinct = {value for _, value in values}
     if len(distinct) == 1:
         return [
             {
@@ -359,7 +381,7 @@ def _check_amounts(documents: list[TradeDocument]) -> list[dict[str, Any]]:
                 "Whether the amount is the right one is not assessed.",
             }
         ]
-    detail = "; ".join(f"{name}: {value}" for name, value in values.items())
+    detail = "; ".join(f"{name}: {value}" for name, value in values)
     return [
         {
             "check": "amount_consistency",
@@ -371,8 +393,8 @@ def _check_amounts(documents: list[TradeDocument]) -> list[dict[str, Any]]:
 
 
 def _check_currencies(documents: list[TradeDocument]) -> list[dict[str, Any]]:
-    with_currency = [d for d in documents if d.currency is not None]
-    if len(with_currency) < 2:
+    codes = _supplied_values(documents, "currency")
+    if len(codes) < 2:
         return [
             {
                 "check": "currency_consistency",
@@ -380,8 +402,7 @@ def _check_currencies(documents: list[TradeDocument]) -> list[dict[str, Any]]:
                 "detail": "Fewer than two documents carry a currency.",
             }
         ]
-    codes = {_document_name(d): d.currency for d in with_currency}
-    if len(set(codes.values())) == 1:
+    if len({code for _, code in codes}) == 1:
         return [
             {
                 "check": "currency_consistency",
@@ -390,7 +411,7 @@ def _check_currencies(documents: list[TradeDocument]) -> list[dict[str, Any]]:
                 "Code validity against ISO 4217 is not checked.",
             }
         ]
-    detail = "; ".join(f"{name}: {code}" for name, code in codes.items())
+    detail = "; ".join(f"{name}: {code}" for name, code in codes)
     return [
         {
             "check": "currency_consistency",

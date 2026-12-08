@@ -93,7 +93,8 @@ def audit_trade_packet(packet: dict) -> str:
     ``packet`` is a JSON object: ``documents`` (at least two; each with a
     ``type`` of contract/invoice/bill_of_lading/certificate_of_origin/
     insurance/other, optional ``hs_codes``, a ``date`` in YYYY-MM-DD, an
-    ``amount`` as a plain number string, a three-letter ``currency``, and
+    ``amount`` as a plain number string with dot decimals (normalize locale-specific
+    or ambiguous separators first), a three-letter ``currency``, and
     ``seller`` / ``buyer`` names), an optional ``incoterm`` rule, and
     optional ``freight_paid_by`` / ``insurance_paid_by`` (seller or buyer).
     Checks HS-code set agreement across documents, amount and currency

@@ -1,7 +1,7 @@
 # eCMR handoff replay — UNECE UN/CEFACT D25A (100.D25A)
 
 **Reproducible synthetic research example, not the GIZ pilot.**
-We validated both sides of 18 fictional Kazakhstan–Uzbekistan handoffs against
+We validated both sides of 20 fictional Kazakhstan–Uzbekistan handoffs against
 the unmodified XSD files in the locally supplied Schema.zip. Its entry point identifies
 itself as `eCMR_100pD25A.xsd`, version `100.D25A`. The [UNECE release
 listing](https://unece.org/trade/documents/2026/06/ecmr-d25a) names D25A.
@@ -13,7 +13,7 @@ schema-only bundle may be packaged differently.
 
 | Cases | Schema only | Schema + handoff comparison |
 |---|---|---|
-| 9 valid but changed, missing or ambiguous | Passed | All sent to review |
+| 11 valid but changed, missing or ambiguous | Passed | All sent to review |
 | 5 unchanged or harmless changes | Passed | All passed in tested scope |
 | 4 invalid (wrong country code, absent required consignment, malformed XML, TNE) | All rejected by XML parser + schema | All rejected |
 
@@ -22,8 +22,14 @@ may need to require it. Conversely, this weight type accepts KGM but rejects
 TNE, even if a tonne value represents the same physical mass. The schema is the
 first check, not something the comparator should override. The comparison is
 limited to specified IDs, country codes, two goods lines, gross weight and
-package count. The matching key is a stable sequence number by test design,
-not a guaranteed production key. No real documents or network calls.
+package count. The baseline test profile explicitly agrees that the sequence number stays stable;
+it is not a guaranteed production key. With no agreed key, the comparison returns
+`goods.line_identity_unconfirmed` (review: rows could not be reliably matched),
+even for a visually identical pair. In the negative control, two distinct goods lines
+have equal weights and package counts. Reordering and renumbering them preserves
+the compared values at each number, so an ordinal-only check cannot detect the
+different row identities. The schema still passes; the handoff does not. No real
+documents or network calls.
 
 ## Replay
 

@@ -38,7 +38,7 @@ Use them as demonstrations of the skill contract, not as operational advice. Exa
 | Energy / infrastructure | [`energy-infrastructure-corridor-risk.md`](energy-infrastructure-corridor-risk.md), [`live-source-backed-energy-corridor.md`](live-source-backed-energy-corridor.md) |
 | Beneficial ownership / adjacency | [`beneficial-ownership-opacity.md`](beneficial-ownership-opacity.md), [`live-source-backed-bo-opacity.md`](live-source-backed-bo-opacity.md) |
 | Trade operations / document consistency | [Reproducible trade packet review](trade-packet-review/REPORT.md) |
-| Digital freight / interchange | [eCMR D25A handoff replay: 18 synthetic pairs](ecmr-d25a-handoff/README.md) |
+| Digital freight / interchange | [eCMR D25A handoff replay: 20 synthetic pairs](ecmr-d25a-handoff/README.md) |
 | Rail freight / interchange | [CIM/SMGS: public XML inspection and multi-line comparison](cim-smgs-handoff/README.md) |
 | Trade finance / dual-use routing | [`trade-finance-dual-use-routing.md`](trade-finance-dual-use-routing.md) |
 | Trade finance / sanctions circumvention detection | [`live-source-backed-customs-statistics-anomaly.md`](live-source-backed-customs-statistics-anomaly.md), [`source-conflict-kz-ru-circumvention-volume-estimates.md`](source-conflict-kz-ru-circumvention-volume-estimates.md) |

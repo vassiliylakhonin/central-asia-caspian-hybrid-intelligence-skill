@@ -1,0 +1,215 @@
+[
+  {
+    "case": "unchanged",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "expected": {}
+  },
+  {
+    "case": "decimal-equivalent",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500.00",
+        "unit": "KGM"
+      }
+    },
+    "expected": {}
+  },
+  {
+    "case": "converted-units-normalized-extract",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12.5",
+        "unit": "TNE"
+      }
+    },
+    "expected": {}
+  },
+  {
+    "case": "leading-zeros-lost",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "expected": {
+      "document_id": "changed"
+    }
+  },
+  {
+    "case": "carrier-ref-substituted-for-document-id",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "DEMO-RFF-77",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "expected": {
+      "document_id": "changed"
+    }
+  },
+  {
+    "case": "recipient-changed",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Sender A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "expected": {
+      "consignee": "changed"
+    }
+  },
+  {
+    "case": "recipient-omitted",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": null,
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "expected": {
+      "consignee": "missing_output"
+    }
+  },
+  {
+    "case": "line-mass-changed",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12400",
+        "unit": "KGM"
+      }
+    },
+    "expected": {
+      "goods_gross_mass": "changed"
+    }
+  },
+  {
+    "case": "unit-omitted",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500"
+      }
+    },
+    "expected": {
+      "goods_gross_mass": "invalid_output"
+    }
+  },
+  {
+    "case": "source-identifier-missing",
+    "before": {
+      "document_id": null,
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "goods_gross_mass": {
+        "value": "12500",
+        "unit": "KGM"
+      }
+    },
+    "expected": {
+      "document_id": "missing_source"
+    }
+  }
+]

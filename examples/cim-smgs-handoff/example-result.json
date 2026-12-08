@@ -1,0 +1,19 @@
+{
+  "status": "REVIEW",
+  "findings": [
+    {
+      "label": "consignee_changed",
+      "before": "Demo Recipient A",
+      "after": "Wrong Recipient"
+    },
+    {
+      "label": "output.mass_wrong_scope:003",
+      "before": null,
+      "after": {
+        "value": "3500",
+        "unit": "KGM",
+        "scope": "shipment"
+      }
+    }
+  ]
+}

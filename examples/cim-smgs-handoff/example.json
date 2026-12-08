@@ -1,0 +1,62 @@
+{
+  "before": {
+    "document_id": "000701",
+    "consignee": "Demo Recipient A",
+    "lines": [
+      {
+        "line_id": "001",
+        "mass": {
+          "value": "4000",
+          "unit": "KGM",
+          "scope": "goods_item"
+        }
+      },
+      {
+        "line_id": "002",
+        "mass": {
+          "value": "5000",
+          "unit": "KGM",
+          "scope": "goods_item"
+        }
+      },
+      {
+        "line_id": "003",
+        "mass": {
+          "value": "3500",
+          "unit": "KGM",
+          "scope": "goods_item"
+        }
+      }
+    ]
+  },
+  "after": {
+    "document_id": "000701",
+    "consignee": "Wrong Recipient",
+    "lines": [
+      {
+        "line_id": "001",
+        "mass": {
+          "value": "4000",
+          "unit": "KGM",
+          "scope": "goods_item"
+        }
+      },
+      {
+        "line_id": "002",
+        "mass": {
+          "value": "5000",
+          "unit": "KGM",
+          "scope": "goods_item"
+        }
+      },
+      {
+        "line_id": "003",
+        "mass": {
+          "value": "3500",
+          "unit": "KGM",
+          "scope": "shipment"
+        }
+      }
+    ]
+  }
+}

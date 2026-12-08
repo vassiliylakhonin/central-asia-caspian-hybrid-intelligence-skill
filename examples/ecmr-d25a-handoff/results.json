@@ -1,0 +1,154 @@
+{
+  "schema_version": "100.D25A",
+  "root_xsd": "eCMR_100pD25A.xsd",
+  "archive_sha256": "1b9a32fdec961d53db3ea285642e6fd1004a1fd7ad888f3f49ae867a1ea9f325",
+  "xsd_count": 28,
+  "input": "synthetic",
+  "results": [
+    {
+      "case": "unchanged",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "pass",
+      "review_fields": []
+    },
+    {
+      "case": "format",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "pass",
+      "review_fields": []
+    },
+    {
+      "case": "reorder",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "pass",
+      "review_fields": []
+    },
+    {
+      "case": "equivalent_decimal",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "pass",
+      "review_fields": []
+    },
+    {
+      "case": "display_only",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "pass",
+      "review_fields": []
+    },
+    {
+      "case": "carrier_changed",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "carrier"
+      ]
+    },
+    {
+      "case": "role_swap",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "consignee",
+        "consignor"
+      ]
+    },
+    {
+      "case": "location_changed",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "delivery_country"
+      ]
+    },
+    {
+      "case": "weight_changed",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "goods.weight"
+      ]
+    },
+    {
+      "case": "quantity_changed",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "goods.quantity"
+      ]
+    },
+    {
+      "case": "line_lost",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "goods.set"
+      ]
+    },
+    {
+      "case": "duplicate_line",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "goods.keys"
+      ]
+    },
+    {
+      "case": "missing_carrier",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "carrier.missing"
+      ]
+    },
+    {
+      "case": "wrong_reference",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "valid_for_supplied_xsd",
+      "combined_result": "review",
+      "review_fields": [
+        "reference"
+      ]
+    },
+    {
+      "case": "invalid_country_code",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "invalid_for_supplied_xsd",
+      "combined_result": "reject",
+      "review_fields": []
+    },
+    {
+      "case": "unsupported_tonne_unit",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "invalid_for_supplied_xsd",
+      "combined_result": "reject",
+      "review_fields": []
+    },
+    {
+      "case": "missing_required_consignment",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "invalid_for_supplied_xsd",
+      "combined_result": "reject",
+      "review_fields": []
+    },
+    {
+      "case": "malformed",
+      "sender_schema": "valid_for_supplied_xsd",
+      "receiver_schema": "malformed",
+      "combined_result": "reject",
+      "review_fields": []
+    }
+  ]
+}

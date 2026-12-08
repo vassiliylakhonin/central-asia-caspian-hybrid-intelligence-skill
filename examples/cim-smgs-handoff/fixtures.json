@@ -1,0 +1,1765 @@
+[
+  {
+    "case": "unchanged",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "reordered",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "equal-kg",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000.00",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "equal-tonnes",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3.5",
+            "unit": "TNE",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "name-whitespace",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": " Demo   Recipient A ",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "unicode-composition",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Café",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Café",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "lost-last",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.line_missing:003"
+    ]
+  },
+  {
+    "case": "inserted",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "004",
+          "mass": {
+            "value": "25",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.line_added:004"
+    ]
+  },
+  {
+    "case": "swapped-masses-same-total",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "mass_changed:002",
+      "mass_changed:003"
+    ]
+  },
+  {
+    "case": "shipment-mass-copied-to-last",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "12500",
+            "unit": "KGM",
+            "scope": "shipment"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_wrong_scope:003"
+    ]
+  },
+  {
+    "case": "same-number-wrong-scope",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "shipment"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_wrong_scope:003"
+    ]
+  },
+  {
+    "case": "unknown-unit",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KG",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_invalid:003"
+    ]
+  },
+  {
+    "case": "removed-unit",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": null,
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_invalid:003"
+    ]
+  },
+  {
+    "case": "duplicate-output-key",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.line_duplicate:002"
+    ]
+  },
+  {
+    "case": "duplicate-source-key",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "source.line_duplicate:002"
+    ]
+  },
+  {
+    "case": "blank-key",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.line_id_invalid:2"
+    ]
+  },
+  {
+    "case": "missing-scope",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": null
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_wrong_scope:001"
+    ]
+  },
+  {
+    "case": "zeroes-lost",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "document_id_changed"
+    ]
+  },
+  {
+    "case": "recipient-replaced",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Sender A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "consignee_changed"
+    ]
+  },
+  {
+    "case": "recipient-blank",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": " ",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.consignee_missing"
+    ]
+  },
+  {
+    "case": "source-document-missing",
+    "before": {
+      "document_id": null,
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "source.document_id_missing"
+    ]
+  },
+  {
+    "case": "all-lines-lost",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": []
+    },
+    "expected": [
+      "output.lines_empty"
+    ]
+  },
+  {
+    "case": "negative",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "-1",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_invalid:003"
+    ]
+  },
+  {
+    "case": "no-identifier-coercion",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": 701,
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.document_id_invalid"
+    ]
+  },
+  {
+    "case": "equipment-mass",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "wagon_tare"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "output.mass_wrong_scope:003"
+    ]
+  },
+  {
+    "case": "missing-source-mass",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": null,
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "source.mass_invalid:003"
+    ]
+  },
+  {
+    "case": "scope-and-header",
+    "before": {
+      "document_id": "000701",
+      "consignee": "Demo Recipient A",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        }
+      ]
+    },
+    "after": {
+      "document_id": "000701",
+      "consignee": "Wrong Recipient",
+      "lines": [
+        {
+          "line_id": "001",
+          "mass": {
+            "value": "4000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "002",
+          "mass": {
+            "value": "5000",
+            "unit": "KGM",
+            "scope": "goods_item"
+          }
+        },
+        {
+          "line_id": "003",
+          "mass": {
+            "value": "3500",
+            "unit": "KGM",
+            "scope": "shipment"
+          }
+        }
+      ]
+    },
+    "expected": [
+      "consignee_changed",
+      "output.mass_wrong_scope:003"
+    ]
+  }
+]

@@ -109,6 +109,7 @@ It is designed to improve the quality of strategic reasoning, not to replace hum
 | --- | --- | --- |
 | Banking or counterparty exposure | [Open example](examples/bank-correspondent-counterparty-exposure.md) | Reasoning-only decision framing |
 | A Middle Corridor source pack | [Open example](examples/user-provided-sources-middle-corridor.md) | Claims tied to supplied sources |
+| Rail freight data handoff | [CIM/SMGS worked example](examples/cim-smgs-handoff/README.md) | Public XML inspection and 27 synthetic comparisons; not an operator pilot |
 | Beneficial-ownership uncertainty | [Open example](examples/live-source-backed-bo-opacity.md) | A dated source-backed example |
 
 ## Place in the system

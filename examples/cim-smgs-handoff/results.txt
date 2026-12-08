@@ -1,0 +1,42 @@
+unchanged                         expected=CLEAR  v1=CLEAR  positional=CLEAR  v2=CLEAR  exact=True
+reordered                         expected=CLEAR  v1=REVIEW positional=REVIEW v2=CLEAR  exact=True
+equal-kg                          expected=CLEAR  v1=CLEAR  positional=CLEAR  v2=CLEAR  exact=True
+equal-tonnes                      expected=CLEAR  v1=CLEAR  positional=CLEAR  v2=CLEAR  exact=True
+name-whitespace                   expected=CLEAR  v1=CLEAR  positional=CLEAR  v2=CLEAR  exact=True
+unicode-composition               expected=CLEAR  v1=CLEAR  positional=CLEAR  v2=CLEAR  exact=True
+lost-last                         expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+inserted                          expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+swapped-masses-same-total         expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+shipment-mass-copied-to-last      expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+same-number-wrong-scope           expected=REVIEW v1=CLEAR  positional=CLEAR  v2=REVIEW exact=True
+unknown-unit                      expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+removed-unit                      expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+duplicate-output-key              expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+duplicate-source-key              expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+blank-key                         expected=REVIEW v1=CLEAR  positional=CLEAR  v2=REVIEW exact=True
+missing-scope                     expected=REVIEW v1=CLEAR  positional=CLEAR  v2=REVIEW exact=True
+zeroes-lost                       expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+recipient-replaced                expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+recipient-blank                   expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+source-document-missing           expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+all-lines-lost                    expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+negative                          expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+no-identifier-coercion            expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+equipment-mass                    expected=REVIEW v1=CLEAR  positional=CLEAR  v2=REVIEW exact=True
+missing-source-mass               expected=REVIEW v1=CLEAR  positional=REVIEW v2=REVIEW exact=True
+scope-and-header                  expected=REVIEW v1=REVIEW positional=REVIEW v2=REVIEW exact=True
+{
+  "cases": 27,
+  "review_expected": 21,
+  "clear_expected": 6,
+  "v1_decision_correct": 12,
+  "v1_missed": 14,
+  "v1_false_alarm": 1,
+  "positional_decision_correct": 22,
+  "positional_missed": 4,
+  "positional_false_alarm": 1,
+  "v2_decision_correct": 27,
+  "v2_missed": 0,
+  "v2_false_alarm": 0,
+  "v2_exact": 27
+}

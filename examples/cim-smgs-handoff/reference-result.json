@@ -1,0 +1,35 @@
+{
+  "source_sha256": "250dc9dccae24432f505fdf858a67d9ecec6ac46fd060e07bd0f2c3e6723d4b5",
+  "is_exact_public_annex9": true,
+  "xml_root": "CIM-SMGSConsignmentNote",
+  "schema_hint": "present_not_resolved",
+  "headers": {
+    "document_id": {
+      "state": "present",
+      "value": "111111"
+    },
+    "consignee": {
+      "state": "present",
+      "value": "ConsigneeName0"
+    }
+  },
+  "goods": [
+    {
+      "display_position": 1,
+      "documented_stable_line_key": "not_available",
+      "gross_mass": {
+        "state": "blank"
+      },
+      "other_weight_not_used_as_gross_mass": {
+        "state": "present",
+        "value": "4999999.5"
+      },
+      "nhm_code_not_used_as_line_key": {
+        "state": "blank"
+      }
+    }
+  ],
+  "status": "REVIEW",
+  "reason": "No confirmed stable goods-line key or weight unit rules for this reference format.",
+  "emits_comparator_input": false
+}

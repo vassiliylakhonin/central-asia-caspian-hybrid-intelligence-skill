@@ -29,6 +29,8 @@ python3 -m unittest -v test.py
 python3 check.py example.json
 ```
 
+CI reruns the synthetic comparison, checks its output against `results.txt`, and runs `test.py` without downloading the external Annex file.
+
 The last command intentionally returns exit status 1 with two findings; see example-result.json. Use a JSON object with `before` and `after`: each record is an object with text `document_id`, text `consignee`, and non-empty `lines`; each line has a stable text `line_id` and `mass` object with unsigned decimal text `value`, `unit`, and explicit `scope`. Duplicate original JSON keys are rejected. Coordinate the extraction and stable line key with the operator rather than using a guessed composite key or mutable display order.
 
 ## What the numbers mean

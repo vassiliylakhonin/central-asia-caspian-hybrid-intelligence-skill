@@ -254,6 +254,37 @@ class PerFieldVerdictTests(unittest.TestCase):
         payload = json.loads(audit_trade_packet_json(p))
         self.assertEqual(payload["status"], "invalid_input")
 
+    def test_ambiguous_and_malformed_amount_grouping_is_rejected(self):
+        for amount in ("12,50", "1 250,00", "1,250", "12 50", "1,,250.00", "1\t250"):
+            with self.subTest(amount=amount):
+                p = rich_packet()
+                p["documents"][0]["amount"] = amount
+                payload = json.loads(audit_trade_packet_json(p))
+                self.assertEqual(payload["status"], "invalid_input")
+
+    def test_unambiguous_dot_decimal_and_grouped_amounts_match(self):
+        for amount in ("1250000.00", "1 250 000.00", "1,250,000", "1,250,000.00",
+                       "1\u202f250\u00a0000.00"):
+            with self.subTest(amount=amount):
+                p = rich_packet()
+                p["documents"][0]["amount"] = amount
+                payload = json.loads(audit_trade_packet_json(p))
+                self.assertEqual(results(payload)["amount_consistency"], "consistent")
+
+    def test_same_type_and_display_label_do_not_hide_disagreements(self):
+        for label in ("", "revised invoice"):
+            with self.subTest(label=label):
+                left = dict(type="invoice", label=label, amount="10.00", currency="USD")
+                right = dict(type="invoice", label=label, amount="20.00", currency="EUR")
+                for docs in ([left, right], [right, left]):
+                    payload = json.loads(audit_trade_packet_json({"documents": docs}))
+                    self.assertEqual(results(payload)["amount_consistency"], "inconsistent")
+                    self.assertEqual(results(payload)["currency_consistency"], "inconsistent")
+                    self.assertEqual(payload["aggregate"], "fail")
+                    for flag in payload["flags"]:
+                        self.assertIn("[document #1]", flag)
+                        self.assertIn("[document #2]", flag)
+
     def test_bad_currency_format_is_rejected(self):
         p = packet()
         p["documents"][0]["currency"] = "US DOLLARS"

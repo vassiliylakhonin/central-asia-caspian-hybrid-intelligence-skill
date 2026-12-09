@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "central-asia-caspian",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Regional specialist layer: decision-grade analysis for Central Asia and the Caspian across cross-border risk, sanctions exposure, corridors, energy, political economy, and regional system dynamics.",
   "author": {
     "name": "Vassiliy Lakhonin",

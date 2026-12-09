@@ -4,6 +4,10 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+## 1.0.1 (2026-12-09)
+
+- Pin source-reviewed EBRD funding claims and require re-review when the claims change. Separate estimated infrastructure needs from committed financing; reject incompatible capacity units and compare constraints before rounding.
+
 - Reject incompatible units, unknown fields, and invalid numeric values in
   Caspian capacity scenarios. Determine the binding constraint before rounding.
 - Correct Middle Corridor example sourcing. Separate historical traffic,

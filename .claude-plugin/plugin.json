@@ -1,7 +1,7 @@
 {
   "name": "central-asia-caspian",
   "description": "Regional specialist layer: decision-grade analysis for Central Asia and the Caspian across cross-border risk, sanctions exposure, corridors, energy, political economy, and regional system dynamics.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Vassiliy Lakhonin",
     "url": "https://github.com/vassiliylakhonin"

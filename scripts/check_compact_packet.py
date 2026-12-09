@@ -27,7 +27,7 @@ ISSUES = {
     "existing_record": "Request a distinct record or a different period or scope from the material already supplied.",
     "document_status": "Request a record that establishes the required status for the named entity.",
     "document_date": "Request a dated record that establishes when the status applied and was available by the decision date.",
-    "document_comparison": "Request a comparable pair with the same measure, unit, scope and period.",
+    "document_comparison": "Request a comparable pair that shares the measure, unit, scope and period and matches the target when specified.",
     "document_source": "Cite the dated status record or both comparable records used for the document check.",
     "document_check_missing": "Supply verified status and dates or two comparable observations for this packet.",
 }
@@ -95,6 +95,11 @@ def valid_document_check(check: object, sources: dict) -> bool:
         for row in rows
     ):
         return False
+    if check["kind"] == "comparison" and "target" in check:
+        target = check["target"]
+        if (not isinstance(target, dict) or set(target) != set(COMPARISON_FIELDS)
+                or any(not nonempty(target[field]) for field in COMPARISON_FIELDS)):
+            return False
     source_ids = [row["source_id"] for row in rows]
     return len(source_ids) == len(set(source_ids))
 
@@ -159,7 +164,14 @@ def comparison(check: dict) -> dict:
     if len(rows) != 2 or any(not nonempty(row.get(field)) for row in rows for field in COMPARISON_FIELDS):
         return document_result("document_comparison", rows)
     left, right = rows
-    different = [field for field in COMPARISON_FIELDS if normalized(left[field]) != normalized(right[field])]
+    target = check.get("target")
+    different = []
+    for field in COMPARISON_FIELDS:
+        labels = {normalized(left[field]), normalized(right[field])}
+        if target is not None:
+            labels.add(normalized(target[field]))
+        if len(labels) != 1:
+            different.append(field)
     return document_result("document_comparison" if different else None, rows, different_fields=different)
 
 
@@ -193,6 +205,8 @@ def decide_document(packet: object) -> dict:
         return document_result("document_check_missing")
     context = {field: check[field] for field in ("kind", "entity", "required_status", "decision_date")
                if nonempty(check.get(field))}
+    if check["kind"] == "comparison" and "target" in check:
+        context["target"] = check["target"]
     return {**resolve_document_check(check), "check": context, "evidence_mode": packet["evidence_mode"]}
 
 

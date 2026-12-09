@@ -83,7 +83,13 @@ with no `document_check` use the citation and conflict checks described above.
   the two source observations. Each row has `source_id`, `measure`, `unit`,
   `scope`, and `period`. Supply normalized labels for the fields. Cite both
   source records. Matching fields establish comparability for this check.
-  Numerical interpretation and any conversion use their own evidence.
+  For a question with a specific expected scope, add a trusted `target` object
+  with exactly the same four dimensions (`measure`, `unit`, `scope`, `period`),
+  all nonblank strings. Both observations must match the target as well as
+  each other. For example, two matching national totals do not support a
+  port-level comparison. Do not derive the target from the rows or the
+  model's candidate. Omit it for the legacy pair-only check. Numerical
+  interpretation and any conversion use their own evidence.
 
 ### Decide before composing an answer
 
@@ -98,7 +104,8 @@ Use the returned `status`, `source_ids`, and `records` directly. A supported
 result includes the eligible status row or the comparable pair. A missing
 record result names the verification needed. A conflict includes the source
 pair. A noncomparable pair identifies differing fields when both records
-provide those fields. A later record may appear as context for a missing-date
+provide those fields. A supplied target is echoed under `check.target`; target
+mismatches also appear in `different_fields`. A later record may appear as context for a missing-date
 decision, with its actual date preserved. If a model explains the result,
 keep the decision and source references from the script in the response.
 

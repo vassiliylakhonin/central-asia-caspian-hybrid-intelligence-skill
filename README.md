@@ -2,7 +2,7 @@
 
 **Draft decision memos on Central Asian and Caspian trade, banking, and energy.**
 
-[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Reproduce a transport data check**](evals/specialist-lift/bns-transport/README.md)
+[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Reproduce a transport data check**](evals/specialist-lift/bns-transport/README.md) · [**Evaluation map**](evals/README.md)
 
 Give your agent a decision and, for a sourced memo, the records behind it. The skill asks it to trace transport routes, payment flows, and ownership links, then separate what the evidence supports from what might change the decision.
 

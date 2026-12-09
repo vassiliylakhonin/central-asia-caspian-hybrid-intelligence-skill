@@ -171,6 +171,42 @@ class TypedDocumentChecksTests(unittest.TestCase):
                 row[field] = "different"
                 self.assert_review("document_comparison")
 
+    def comparison_target(self):
+        row = self.compare()
+        target = {key: value for key, value in row.items() if key != "source_id"}
+        self.packet["document_check"]["target"] = target
+        return target
+
+    def test_exact_target_is_echoed_and_releases_with_both_citations(self):
+        target = self.comparison_target()
+        target["scope"] = "  OUTBOUND  BERTH A "
+        decision = decide_document(self.packet)
+        self.assertEqual(decision["status"], "SUPPORTED")
+        self.assertEqual(decision["check"]["target"], target)
+        self.assertEqual(check_response(self.packet, self.answer)["release"], "PASS")
+
+    def test_matching_pair_cannot_support_a_different_target(self):
+        target = self.comparison_target()
+        target.update(scope="outbound berth B", period="2026 Q3")
+        executable = Path(__file__).resolve().parents[1] / "scripts/check_compact_packet.py"
+        checked = subprocess.run([sys.executable, str(executable), "--decide"], check=True, capture_output=True,
+                                 text=True, input=json.dumps(self.packet))
+        result = json.loads(checked.stdout)
+        self.assertEqual(result["status"], "NEEDS_RECORD")
+        self.assertEqual(result["reason"], "document_comparison")
+        self.assertEqual(result["different_fields"], ["scope", "period"])
+        self.assert_review("document_comparison")
+
+    def test_rejects_malformed_targets_without_falling_back_to_pair_only(self):
+        valid = self.comparison_target()
+        invalid = (None, [], {**valid, "scpoe": "outbound berth A"}, {**valid, "scope": "  "},
+                   {**valid, "period": 2026}, {k: v for k, v in valid.items() if k != "unit"})
+        for target in invalid:
+            with self.subTest(target=target):
+                self.packet["document_check"]["target"] = target
+                self.assertEqual(decide_document(self.packet)["reason"], "packet")
+                self.assert_review("packet")
+
     def test_unregistered_metadata_row_holds(self):
         _, row = self.status_check()
         row["source_id"] = "src-unknown"

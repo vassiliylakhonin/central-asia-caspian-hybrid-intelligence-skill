@@ -20,7 +20,7 @@ reported observations, projections, physical capacity, and available slots.
 
 - **[U1]** [The Astana Times, 28 November 2023](https://astanatimes.com/2023/11/world-bank-estimates-tripling-trade-volumes-on-middle-corridor-by-2030/): describes a World Bank projection under a policy-and-investment scenario, as well as operational and coordination challenges. The roughly 11 million tonnes by 2030 are projected freight flows, not current capacity or bookable slots.
 - **[U2]** [The Astana Times, 25 April 2024](https://astanatimes.com/2024/04/world-bank-identifies-10-steps-to-address-middle-corridor-bottlenecks/): summarizes World Bank priorities, including Aktau port equipment, rail constraints and customs digitalization. A priority is neither evidence of completion nor a measured capacity gain.
-- **[U3]** [Caliber.az, 6 November 2024](https://caliber.az/en/post/ebrd-18-5-billion-investment-needed-to-boost-middle-corridor-infrastructure): reports an estimated €18.5 billion of infrastructure needs. Do not classify that sum as approved, committed or disbursed funding, or as a single programme with a confirmed delivery schedule.
+- **[U3]** [Caliber.az, 6 November 2024](https://caliber.az/en/post/ebrd-18-5-billion-investment-needed-to-boost-middle-corridor-infrastructure): reports an estimated €18.5 billion of infrastructure needs. Do not classify that sum as approved, committed or disbursed funding, or as a single programme with a confirmed delivery schedule.<!-- reviewed:ebrd-185:source-summary:start --><!-- reviewed:ebrd-185:source-summary:end -->
 - **[U4]** [Asia House, 20 July 2025](https://www.asiahouse.org/2025/07/20/the-middle-corridor-the-future-of-central-asian-growth-and-cooperation/): reports 4.1 million tons of goods moved in 2024 and discusses multimodal costs and transfers. This is a historical reported volume, not an engineering capacity ceiling. This article does not support attributing 76,900 TEU or 36% annual container growth to it; those figures are not used in the memo.
 
 ## User question
@@ -50,8 +50,8 @@ serve the same movement. Which constraint binds today is `Unknown` from [U1–U4
    delay the shipment even if a corridor-wide train or vessel count is growing.
 2. [U1] describes fragmented coordination. A physically available slot is not
    useful if the booking, cargo or documents cannot reach the next operator in time.
-3. [U3] describes investment needs. An estimate of needs does not establish
-   contract award, construction, commissioning or additional capacity.
+3. [U3] describes investment needs. An estimate of needs does not establish<!-- reviewed:ebrd-185:risk-mechanism:start -->
+   contract award, construction, commissioning or additional capacity.<!-- reviewed:ebrd-185:risk-mechanism:end -->
 4. [U4] reports historical traffic. Throughput and future projected flow are
    distinct observations; neither gives the spare capacity available to one shipper.
 
@@ -72,11 +72,11 @@ The packet lacks operational records needed to choose among route alternatives.
 
 ## Primary-source correction notes (outside the original packet)
 
-- The [EBRD study, Executive Summary](https://www.ebrd.com/documents/comms-and-bis/sustainable-transport-connections-between-europe-and-central-asia-pdf.pdf#page=5)
+- The [EBRD study, Executive Summary](https://www.ebrd.com/documents/comms-and-bis/sustainable-transport-connections-between-europe-and-central-asia-pdf.pdf#page=5)<!-- reviewed:ebrd-185:primary-source-note:start -->
   identifies 33 priority infrastructure needs across five Central Asian countries,
   estimated at €18.5 billion. That is an investment-needs estimate across the
   studied network, not confirmation that EBRD committed that sum or a basis for
-  a 2022–2027 financing schedule.
+  a 2022–2027 financing schedule.<!-- reviewed:ebrd-185:primary-source-note:end -->
 - The [World Bank's 2024 priority brief](https://www.worldbank.org/en/brief/2024/04/17/10-priority-actions-that-can-triple-trade-in-the-middle-corridor-by-2030)
   describes what investments and efficiency measures **could** achieve; it
   does not verify the measures were delivered. [Box I.1 in the 2026 World Bank

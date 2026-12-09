@@ -32,6 +32,8 @@ REQUIRED_ROOT_FILES = [
     ROOT / "examples/README.md",
     ROOT / "scripts/validate_evidence_packet_handoff.py",
     ROOT / "scripts/check_markdown_links.py",
+    ROOT / "scripts/validate_reviewed_memo.py",
+    ROOT / "examples/reviewed-middle-corridor-claims.json",
 ]
 
 REQUIRED_CANONICAL_SECTIONS = [
@@ -416,6 +418,7 @@ print("ok: canonical skill and runtime overlays validated", flush=True)
 subchecks = (
     ("runtime documentation contract", "scripts/validate_runtime_contract.py"),
     ("evidence-packet handoff", "scripts/validate_evidence_packet_handoff.py"),
+    ("reviewed Middle Corridor claims", "scripts/validate_reviewed_memo.py"),
     ("Markdown links", "scripts/check_markdown_links.py"),
 )
 for label, script in subchecks:

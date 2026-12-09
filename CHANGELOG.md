@@ -4,6 +4,11 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Reject incompatible units, unknown fields, and invalid numeric values in
+  Caspian capacity scenarios. Determine the binding constraint before rounding.
+- Correct Middle Corridor example sourcing. Separate historical traffic,
+  conditional projections, investment needs and actual bookable capacity.
+
 - Added `--decide` for compact packets with trusted document fields. It returns
   a status, source references and a verification request before generation.
   Added an offline comparison using ten scripted packets and saved model replies.

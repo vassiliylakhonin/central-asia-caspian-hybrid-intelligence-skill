@@ -11,9 +11,9 @@ Caspian operations.
 from __future__ import annotations
 
 import json
-from typing import Any
+from typing import Any, ClassVar
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 HOURS_PER_DAY = 24
 
@@ -35,8 +35,11 @@ ARITHMETIC_ASSUMPTIONS = [
     "and the high estimate.",
     "Demand is not modeled: the result says nothing about achievable "
     "loading, revenue, or whether cargo exists for the capacity.",
-    "All tonnes figures must use one cargo unit chosen by the caller; the "
-    "tool does not convert tonnes, TEU, wagons, or lane-metres.",
+    "Inputs must use the units defined by their fields; the tool does not "
+    "convert kilograms, TEU, wagons, or lane-metres to metric tonnes. An omitted "
+    "or blank unit uses the field unit, not a measurement conversion.",
+    "Intermediates and binding constraints are calculated before rounding "
+    "reported results to one decimal place.",
 ]
 
 DRAFT_ASSUMPTIONS = [
@@ -53,13 +56,19 @@ DRAFT_ASSUMPTIONS = [
 ]
 
 
-class Figure(BaseModel):
+class CapacityInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Figure(CapacityInput):
     """One caller-supplied quantity as a low/high range with its source."""
 
-    low: float
-    high: float
+    low: float = Field(strict=True, allow_inf_nan=False)
+    high: float = Field(strict=True, allow_inf_nan=False)
     source: str = Field(min_length=1)
     unit: str = ""
+    expected_unit: ClassVar[str]
+    unit_aliases: ClassVar[frozenset[str]] = frozenset()
 
     @field_validator("source")
     @classmethod
@@ -70,6 +79,11 @@ class Figure(BaseModel):
 
     @model_validator(mode="after")
     def _range_is_ordered_and_non_negative(self) -> "Figure":
+        unit = self.unit.strip().casefold()
+        if unit and unit not in {self.expected_unit, *self.unit_aliases}:
+            raise ValueError(
+                f"expected {self.expected_unit!r} units; convert inputs before submission"
+            )
         if self.low < 0:
             raise ValueError("figure low must be non-negative")
         if self.high < self.low:
@@ -77,47 +91,92 @@ class Figure(BaseModel):
         return self
 
     def echo(self) -> dict[str, Any]:
-        return {"low": self.low, "high": self.high, "unit": self.unit, "source": self.source}
+        return {"low": self.low, "high": self.high, "unit": self.unit.strip() or self.expected_unit, "source": self.source}
 
 
-class DraftConstraint(BaseModel):
+class VesselCount(Figure):
+    expected_unit = "vessels"
+    unit_aliases = frozenset({"vessel", "count", "ships", "ship"})
+
+
+class Payload(Figure):
+    expected_unit = "t/departure"
+    unit_aliases = frozenset({
+        "t", "tonne", "tonnes", "metric tonnes", "tonnes/departure",
+        "tonnes per departure", "t per departure",
+    })
+
+
+class CycleHours(Figure):
+    expected_unit = "h"
+    unit_aliases = frozenset({"hour", "hours", "hr", "hrs"})
+
+
+class OperatingDays(Figure):
+    expected_unit = "d/year"
+    unit_aliases = frozenset({"d", "day", "days", "days/year", "days per year"})
+
+
+class DepthMetres(Figure):
+    expected_unit = "m"
+    unit_aliases = frozenset({"metre", "metres", "meter", "meters"})
+
+
+class DraftPayloadSlope(Figure):
+    expected_unit = "t/m"
+    unit_aliases = frozenset({"tonnes/m", "tonnes per metre", "tonnes per meter"})
+
+
+class AnnualThroughput(Figure):
+    expected_unit = "t/year"
+    unit_aliases = frozenset({
+        "t", "tonne", "tonnes", "metric tonnes", "tonnes/year",
+        "tonnes per year", "t per year", "t/yr",
+    })
+
+
+class DraftConstraint(CapacityInput):
     """Caller-supplied water-depth and draft figures for one vessel group.
 
     The tool stores no level or depth data: the caller supplies the current
     depth and clearance figures and their sources for each run.
     """
 
-    available_depth_m: Figure
-    underkeel_clearance_m: Figure
-    vessel_design_draft_m: Figure
-    payload_tonnes_per_metre_draft: Figure
+    available_depth_m: DepthMetres
+    underkeel_clearance_m: DepthMetres
+    vessel_design_draft_m: DepthMetres
+    payload_tonnes_per_metre_draft: DraftPayloadSlope
 
 
-class VesselGroup(BaseModel):
+class VesselGroup(CapacityInput):
     """A dedicated group of vessels with payload and cycle-time figures."""
 
     name: str = Field(min_length=1)
-    vessels: Figure
-    payload_tonnes_per_departure: Figure
-    cycle_hours: Figure
-    operating_days_per_year: Figure
+    vessels: VesselCount
+    payload_tonnes_per_departure: Payload
+    cycle_hours: CycleHours
+    operating_days_per_year: OperatingDays
     draft_constraint: DraftConstraint | None = None
 
     @model_validator(mode="after")
-    def _cycle_time_non_zero(self) -> "VesselGroup":
+    def _check_group_ranges(self) -> "VesselGroup":
         if self.cycle_hours.low <= 0:
             raise ValueError(f"{self.name}: cycle_hours low must be positive")
+        if self.operating_days_per_year.high > 366:
+            raise ValueError(f"{self.name}: operating_days_per_year cannot exceed 366")
+        if not (self.vessels.low.is_integer() and self.vessels.high.is_integer()):
+            raise ValueError(f"{self.name}: vessel counts must be whole numbers")
         return self
 
 
-class InterfaceConstraint(BaseModel):
+class InterfaceConstraint(CapacityInput):
     """A port, railway, terminal or wagon allocation limiting throughput."""
 
     name: str = Field(min_length=1)
-    tonnes_per_year: Figure
+    tonnes_per_year: AnnualThroughput
 
 
-class CapacityScenario(BaseModel):
+class CapacityScenario(CapacityInput):
     """The caller's full capacity question: vessel groups plus interfaces."""
 
     name: str = ""
@@ -126,8 +185,18 @@ class CapacityScenario(BaseModel):
     interface_constraints: list[InterfaceConstraint] = Field(default_factory=list)
 
 
-def _round(value: float) -> float:
-    return round(value, 1)
+def _rounded_range(bounds: dict[str, float]) -> dict[str, float]:
+    return {side: round(value, 1) for side, value in bounds.items()}
+
+
+def _display_group(group: dict[str, Any]) -> dict[str, Any]:
+    for key in ("departures_per_vessel_per_year", "capacity_tonnes_per_year"):
+        group[key] = _rounded_range(group[key])
+    if "draft" in group:
+        for key in ("permissible_draft_m", "payload_reduction_tonnes",
+                    "effective_payload_tonnes_per_departure"):
+            group["draft"][key] = _rounded_range(group["draft"][key])
+    return group
 
 
 def _draft_adjustment(constraint: DraftConstraint, payload: Figure) -> dict[str, Any]:
@@ -144,12 +213,12 @@ def _draft_adjustment(constraint: DraftConstraint, payload: Figure) -> dict[str,
             "vessel_design_draft_m": constraint.vessel_design_draft_m.echo(),
             "payload_tonnes_per_metre_draft": constraint.payload_tonnes_per_metre_draft.echo(),
         },
-        "permissible_draft_m": {"low": _round(permissible_low), "high": _round(permissible_high)},
+        "permissible_draft_m": {"low": permissible_low, "high": permissible_high},
         "draft_limited": {"low": shortfall_low > 0, "high": shortfall_high > 0},
-        "payload_reduction_tonnes": {"low": _round(reduction_low), "high": _round(reduction_high)},
+        "payload_reduction_tonnes": {"low": reduction_low, "high": reduction_high},
         "effective_payload_tonnes_per_departure": {
-            "low": _round(payload.low - reduction_low),
-            "high": _round(payload.high - reduction_high),
+            "low": payload.low - reduction_low,
+            "high": payload.high - reduction_high,
         },
     }
 
@@ -179,12 +248,12 @@ def _group_capacity(group: VesselGroup) -> dict[str, Any]:
             "operating_days_per_year": group.operating_days_per_year.echo(),
         },
         "departures_per_vessel_per_year": {
-            "low": _round(departures_low),
-            "high": _round(departures_high),
+            "low": departures_low,
+            "high": departures_high,
         },
         "capacity_tonnes_per_year": {
-            "low": _round(capacity_low),
-            "high": _round(capacity_high),
+            "low": capacity_low,
+            "high": capacity_high,
         },
     }
     if draft is not None:
@@ -217,13 +286,12 @@ def estimate_capacity(scenario: CapacityScenario) -> dict[str, Any]:
         "result_is_not_a_finding": True,
         "human_review_required": True,
         "scenario": {"name": scenario.name, "route": scenario.route},
-        "vessel_groups": groups,
-        "fleet_capacity_tonnes_per_year": {"low": _round(fleet_low), "high": _round(fleet_high)},
+        "vessel_groups": [_display_group(group) for group in groups],
+        "fleet_capacity_tonnes_per_year": _rounded_range({"low": fleet_low, "high": fleet_high}),
         "interface_constraints": interfaces,
-        "usable_throughput_tonnes_per_year": {
-            "low": _round(usable_low),
-            "high": _round(usable_high),
-        },
+        "usable_throughput_tonnes_per_year": _rounded_range(
+            {"low": usable_low, "high": usable_high}
+        ),
         "binding_constraint": {"low": binding_low, "high": binding_high},
         "arithmetic_assumptions": ARITHMETIC_ASSUMPTIONS
         + (DRAFT_ASSUMPTIONS if any(g.draft_constraint for g in scenario.vessel_groups) else []),
@@ -240,7 +308,9 @@ def estimate_capacity_json(arguments: dict[str, Any]) -> str:
     """Tool entry point: validate, estimate, and serialize. Never raises."""
     try:
         scenario = CapacityScenario.model_validate(arguments)
-    except ValueError as exc:
+        # Finite inputs can still overflow intermediate float arithmetic.
+        return json.dumps(estimate_capacity(scenario), allow_nan=False)
+    except (ValueError, OverflowError) as exc:
         return json.dumps(
             {
                 "status": INVALID_INPUT,
@@ -251,4 +321,3 @@ def estimate_capacity_json(arguments: dict[str, Any]) -> str:
                 "human_review_required": True,
             }
         )
-    return json.dumps(estimate_capacity(scenario))

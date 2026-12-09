@@ -74,6 +74,15 @@ or port-depth data, does not model demand, and does not check whether inputs
 are current; its output is arithmetic on the caller's assumptions, not a
 finding, and the linear draft reduction is the caller's approximation, not a
 specialist payload assessment. The screening tools remain `not_implemented`.
+The field defines the unit: vessel count, metric tonnes per departure, hours,
+days per year, metric tonnes per year, metres, or metric tonnes per metre for
+the draft slope. A blank or omitted unit is accepted for legacy callers only
+if the figure is already expressed in that field's unit; the output echoes
+the declared unit, or the canonical unit if absent. Explicit conflicting units are rejected, not converted.
+Use whole vessel counts and no more than 366 operating days per year.
+Binding and aggregation use unrounded values; displayed results are rounded
+to one decimal place.
+
 Run MCP servers in separate environments when composing: Corridor Bankability
 requires MCP 1.x; this server and GTTA's optional MCP adapter require MCP 2.x.
 No live screening or maritime-data integration is created by this reference.

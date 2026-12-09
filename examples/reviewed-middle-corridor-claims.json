@@ -21,5 +21,9 @@
       "section": "Primary-source correction notes (outside the original packet)",
       "reviewed_text": "- The [EBRD study, Executive Summary](https://www.ebrd.com/documents/comms-and-bis/sustainable-transport-connections-between-europe-and-central-asia-pdf.pdf#page=5)\n  identifies 33 priority infrastructure needs across five Central Asian countries,\n  estimated at €18.5 billion. That is an investment-needs estimate across the\n  studied network, not confirmation that EBRD committed that sum or a basis for\n  a 2022–2027 financing schedule."
     }
+  },
+  "decision_sections_sha256": {
+    "Bottom line": "5b10063feeccbb8d66ac0179310a49ef21b10ecf8dd99e6130d1ee697a2338e4",
+    "Evidence requests and decision triggers": "9c8eb819fb704c752758bfefeb0beefecc0a62c340c96fe2a81e167899195afb"
   }
 }

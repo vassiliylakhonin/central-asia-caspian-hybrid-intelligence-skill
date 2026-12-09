@@ -15,7 +15,7 @@ class ReviewedMemoTests(unittest.TestCase):
 
     def test_reviewed_text_and_unrelated_prose_can_pass(self):
         validate(self.source, self.receipt)
-        changed = self.source.replace("## Confidence", "## Historical confidence", 1)
+        changed = self.source.replace("moderate in the relevance", "moderate about the relevance", 1)
         self.assertNotEqual(changed, self.source)
         validate(changed, self.receipt)
 
@@ -62,3 +62,17 @@ class ReviewedMemoTests(unittest.TestCase):
             with self.subTest(update=update):
                 with self.assertRaises(ValueError):
                     validate(self.source, {**self.receipt, **update})
+
+
+    def test_new_unreviewed_claim_is_held_even_when_protected_lines_stay_intact(self):
+        changed = self.source.replace("## Bottom line\n", "## Bottom line\n\n"
+                             'The announced EUR 18.5 billion has already been committed, so increase the volume commitment now.' "\n", 1)
+        self.assertNotEqual(changed, self.source)
+        with self.assertRaisesRegex(ValueError, "Bottom line: decision section"):
+            validate(changed, self.receipt)
+
+    def test_decision_section_cannot_be_split_by_another_top_level_heading(self):
+        changed = self.source.replace("## Bottom line\n", "## Bottom line\n\n## New subsection\n", 1)
+        self.assertNotEqual(changed, self.source)
+        with self.assertRaisesRegex(ValueError, "Bottom line: decision section"):
+            validate(changed, self.receipt)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from datetime import date
 import json
+from hashlib import sha256
 from pathlib import Path
 import re
 
@@ -14,6 +15,31 @@ RECEIPT = ROOT / "examples/reviewed-middle-corridor-claims.json"
 MARKER = re.compile(r"<!-- reviewed:ebrd-185:([a-z-]+):(start|end) -->")
 SECTION = re.compile(r"^## (.+)$", re.M)
 SPANS = {"source-summary", "risk-mechanism", "primary-source-note"}
+
+
+# Limit explicit review to the decision sections of the registered example.
+DECISION_SECTIONS = {'Bottom line': 'Primary risk driver', 'Evidence requests and decision triggers': 'Confidence'}
+TOP_HEADING = re.compile(r"^ {0,3}#{1,2}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
+
+
+def decision_section_errors(memo, recorded):
+    """Hold added, removed or changed text in the selected decision sections."""
+    if not isinstance(recorded, dict) or set(recorded) != set(DECISION_SECTIONS):
+        return ["decision review record is missing a required section or contains an unknown one"]
+    headings = list(TOP_HEADING.finditer(memo))
+    errors = []
+    for name, following in DECISION_SECTIONS.items():
+        positions = [i for i, h in enumerate(headings) if h[1].casefold() == name.casefold()]
+        if (len(positions) != 1 or positions[0] + 1 >= len(headings)
+                or headings[positions[0] + 1][1] != following):
+            errors.append(f"{name}: decision section is missing, duplicated or split; re-check before release")
+            continue
+        i = positions[0]
+        block = memo[headings[i].end():headings[i + 1].start()].strip("\n")
+        expected = recorded[name]
+        if not isinstance(expected, str) or sha256(block.encode("utf-8")).hexdigest() != expected:
+            errors.append(f"{name}: decision section changed; re-check critical statements before release")
+    return errors
 
 
 def validate(text: str, review: dict) -> None:
@@ -50,6 +76,8 @@ def validate(text: str, review: dict) -> None:
             raise ValueError(f"{name}: a reviewed span must stay within one section")
     if source["url"] not in spans["primary-source-note"]["reviewed_text"]:
         raise ValueError("reviewed primary-source note does not link the receipt's source")
+    if errors := decision_section_errors(text, review.get("decision_sections_sha256")):
+        raise ValueError("; ".join(errors))
 
 
 def main() -> int:

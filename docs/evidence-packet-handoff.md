@@ -86,3 +86,11 @@ This is a text-drift check, not an entailment test. It does not read the
 remote source, prove the extract or classification, protect unmarked text,
 or validate new memos automatically. Use the evidence-packet handoff and a
 source reviewer for assertions outside these marked passages.
+
+The same check records exact text for the named decision sections, not just
+individual cited passages. An added assertion, a deleted caveat or a new
+heading that splits a decision section holds CI for renewed evidence review.
+Re-check material claims against the actual source or policy before updating
+the recorded SHA-256. Compare the text diff in review; the digest is not a
+signature or a factual verdict. Other sections and documents remain unreviewed
+by this check unless explicitly registered.

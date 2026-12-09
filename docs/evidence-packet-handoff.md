@@ -69,3 +69,20 @@ ownership, legal sufficiency, or whether the regional judgment is sound. Human
 review remains required.
 
 Decision record: [`docs/adr/0003-use-evidence-packet-handoff-as-primary-agenda-seam.md`](adr/0003-use-evidence-packet-handoff-as-primary-agenda-seam.md).
+
+## Preserve reviewed decision-sensitive passages
+
+`python3 scripts/validate_reviewed_memo.py` (also run by repository CI) checks
+three explicitly marked passages of the worked Middle Corridor memo against
+its [review receipt](../examples/reviewed-middle-corridor-claims.json). The
+receipt pairs the exact reviewed wording with a source locator and excerpt;
+the source classifies €18.5 billion as estimated infrastructure needs, not
+a funding commitment. A change, removal or relocation of these passages
+requires a fresh source review and a reviewed receipt update. Do not change
+the receipt just to make CI pass: read the source and show both changes to
+the reviewer.
+
+This is a text-drift check, not an entailment test. It does not read the
+remote source, prove the extract or classification, protect unmarked text,
+or validate new memos automatically. Use the evidence-packet handoff and a
+source reviewer for assertions outside these marked passages.

@@ -34,6 +34,7 @@ Use them as demonstrations of the skill contract, not as operational advice. Exa
 |---|---|
 | Fintech / payments / routing | [`fintech-sanctions-routing.md`](fintech-sanctions-routing.md), [`illustrative-source-packet-fintech.md`](illustrative-source-packet-fintech.md) |
 | Correspondent banking / EDD | [`bank-correspondent-counterparty-exposure.md`](bank-correspondent-counterparty-exposure.md), [`live-source-backed-bank-correspondent.md`](live-source-backed-bank-correspondent.md) |
+| Cartography / corridor evidence | [Rebuild an editorial border map from sourced inputs](editorial-border-map/README.md) |
 | Corridor / logistics | [`caspian-corridor-chokepoint.md`](caspian-corridor-chokepoint.md), [`user-provided-sources-middle-corridor.md`](user-provided-sources-middle-corridor.md) |
 | Energy / infrastructure | [`energy-infrastructure-corridor-risk.md`](energy-infrastructure-corridor-risk.md), [`live-source-backed-energy-corridor.md`](live-source-backed-energy-corridor.md) |
 | Beneficial ownership / adjacency | [`beneficial-ownership-opacity.md`](beneficial-ownership-opacity.md), [`live-source-backed-bo-opacity.md`](live-source-backed-bo-opacity.md) |

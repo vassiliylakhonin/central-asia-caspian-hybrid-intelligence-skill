@@ -28,3 +28,9 @@ jobs:
           python3 evaluate.py > "${RUNNER_TEMP}/cim-smgs-replay.txt"
           diff -u results.txt "${RUNNER_TEMP}/cim-smgs-replay.txt"
           python3 -m unittest -v test.py
+      - name: Rebuild the editorial border map offline
+        working-directory: examples/editorial-border-map
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 -m unittest -v test_render.py
+          python3 render.py fixtures/khorgos.json -o "${RUNNER_TEMP}/kazakhstan-china-border.png"

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "edition": "BORDER BRIEF 01",
+  "title": [
+    "Two crossings,",
+    "opposite trends."
+  ],
+  "subtitle": "Kazakhstan–China border  /  Freight observations, 2023–24",
+  "brand": "Agenda Intelligence",
+  "byline": "Vassiliy Lakhonin  /  Agenda Intelligence",
+  "edition_date": "2026-12-09",
+  "periods": [
+    2023,
+    2024
+  ],
+  "unit": "h",
+  "map": {
+    "extent": [
+      79.96,
+      43.96,
+      80.71,
+      44.3
+    ],
+    "features": "khorgos-boundary.geojson",
+    "relief": "khorgos-relief.png",
+    "geography_sources": [
+      "https://www.openstreetmap.org/relation/214665",
+      "https://www.openstreetmap.org/relation/270056",
+      "https://registry.opendata.aws/terrain-tiles/"
+    ],
+    "names": [
+      {
+        "text": "KAZAKHSTAN",
+        "coordinate": [
+          80.055,
+          44.262
+        ],
+        "kind": "area"
+      },
+      {
+        "text": "CHINA",
+        "coordinate": [
+          80.5,
+          44.085
+        ],
+        "kind": "area"
+      },
+      {
+        "text": "Zharkent",
+        "coordinate": [
+          80.0008,
+          44.166
+        ],
+        "kind": "locality"
+      },
+      {
+        "text": "Khorgos",
+        "coordinate": [
+          80.417,
+          44.22
+        ],
+        "kind": "locality"
+      }
+    ]
+  },
+  "markers": [
+    {
+      "name": "Nur Zholy",
+      "kind": "road",
+      "coordinate": [
+        80.3954962,
+        44.15754985
+      ],
+      "position": [
+        0.693,
+        0.426
+      ],
+      "map_label": "Road checkpoint",
+      "mode": "Road",
+      "values": [
+        16.5,
+        22.0
+      ],
+      "sources": [
+        "https://carecprogram.org/uploads/25th-CCC-S2a-CI-CPMM-2026-Rev.pdf#page=12",
+        "https://carecprogram.org/uploads/25th-CCC-S2a-CI-CPMM-2026-Rev.pdf#page=12"
+      ],
+      "coordinate_sources": [
+        "https://www.openstreetmap.org/node/7333778306",
+        "https://www.openstreetmap.org/node/7333778307"
+      ]
+    },
+    {
+      "name": "Altynkol",
+      "kind": "rail",
+      "coordinate": [
+        80.2952521,
+        44.1647635
+      ],
+      "position": [
+        0.205,
+        0.612
+      ],
+      "map_label": "Rail station",
+      "mode": "Inbound rail",
+      "values": [
+        76.9,
+        59.9
+      ],
+      "sources": [
+        "https://cpmm.carecprogram.org/uploads/CPMM-Annual-Report-2023_4th.pdf#page=94",
+        "https://www.carecinstitute.org/wp-content/uploads/2026/07/CPMM-Annual-Report-2024.pdf#page=87"
+      ],
+      "coordinate_sources": [
+        "https://www.openstreetmap.org/node/2749726033"
+      ]
+    }
+  ],
+  "limits": [
+    "Historical checkpoint averages, not live queues or a like-for-like comparison.",
+    "Altynkol 2023: CAREC publishes both 76.9 h and 76.4 h. The value shown is from the 2023 appendix."
+  ],
+  "attribution": "Data: CAREC CPMM 2023–24   /   Map: Mapzen elevation, © OpenStreetMap contributors",
+  "case_url": "https://agendamcp.dpdns.org/research/kazakhstan-china-border-crossing-times"
+}

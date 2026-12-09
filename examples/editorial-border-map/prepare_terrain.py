@@ -4,7 +4,7 @@
 import argparse
 import io
 import math
-import urllib.request
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -36,9 +36,8 @@ def make_relief(spec, zoom, output):
     def load(item):
         x,y=item
         url=f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{zoom}/{x}/{y}.png'
-        req=urllib.request.Request(url,headers={'User-Agent':'Agenda-Editorial-Map/1.0'})
-        with urllib.request.urlopen(req,timeout=20) as result:
-            raw=result.read(1_000_001)
+        raw=subprocess.run(['curl','--fail','--silent','--show-error','--max-time','20','--retry','1',
+                            '--retry-max-time','25',url],check=True,capture_output=True,timeout=45).stdout
         if len(raw)>1_000_000:
             raise ValueError('Unexpectedly large elevation tile')
         with Image.open(io.BytesIO(raw)) as tile_image:
@@ -69,7 +68,10 @@ def main():
     parser.add_argument('-o','--output',type=Path,required=True)
     parser.add_argument('--zoom',type=int,choices=range(5,13),default=11)
     args=parser.parse_args()
-    make_relief(read_json(args.case),args.zoom,args.output)
+    try:
+        make_relief(read_json(args.case),args.zoom,args.output)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        parser.exit(2, f'Cannot prepare terrain: {e}. Omit relief to render with flat fills.\n')
     print(args.output)
 
 

@@ -40,7 +40,8 @@ fallback. Do not commit generated publication files by default.
    sufficiently detailed boundary and confirm each pin is on its intended
    side; a generalized world outline can be misleading at this scale.
 4. Optionally generate shaded terrain for that same extent. This is the only
-   network step, uses open elevation tiles and is not needed to render a card.
+   network step, uses open elevation tiles through `curl`, and is not needed
+   to render a card.
 
    ```sh
    python -m pip install -r requirements-terrain.txt

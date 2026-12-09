@@ -27,7 +27,7 @@ ISSUES = {
     "existing_record": "Request a distinct record or a different period or scope from the material already supplied.",
     "document_status": "Request a record that establishes the required status for the named entity.",
     "document_date": "Request a dated record that establishes when the status applied and was available by the decision date.",
-    "document_comparison": "Request a comparable pair that shares the measure, unit, scope and period and matches the target when specified.",
+    "document_comparison": "Request a comparable pair with the same measure, unit, scope and period.",
     "document_source": "Cite the dated status record or both comparable records used for the document check.",
     "document_check_missing": "Supply verified status and dates or two comparable observations for this packet.",
 }
@@ -172,7 +172,10 @@ def comparison(check: dict) -> dict:
             labels.add(normalized(target[field]))
         if len(labels) != 1:
             different.append(field)
-    return document_result("document_comparison" if different else None, rows, different_fields=different)
+    result = document_result("document_comparison" if different else None, rows, different_fields=different)
+    if target is not None and different:
+        result["verification_request"] = "Request two observations that match the specified target in all differing fields."
+    return result
 
 
 def resolve_document_check(check: dict) -> dict:

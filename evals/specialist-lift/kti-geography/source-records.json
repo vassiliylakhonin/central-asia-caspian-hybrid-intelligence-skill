@@ -1,0 +1,50 @@
+{
+  "evidence_mode": "user-provided sources",
+  "retrieved_on": "2026-12-12",
+  "official": {
+    "publisher": "United Nations ESCAP",
+    "title": "Study on Physical and Non-physical barriers along KTI railway corridor",
+    "url": "https://www.unescap.org/sites/default/files/2_Phys%20%26%20non-phys%20barriers_KTI.pdf#page=9",
+    "publication_date": null,
+    "pdf_metadata_modified_on": "2020-05-20",
+    "sha256": "40b22410133b5860e39cfcbdf65a2d3288798ccc3ba1dd8bb9941b1e9d37cad8",
+    "locator": "PDF p. 9, Key Stations along KTI railway Corridor",
+    "named_nodes": {
+      "Incheh Borun": {
+        "country": "Iran",
+        "role": "border_interface"
+      },
+      "Gorgan": {
+        "country": "Iran",
+        "role": "rail_station"
+      }
+    },
+    "limit": "Names both Iranian stations and the Ak-Yayla–Incheh Borun interface; does not contain current movement, capacity reservation, or booking evidence."
+  },
+  "osm": {
+    "attribution": "© OpenStreetMap contributors",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "objects": [
+      {
+        "id": 4025966922,
+        "version": 6,
+        "last_edited_at": "2024-02-15T20:00:55Z",
+        "api_url": "https://api.openstreetmap.org/api/0.6/node/4025966922.json",
+        "original_sha256": "cede81160366cc51d827c60cb173964e066deabc349295606f3ee92f5bfdb67e",
+        "name_en": "Incheh Borun",
+        "railway": "station"
+      },
+      {
+        "id": 11021092777,
+        "version": 1,
+        "last_edited_at": "2023-07-02T23:03:46Z",
+        "api_url": "https://api.openstreetmap.org/api/0.6/node/11021092777.json",
+        "original_sha256": "5bd87b5161401a9a98e650c57bbbe9b2851b6e450aefdebc9b2df17b39729911",
+        "name_en": "Gorgan",
+        "railway": "station"
+      }
+    ]
+  }
+}

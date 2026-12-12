@@ -100,6 +100,8 @@ Do not invent facts. Verify current facts before relying on them when they invol
 
 Before relying on time-sensitive claims (sanctions designations, enforcement posture, FATF/EAG status, corridor capacity, central-bank rules), scan [`docs/currency-watch.md`](docs/currency-watch.md) for in-scope topics and re-verify against current primary sources. The currency watch is a "what to check now" list, not a database of current facts. If verification is not performed in the current session, label every derived claim with `[verify]` and retain `user-provided sources` or `illustrative source packet` when they describe the input; otherwise use `reasoning-only`. `mixed` is a legacy transport value, not a memo evidence mode.
 
+For route geography, pair a named map object and its version with an official route locator. A mapped station or border interface does not establish current train movement, allocated capacity, or booking for a specific shipment; request the dated record for the question asked. See the [KTI geography replay](evals/specialist-lift/kti-geography/README.md).
+
 Use labels when useful:
 
 - `Verified`: supported by reliable current evidence.

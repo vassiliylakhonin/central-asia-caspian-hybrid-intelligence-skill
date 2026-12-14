@@ -51,6 +51,10 @@ like `"1,250"` must be normalized from the source before submission. Amount
 and currency disagreements list duplicate display names separately by packet
 position.
 
+The [two-offer example](examples/corridor-quote-check-01/README.md#compare-two-supplied-offers)
+uses the same `audit_trade_packet` tool. Missing charges or incomplete
+document checks withhold the ranking for human review.
+
 ## Start with the skill
 
 **No package installation is required.** Attach the skill file or paste it into your agent’s instruction context.

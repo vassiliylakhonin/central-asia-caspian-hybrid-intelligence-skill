@@ -98,3 +98,36 @@ class QuoteTests(unittest.TestCase):
                 p = complete()
                 p["quote_review"]["quotes"][1][key] = value
                 self.assertEqual(audit(p)["status"], "invalid_input")
+
+    def test_missing_offer_and_missing_payer_require_review(self):
+        for missing in ("quote", "insurance_paid_by", "freight_paid_by"):
+            with self.subTest(missing=missing):
+                p = complete()
+                if missing == "quote":
+                    p["quote_review"]["quotes"].pop()
+                else:
+                    p.pop(missing)
+                result = audit(p)
+                self.assertEqual(result["aggregate"], "needs_human_review")
+                self.assertNotIn("totals", result["quote_review"])
+                self.assertFalse(result["flags"])
+
+    def test_totals_remain_exact_at_the_input_limit(self):
+        p = complete()
+        a, b = p["quote_review"]["quotes"]
+        a.update(base="999999999999999999.999999", extras="0.000001")
+        b.update(base="999999999999999999.999999", extras="0.000002")
+        result = audit(p)["quote_review"]
+        self.assertEqual(result["lowest_source_ids"], ["A"])
+        self.assertEqual(result["totals"]["A"], "1000000000000000000.000000")
+
+    def test_registered_tool_withholds_the_ranking(self):
+        import anyio
+
+        from central_asia_caspian_compliance_server.server import mcp
+
+        reply = anyio.run(mcp.call_tool, "audit_trade_packet", {"packet": trial()})
+        self.assertFalse(reply.is_error)
+        result = json.loads(reply.content[0].text)
+        self.assertEqual(result, audit(trial()))
+        self.assertNotIn("lowest_source_ids", result["quote_review"])

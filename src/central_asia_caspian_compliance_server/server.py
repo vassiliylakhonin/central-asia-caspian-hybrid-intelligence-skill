@@ -105,7 +105,11 @@ def audit_trade_packet(packet: dict) -> str:
     2020 definitions). Each critical field gets its own verdict and the
     aggregate is worst-of: one failed field fails the packet, and a field
     with too little data to compare is marked ``needs_human_review``.
-    Reads no external data, assesses no prices, judges no authenticity.
+    Optional quote_review compares two supplied offers for the same shipment,
+    origin, currency and final destination on as_of. Supply source_id, endpoint,
+    valid_from, valid_until, base and extras for each offer, along with those
+    same scope fields. Unknown extras require review. Only a complete pair with
+    passing documents gets totals. No market pricing or external lookup.
     A flag means the supplied fields disagree; a pass is not a clearance.
     """
     return audit_trade_packet_json(packet)

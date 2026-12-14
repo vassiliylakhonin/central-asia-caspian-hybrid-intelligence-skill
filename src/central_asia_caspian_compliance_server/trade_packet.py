@@ -3,8 +3,8 @@
 This module compares structured fields the caller extracted from a trade
 packet (contract, invoice, bill of lading, certificate of origin): HS-code
 sets across documents, date ordering, and Incoterms freight/insurance
-allocation. It reads no external data, checks no prices, and cannot judge
-authenticity. A flag means "these supplied fields disagree", never a finding
+allocation. An optional comparison sums supplied quote amounts. It reads no external
+data and cannot judge market pricing or authenticity. A flag means "these supplied fields disagree", never a finding
 of fraud; a "consistent" result is not a clearance.
 
 Checks are grouped into per-field verdicts (HS codes, amount, currency,
@@ -20,11 +20,21 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
-from typing import Any, Literal, Optional
+from decimal import Decimal, localcontext
+from typing import Annotated, Any, Literal, Optional
 
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationError,
+    field_validator,
+)
 
 AUDIT = "audit"
 INVALID_INPUT = "invalid_input"
@@ -152,10 +162,106 @@ class TradeDocument(BaseModel):
         return value
 
 
+# An explicit request describes one load and one final delivery point.
+# Missing offer terms are review items. Malformed typed inputs are errors.
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+Money = Annotated[str, StringConstraints(pattern=r"^[0-9]{1,18}(?:\.[0-9]{1,6})?$")]
+Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
+
+
+def _calendar_day(value: object) -> date:
+    if not isinstance(value, str) or not _DATE_RE.fullmatch(value):
+        raise ValueError("expected a YYYY-MM-DD calendar date")
+    return date.fromisoformat(value)
+
+
+Day = Annotated[date, BeforeValidator(_calendar_day)]
+
+
+class Quote(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_id: Text
+    origin: Text | None = None
+    shipment: Text | None = None
+    destination: Text | None = None
+    endpoint: Literal["terminal", "forwarder_warehouse", "final_warehouse", "unknown"] | None = None
+    currency: Currency | None = None
+    valid_from: Day | None = None
+    valid_until: Day | None = None
+    base: Money | None = None
+    extras: Money | None = None
+
+
+class QuoteReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    origin: Text
+    shipment: Text
+    destination: Text
+    currency: Currency
+    as_of: Day
+    quotes: list[Quote] = Field(max_length=2)
+
+    @field_validator("quotes")
+    @classmethod
+    def _distinct_sources(cls, quotes: list[Quote]) -> list[Quote]:
+        if len({q.source_id for q in quotes}) != len(quotes):
+            raise ValueError("quote source IDs must be distinct")
+        return quotes
+
+
+def _quote_issues(request: QuoteReview, quote: Quote) -> list[str]:
+    issues = []
+    scope = ("origin", "shipment", "destination", "currency")
+    for field in (*scope, "endpoint", "valid_from", "valid_until", "base", "extras"):
+        value = getattr(quote, field)
+        if value is None:
+            issues.append(f"{field}_missing")
+        elif field in scope and value != getattr(request, field):
+            issues.append(f"{field}_mismatch")
+    if quote.endpoint is not None and quote.endpoint != "final_warehouse":
+        issues.append("final_delivery_unconfirmed")
+    if quote.valid_from and quote.valid_from > request.as_of:
+        issues.append("not_yet_valid")
+    if quote.valid_until and quote.valid_until < request.as_of:
+        issues.append("expired")
+    return issues
+
+
+def _review_quotes(request: QuoteReview, documents_ok: bool) -> dict[str, Any]:
+    issues = {q.source_id: _quote_issues(request, q) for q in request.quotes}
+    eligible = sorted(key for key, problems in issues.items() if not problems)
+    result: dict[str, Any] = {
+        "eligible_source_ids": eligible,
+        "issues": issues,
+        "currency": request.currency,
+        "status": NEEDS_REVIEW,
+    }
+    if len(eligible) != 2 or not documents_ok:
+        return result
+
+    # The two bounded decimal strings can sum to at most 25 significant digits.
+    totals = {}
+    with localcontext() as ctx:
+        ctx.prec = 25
+        for q in request.quotes:
+            assert q.base is not None and q.extras is not None
+            totals[q.source_id] = Decimal(q.base) + Decimal(q.extras)
+    lowest = min(totals.values())
+    return {
+        **result,
+        "status": "comparable",
+        "totals": {key: format(value, "f") for key, value in totals.items()},
+        "lowest_source_ids": sorted(key for key, value in totals.items() if value == lowest),
+    }
+
+
 class TradePacket(BaseModel):
     """The caller's structured view of one shipment's documents."""
 
     documents: list[TradeDocument] = Field(min_length=2)
+    quote_review: QuoteReview | None = None
     incoterm: Optional[str] = None
     freight_paid_by: Optional[Literal["seller", "buyer"]] = None
     insurance_paid_by: Optional[Literal["seller", "buyer"]] = None
@@ -319,6 +425,13 @@ def _check_incoterms(packet: TradePacket) -> list[dict[str, Any]]:
             f"{packet.incoterm} allocates insurance to the {expected_insurance}, "
             f"but insurance_paid_by is {packet.insurance_paid_by}"
         )
+    # Preserve known contradictions even when the other payer is unknown.
+    if packet.quote_review and not mismatches and (not packet.freight_paid_by or not packet.insurance_paid_by):
+        return [{
+            "check": "incoterms_allocation",
+            "result": NOT_CHECKED,
+            "detail": "Supply both payer fields before comparing offers.",
+        }]
     if not packet.freight_paid_by and not packet.insurance_paid_by:
         return [
             {
@@ -342,7 +455,8 @@ def _check_incoterms(packet: TradePacket) -> list[dict[str, Any]]:
 
 def _normalize_party(name: str) -> str:
     # Dots go first so "L.L.P." collapses to the "llp" suffix token.
-    tokens = re.sub(r"[^a-z0-9 ]", " ", name.lower().replace(".", "")).split()
+    normalized = unicodedata.normalize("NFC", name.casefold()).replace(".", "")
+    tokens = re.findall(r"[^\W_]+", normalized)
     return " ".join(t for t in tokens if t not in _LEGAL_SUFFIXES)
 
 
@@ -359,8 +473,6 @@ def _supplied_values(documents: list[TradeDocument], field: str) -> list[tuple[s
 
 
 def _check_amounts(documents: list[TradeDocument]) -> list[dict[str, Any]]:
-    from decimal import Decimal
-
     supplied = _supplied_values(documents, "amount")
     if len(supplied) < 2:
         return [
@@ -423,30 +535,29 @@ def _check_currencies(documents: list[TradeDocument]) -> list[dict[str, Any]]:
 
 def _check_parties(documents: list[TradeDocument]) -> list[dict[str, Any]]:
     disagreements: list[str] = []
-    compared = False
+    incomplete = []
     for role in ("seller", "buyer"):
-        named = [d for d in documents if getattr(d, role) is not None]
-        if len(named) < 2:
-            continue
-        compared = True
+        supplied = _supplied_values(documents, role)
         variants: dict[str, list[str]] = defaultdict(list)
-        for d in named:
-            variants[_normalize_party(getattr(d, role))].append(
-                f"{_document_name(d)} '{getattr(d, role)}'"
-            )
+        usable = 0
+        for label, name in supplied:
+            key = _normalize_party(name)
+            if key:
+                usable += 1
+                variants[key].append(f"{label} '{name}'")
+        if usable < 2 or usable != len(supplied):
+            incomplete.append(role)
         if len(variants) > 1:
             disagreements.append(
                 f"{role} differs after normalization: "
-                + "; ".join(
-                    ", ".join(holders) for holders in variants.values()
-                )
+                + "; ".join(", ".join(holders) for holders in variants.values())
             )
-    if not compared:
+    if incomplete and not disagreements:
         return [
             {
                 "check": "party_consistency",
                 "result": NOT_CHECKED,
-                "detail": "Fewer than two documents name the same party role.",
+                "detail": "Need comparable names in two documents for: " + ", ".join(incomplete),
             }
         ]
     return [
@@ -501,7 +612,24 @@ def audit_packet(packet: TradePacket) -> dict[str, Any]:
     )
     flags = [c["detail"] for c in checks if c["result"] == INCONSISTENT]
     verdicts = _field_verdicts(checks)
+    optional: dict[str, Any] = {}
+    if packet.quote_review is not None:
+        review = _review_quotes(packet.quote_review, _aggregate_verdict(verdicts) == PASS)
+        optional["quote_review"] = review
+        comparable = len(review["eligible_source_ids"]) == 2
+        checks.append({
+            "check": "quote_scope",
+            "result": CONSISTENT if comparable else NOT_CHECKED,
+            "detail": "Both offers cover the requested delivery." if comparable else
+                      "Need two valid offers for the same final delivery with explicit extras.",
+        })
+        verdicts.append({
+            "field": "quote_scope",
+            "verdict": PASS if comparable else NEEDS_REVIEW,
+            "checks": ["quote_scope"],
+        })
     return {
+        **optional,
         "status": AUDIT,
         "tool": "audit_trade_packet",
         "result_is_not_a_finding": True,
@@ -519,7 +647,7 @@ def audit_packet(packet: TradePacket) -> dict[str, Any]:
             "Incoterms allocation. The aggregate is worst-of across fields, "
             "not an average: one failed field fails the packet, and a field "
             "with too little data to compare is marked needs_human_review. "
-            "No external data is read, prices are not assessed, and "
+            "No external data is read, market pricing is not assessed, and "
             "authenticity is not judged. A flag means the supplied fields "
             "disagree; a pass is not a clearance."
         ),

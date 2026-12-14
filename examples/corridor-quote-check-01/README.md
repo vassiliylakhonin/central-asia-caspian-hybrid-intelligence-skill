@@ -83,3 +83,52 @@ See [titr-2026-worked-example.md](titr-2026-worked-example.md): one 40 ft contai
 - The document list is a hypothesis to confirm with a forwarder or customs broker.
 - No legal or customs advice.
 - Next step: run it on one real quote and correct the checklist from what the forwarder says.
+
+## Compare two supplied offers
+
+**Illustrative source packet.** [trial.json](trial.json) contains fictional
+equipment quotes from one pickup in China to Almaty. The analyst needs final
+delivery to warehouse 17. A quotes USD 2800 with no extras. B quotes USD 2400
+to warehouse 22 and leaves extras unknown. Only A qualifies. Request a revised
+offer from B before comparing totals. This exercise supplies no market price,
+customs guidance or transport approval.
+
+After installing the package, pass the file as `packet` to the existing
+`audit_trade_packet` MCP tool or run the handler locally from the project root.
+
+```sh
+python - <<'DEMO'
+import json
+from pathlib import Path
+from central_asia_caspian_compliance_server.server import audit_trade_packet
+
+packet = json.loads(Path("examples/corridor-quote-check-01/trial.json").read_text())
+for changes in ({}, {"destination": "Almaty warehouse 17", "extras": "400.01"}):
+    packet["quote_review"]["quotes"][1].update(changes)
+    print(json.loads(audit_trade_packet(packet))["quote_review"])
+DEMO
+```
+
+The second run changes two fields. The totals are USD 2800 and USD 2800.01.
+A has the lower total despite its higher base. Ties return both source IDs.
+
+- The optional `quote_review` block sets a common origin, shipment identifier,
+  destination, currency and comparison date. Use one agreed shipment identifier
+  only after checking load, equipment and service scope yourself.
+- Each quote carries those identifiers, a distinct source ID, an inclusive
+  date range, `base` and total additional charges in `extras`. Use unsigned
+  decimal strings with at most 18 integer and six fractional digits. Use
+  `"0"` only for explicitly confirmed zero charges. Missing or null charges
+  require review. No parser, currency conversion or address matching runs.
+- Only `final_warehouse` at the exact target qualifies. A `terminal`,
+  `forwarder_warehouse` or `unknown` endpoint requires clarification.
+  `eligible_source_ids` describes offer scope alone. Check the aggregate
+  document verdict too. Both payers must be supplied for this comparison.
+  A review or failure withholds totals and ranking.
+- The party check compares each role across at least two usable names.
+  It preserves non-Latin letters. A missing role requires review. A known
+  disagreement takes precedence. Text equality cannot identify a legal entity.
+
+Use the original source IDs when attaching excerpts to an evidence packet.
+Keep the comparable count and the charge amounts as separate observations.
+Human review remains required even when all fields pass.

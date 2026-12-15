@@ -121,6 +121,34 @@ class QuoteTests(unittest.TestCase):
         self.assertEqual(result["lowest_source_ids"], ["A"])
         self.assertEqual(result["totals"]["A"], "1000000000000000000.000000")
 
+    def test_bilingual_eu_decision_card_through_registered_tool(self):
+        import anyio
+
+        from central_asia_caspian_compliance_server.server import mcp
+
+        path = Path(__file__).parents[1] / "examples/eu-shipment-decision-card/decision-card.json"
+        card = json.loads(path.read_text())
+        self.assertTrue(card["synthetic"])
+        packet = card["packet"]
+        reply = anyio.run(mcp.call_tool, "audit_trade_packet", {"packet": packet})
+        self.assertFalse(reply.is_error)
+        review = json.loads(reply.content[0].text)["quote_review"]
+        self.assertEqual(review["status"], "comparable")
+        self.assertEqual(review["totals"], {"A": "3550", "B": "3400"})
+        self.assertEqual(review["lowest_source_ids"], ["B"])
+
+        packet["quote_review"]["quotes"][0].update(card["unconfirmed_a"])
+        reply = anyio.run(mcp.call_tool, "audit_trade_packet", {"packet": packet})
+        self.assertFalse(reply.is_error)
+        review = json.loads(reply.content[0].text)["quote_review"]
+        self.assertEqual(review["status"], "needs_human_review")
+        self.assertEqual(
+            set(review["issues"]["A"]),
+            {"destination_mismatch", "final_delivery_unconfirmed", "extras_missing"},
+        )
+        self.assertNotIn("totals", review)
+        self.assertNotIn("lowest_source_ids", review)
+
     def test_registered_tool_withholds_the_ranking(self):
         import anyio
 

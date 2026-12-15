@@ -54,6 +54,8 @@ position.
 The [two-offer example](examples/corridor-quote-check-01/README.md#compare-two-supplied-offers)
 uses the same `audit_trade_packet` tool. Missing charges or incomplete
 document checks withhold the ranking for human review.
+The [China exporter / EU consignee card](examples/eu-shipment-decision-card/README.md)
+replays that rule with a fictional EU warehouse and a missing last-mile charge.
 The [Kuryk → Alat departure example](examples/kuryk-alat-departure-delay/README.md)
 shows what a synthetic shipment packet can and cannot establish about a delay.
 

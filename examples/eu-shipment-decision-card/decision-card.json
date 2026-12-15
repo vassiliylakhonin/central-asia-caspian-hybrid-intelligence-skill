@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "packet": {
+    "documents": [
+      {
+        "label": "SYN CONTRACT",
+        "type": "contract",
+        "date": "2027-01-01",
+        "hs_codes": [
+          "123456"
+        ],
+        "amount": "14300",
+        "currency": "USD",
+        "seller": "示例设备",
+        "buyer": "Example EU Consignee"
+      },
+      {
+        "label": "SYN INVOICE",
+        "type": "invoice",
+        "date": "2027-01-02",
+        "hs_codes": [
+          "123456"
+        ],
+        "amount": "14300",
+        "currency": "USD",
+        "seller": "示例设备",
+        "buyer": "Example EU Consignee"
+      }
+    ],
+    "incoterm": "CIP",
+    "freight_paid_by": "seller",
+    "insurance_paid_by": "seller",
+    "quote_review": {
+      "origin": "CN-PICKUP-01",
+      "shipment": "EU-SYN-01",
+      "destination": "EU-WH-01",
+      "currency": "USD",
+      "as_of": "2027-01-10",
+      "quotes": [
+        {
+          "source_id": "A",
+          "origin": "CN-PICKUP-01",
+          "shipment": "EU-SYN-01",
+          "destination": "EU-WH-01",
+          "currency": "USD",
+          "endpoint": "final_warehouse",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-31",
+          "base": "3100",
+          "extras": "450"
+        },
+        {
+          "source_id": "B",
+          "origin": "CN-PICKUP-01",
+          "shipment": "EU-SYN-01",
+          "destination": "EU-WH-01",
+          "currency": "USD",
+          "endpoint": "final_warehouse",
+          "valid_from": "2027-01-01",
+          "valid_until": "2027-01-31",
+          "base": "3400",
+          "extras": "0"
+        }
+      ]
+    }
+  },
+  "unconfirmed_a": {
+    "destination": "EU-TERM-01",
+    "endpoint": "terminal",
+    "extras": null
+  }
+}

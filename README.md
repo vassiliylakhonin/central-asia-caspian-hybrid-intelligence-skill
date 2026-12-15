@@ -42,7 +42,7 @@ GTTA is optional, not a prerequisite. When both skills are active, [GTTA supplie
 
 Loading this skill does not run either companion or authorize an action. AI drafts. Humans decide.
 
-This is a reasoning skill and decision framework, not a live intelligence feed. The included experimental MCP server implements three deterministic, data-free tools: `estimate_caspian_capacity` combines caller-supplied figures (each with a caller-stated source) into a capacity range, `draft_field_dd_checklist` returns a template of document requests and questions for local counsel, and `audit_trade_packet` cross-checks caller-supplied trade-document fields (HS codes, amounts, currencies, dates, named parties, Incoterms allocation) for internal consistency, with a per-field verdict and a worst-of aggregate that routes unverifiable fields to human review. Its screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
+This is a reasoning skill and decision framework, not a live intelligence feed. The included experimental MCP server implements four deterministic, data-free tools: `estimate_caspian_capacity` combines caller-supplied figures (each with a caller-stated source) into a capacity range, `draft_field_dd_checklist` returns a template of document requests and questions for local counsel, and `audit_trade_packet` cross-checks caller-supplied trade-document fields (HS codes, amounts, currencies, dates, named parties, Incoterms allocation) for internal consistency, with a per-field verdict and a worst-of aggregate that routes unverifiable fields to human review. `audit_departure_delay` compares one confirmed departure and one actual departure on the same shipment leg; weather alone does not establish a cause. Its screening tools still return `not_implemented`. It does not retrieve live intelligence, screen counterparties, or issue clearances.
 
 For `audit_trade_packet`, supply amounts as number strings with a dot for decimals
 (prefer `"1250.00"` with no grouping). Unambiguous three-digit grouping is
@@ -54,6 +54,10 @@ position.
 The [two-offer example](examples/corridor-quote-check-01/README.md#compare-two-supplied-offers)
 uses the same `audit_trade_packet` tool. Missing charges or incomplete
 document checks withhold the ranking for human review.
+The [China exporter / EU consignee card](examples/eu-shipment-decision-card/README.md)
+replays that rule with a fictional EU warehouse and a missing last-mile charge.
+The [Kuryk → Alat departure example](examples/kuryk-alat-departure-delay/README.md)
+shows what a synthetic shipment packet can and cannot establish about a delay.
 
 ## Start with the skill
 

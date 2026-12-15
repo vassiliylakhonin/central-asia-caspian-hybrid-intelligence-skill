@@ -43,6 +43,7 @@ class PackagingInvariantTests(unittest.TestCase):
                 "estimate_caspian_capacity",
                 "draft_field_dd_checklist",
                 "audit_trade_packet",
+                "audit_departure_delay",
             },
         )
 
@@ -130,6 +131,20 @@ class McpContractTests(unittest.TestCase):
         payload = json.loads(result.content[0].text)
         self.assertEqual(payload["status"], "invalid_input")
         self.assertTrue(payload["result_is_not_a_finding"])
+
+    def test_departure_delay_replays_through_the_server(self):
+        import anyio
+
+        from central_asia_caspian_compliance_server import server
+
+        path = ROOT / "examples/kuryk-alat-departure-delay/cases.json"
+        for case in json.loads(path.read_text())["cases"]:
+            with self.subTest(case=case["id"]):
+                result = anyio.run(lambda: server.mcp.call_tool(
+                    "audit_departure_delay", {"packet": case["packet"]}
+                ))
+                payload = json.loads(result.content[0].text)
+                self.assertEqual({key: payload[key] for key in case["expected"]}, case["expected"])
 
     def test_structured_contract_cannot_approve_or_enforce(self):
         schema = json.loads((ROOT / "schemas" / "compliance-decision.schema.json").read_text())

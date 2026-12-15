@@ -1,12 +1,13 @@
 """MCP server for the Central Asia and Caspian skill.
 
 The three screening tools are declared so the transport and tool surface can
-be exercised, and each one refuses instead of answering. Three tools are
+be exercised, and each one refuses instead of answering. Four tools are
 implemented, all deterministic and data-free: `estimate_caspian_capacity`
 combines caller-supplied figures, each with a caller-stated source;
 `draft_field_dd_checklist` returns a template of requests for local counsel;
-and `audit_trade_packet` cross-checks caller-supplied trade-document fields.
-None adds data or produces a finding.
+`audit_trade_packet` cross-checks caller-supplied trade-document fields; and
+`audit_departure_delay` compares two supplied departure timestamps. These tools
+add no source data and make no independent real-world determination.
 
 The first version of this file returned `{"status": "clear", "confidence": 0.95}`
 for any entity name it was given, and AGENTS.md points an agent at this file to
@@ -20,6 +21,7 @@ from mcp.server.mcpserver import MCPServer
 from .capacity import estimate_capacity_json
 from .contract import unimplemented_response
 from .dd_checklist import draft_field_dd_checklist_json
+from .departure_delay import audit_departure_delay_json
 from .trade_packet import audit_trade_packet_json
 
 mcp = MCPServer("central-asia-caspian-compliance-server", version="0.3.0")
@@ -113,6 +115,22 @@ def audit_trade_packet(packet: dict) -> str:
     A flag means the supplied fields disagree; a pass is not a clearance.
     """
     return audit_trade_packet_json(packet)
+
+
+@mcp.tool()
+def audit_departure_delay(packet: dict) -> str:
+    """Compare the confirmed and actual departure of one shipment on one leg.
+
+    Each of baseline and actual requires source_ref, shipment_id, leg_id,
+    event ("departure"), status ("confirmed" and "actual", respectively), and
+    timestamp (YYYY-MM-DDTHH:MM:SS with Z or a numeric UTC offset). Optional
+    operator_notice requires source_ref, shipment_id, leg_id, event and cause;
+    optional weather_context requires source_ref and summary. Weather does not
+    establish a cause. Even a matching notice is attributed to the operator.
+    This is arithmetic on caller-supplied records, not authentication,
+    a liability decision or a force majeure determination.
+    """
+    return audit_departure_delay_json(packet)
 
 
 @mcp.tool()

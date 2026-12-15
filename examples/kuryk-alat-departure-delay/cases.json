@@ -1,0 +1,95 @@
+{
+  "synthetic": true,
+  "route": "Kuryk → Alat",
+  "cases": [
+    {
+      "id": "weather-only",
+      "packet": {
+        "baseline": {
+          "shipment_id": "S01",
+          "leg_id": "V01",
+          "event": "departure",
+          "status": "confirmed",
+          "source_ref": "B01 / Confirmed departure",
+          "timestamp": "2026-11-18T14:00:00+05:00"
+        },
+        "actual": {
+          "shipment_id": "S01",
+          "leg_id": "V01",
+          "event": "departure",
+          "status": "actual",
+          "source_ref": "D01 / Actual departure",
+          "timestamp": "2026-11-19T08:00:00+05:00"
+        },
+        "weather_context": {
+          "source_ref": "W01 / Fictional weather snapshot",
+          "summary": "Strong wind near the original slot; no route-specific causal record."
+        }
+      },
+      "expected": {
+        "status": "delayed",
+        "offset_seconds": 64800,
+        "cause_status": "unconfirmed"
+      }
+    },
+    {
+      "id": "operator-attribution",
+      "packet": {
+        "baseline": {
+          "shipment_id": "S01",
+          "leg_id": "V01",
+          "event": "departure",
+          "status": "confirmed",
+          "source_ref": "B01 / Confirmed departure",
+          "timestamp": "2026-11-18T14:00:00+05:00"
+        },
+        "actual": {
+          "shipment_id": "S01",
+          "leg_id": "V01",
+          "event": "departure",
+          "status": "actual",
+          "source_ref": "D01 / Actual departure",
+          "timestamp": "2026-11-19T08:00:00+05:00"
+        },
+        "weather_context": {
+          "source_ref": "W01 / Fictional weather snapshot",
+          "summary": "Strong wind near the original slot; no route-specific causal record."
+        },
+        "operator_notice": {
+          "shipment_id": "S01",
+          "leg_id": "V01",
+          "event": "departure",
+          "source_ref": "N01 / Operator notice",
+          "cause": "Operator cited strong winds for the postponement."
+        }
+      },
+      "expected": {
+        "status": "delayed",
+        "offset_seconds": 64800,
+        "cause_status": "operator_attributed"
+      }
+    },
+    {
+      "id": "no-confirmed-baseline",
+      "packet": {
+        "actual": {
+          "shipment_id": "S01",
+          "leg_id": "V01",
+          "event": "departure",
+          "status": "actual",
+          "source_ref": "D01 / Actual departure",
+          "timestamp": "2026-11-19T08:00:00+05:00"
+        },
+        "weather_context": {
+          "source_ref": "W01 / Fictional weather snapshot",
+          "summary": "Strong wind near the original slot; no route-specific causal record."
+        }
+      },
+      "expected": {
+        "status": "needs_human_review",
+        "offset_seconds": null,
+        "cause_status": "not_assessed"
+      }
+    }
+  ]
+}

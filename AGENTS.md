@@ -166,10 +166,12 @@ Bar 3 tests the claim this repo is named for: that the vertical changes the *sub
 
 This repository contains an MCP transport skeleton, not an active screening or
 orchestration service.
-- **MCP Integration:** `src/central_asia_caspian_compliance_server/server.py` is a transport surface with three
+- **MCP Integration:** `src/central_asia_caspian_compliance_server/server.py` is a transport surface with four
   implemented deterministic, data-free tools: `estimate_caspian_capacity` combines caller-supplied figures (each with a
   caller-stated source) into a capacity range, `draft_field_dd_checklist` emits a template of requests for local
-  counsel, and `audit_trade_packet` cross-checks caller-supplied trade-document fields for internal consistency.
+  counsel, `audit_trade_packet` cross-checks caller-supplied trade-document fields for internal consistency, and
+  `audit_departure_delay` compares one confirmed and one actual departure for the same supplied leg. It does not
+  establish the cause of the delay from weather evidence alone.
   None adds data or produces a finding. The screening tools are declared but
   not implemented and every call returns `status: not_implemented`; never read a response from it as a screening result.
 - **Cross-region composition:** A workflow may load the sibling regional skill,

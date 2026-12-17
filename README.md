@@ -11,7 +11,7 @@ Give your agent a decision and, for a sourced memo, the records behind it. The s
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-[Worked examples](examples/README.md) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
+[Worked examples](examples/README.md) · [**eCMR D25A handoff case**](https://agendamcp.dpdns.org/research/ecmr-d25a-handoff) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
 
 ## See the questions it adds
 

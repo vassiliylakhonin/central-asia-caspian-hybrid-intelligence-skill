@@ -70,3 +70,44 @@ validation versus field preservation. Not a cross-border pilot, certification,
 proof of time savings or production compliance. To assess external value, use
 the confirmed participant profile and held-out consented sender/receiver
 pairs and compare with their existing reconciliation.
+
+## Package-linked receiving check
+
+**Evidence mode: illustrative source packet.** The separate local example
+`package_handoff.py` compares a sender's package-to-line checklist with a
+receiver's independently prepared scan/import crosswalk. It binds each list to
+the exact XML bytes via SHA-256 and checks each line's linked package count
+against the document. The operator must confirm the same stable
+`GlobalID` meaning on both sides. The flag below records that assumption;
+it does not prove that the authority is correct. With no confirmed profile,
+non-unique keys, missing links or stale XML binding, treat the result as
+review, not acceptance. Labels are opaque text, not a mandated GS1 format.
+
+Using the existing equal-mass XML pair, generate the synthetic link lists and
+run the check locally:
+
+```sh
+python -c 'import json; from test_package_handoff import evidence; print(json.dumps(evidence()))' > package-links.demo.json
+python package_handoff.py fixtures/equal_mass_unchanged_no_key/sender.xml \
+  fixtures/equal_mass_unchanged_no_key/receiver.xml package-links.demo.json \
+  --confirmed-profile d25a-global-id-package-links.v1
+python -m unittest -v test_package_handoff.py
+```
+
+The JSON input has two records, `sender` and `receiver`, each with
+`xml_sha256` and a `packages` list of `{"package_id": "...", "line_id": "..."}`
+objects. JSON output has a versioned schema label, status, explicit limitations
+and a `findings` array. Exit 0 means `match_in_scope`; exit 1 means
+`review`. A positive result means only that the **supplied** links agree.
+The checker does not scan labels, verify ownership or custody, authenticate
+exports, or rerun XSD or checks on weights and trade-party data. It must
+supplement, not replace, those checks.
+
+In the regression, two links swap line IDs, leaving equal weights and the
+same number of packages per line. On those **same XML bytes**, the existing
+line comparator reports no change under its agreed synthetic ordinal profile
+(and already asks for review if given no stable key). With the separate
+package-link evidence the new component reports both package IDs and their
+before/after line IDs. Unchanged associations pass even when scan order
+changes. This is a constructed example, not evidence of real scan accuracy
+or an operator's production acceptance rule.

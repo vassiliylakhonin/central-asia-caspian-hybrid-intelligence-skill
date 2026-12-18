@@ -4,7 +4,10 @@ from inspect_annex import inspect
 
 class ReferenceTests(unittest.TestCase):
     def test_annex_is_read_without_inference(self):
-        r=inspect(Path('Annex9.xml').read_bytes())
+        source = Path(__file__).with_name('Annex9.xml')
+        if not source.is_file():
+            self.skipTest('Annex9.xml is not bundled; see README.md for the optional public reference')
+        r = inspect(source.read_bytes())
         self.assertTrue(r["is_exact_public_annex9"])
         self.assertEqual(r["headers"]["document_id"],{"state":"present","value":"111111"})
         self.assertEqual(r["headers"]["consignee"],{"state":"present","value":"ConsigneeName0"})

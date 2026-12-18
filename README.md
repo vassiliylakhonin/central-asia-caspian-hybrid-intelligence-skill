@@ -1,8 +1,8 @@
 # Central Asia + Caspian
 
-**Draft decision memos on Central Asian and Caspian trade, banking, and energy.**
+**Research skill for Central Asia and the Caspian: trade, transport corridors, banking, and energy.**
 
-[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Reproduce a transport data check**](evals/specialist-lift/bns-transport/README.md) · [**Evaluation map**](evals/README.md)
+[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Replay an eCMR D25A handoff**](examples/ecmr-d25a-handoff/README.md) · [**Evaluation map**](evals/README.md)
 
 Give your agent a decision and, for a sourced memo, the records behind it. The skill asks it to trace transport routes, payment flows, and ownership links, then separate what the evidence supports from what might change the decision.
 
@@ -11,7 +11,7 @@ Give your agent a decision and, for a sourced memo, the records behind it. The s
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)](STATUS.md)
 
-[Worked examples](examples/README.md) · [**eCMR D25A handoff case**](https://agendamcp.dpdns.org/research/ecmr-d25a-handoff) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
+[Worked examples](examples/README.md) · [**Read the eCMR D25A case: when valid XML loses a carrier**](https://agendamcp.dpdns.org/research/ecmr-d25a-handoff?utm_source=github&utm_medium=referral&utm_campaign=central_asia_skill) · [Source guide](docs/source-guide.md) · [Evaluation status](STATUS.md)
 
 ## See the questions it adds
 

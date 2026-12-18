@@ -1,0 +1,176 @@
+"""Offline evidence check for package-to-goods-line associations, not XSD validation."""
+import argparse
+from collections import Counter
+from decimal import Decimal
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from lxml import etree
+from replay_d25a import R, cons, path, rows
+from validate_pairs import MAX_XML, parser
+
+MAX_EXPORT = 256 * 1024
+MAX_PACKAGES = 1000
+PROFILE = "d25a-global-id-package-links.v1"
+SCHEMA = "package-handoff-discrepancy.v1"
+
+
+def token(value):
+    return (isinstance(value, str) and 0 < len(value) <= 128
+            and value == value.strip() and value.isprintable())
+
+
+def unique_object(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("duplicate JSON key")
+        out[key] = value
+    return out
+
+
+def bounded_read(file, limit):
+    with file.open("rb") as handle:
+        data = handle.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("input exceeds limit")
+    return data
+
+
+def extract(xml):
+    root = etree.fromstring(xml, parser())
+    entries = root.findall(f"{{{R}}}SpecifiedSupplyChainConsignment")
+    if root.getroottree().docinfo.doctype or root.tag != f"{{{R}}}eCMR" or len(entries) != 1:
+        raise ValueError("not one local eCMR consignment")
+    c = cons(root)
+    references = c.findall(path("ID"))
+    if len(references) != 1 or not token(references[0].text):
+        raise ValueError("ambiguous consignment")
+    counts = {}
+    for line in rows(c):
+        id_nodes = line.findall(path("GlobalID"))
+        packages = line.findall(path("TransportLogisticsPackage"))
+        qty_nodes = line.findall(path("TransportLogisticsPackage/ItemQuantity"))
+        if len(id_nodes) != 1 or not token(id_nodes[0].text) or id_nodes[0].text in counts:
+            raise ValueError("ambiguous GlobalID")
+        if len(packages) != 1 or len(qty_nodes) != 1 or not qty_nodes[0].text or not re.fullmatch(
+                r"[0-9]{1,4}(?:\.0{1,6})?", qty_nodes[0].text):
+            raise ValueError("ambiguous package count")
+        count = int(Decimal(qty_nodes[0].text))
+        if count < 1 or count > MAX_PACKAGES:
+            raise ValueError("package count outside local profile")
+        counts[id_nodes[0].text] = count
+    if not counts or sum(counts.values()) > MAX_PACKAGES:
+        raise ValueError("package count outside local profile")
+    return references[0].text, counts
+
+
+def check(sender, receiver, evidence, *, confirmed_profile=None):
+    """Compare caller-supplied package links. No proof of physical custody or key authority."""
+    findings = []
+
+    def flag(code, **details):
+        findings.append(dict(code=code, **details))
+
+    def report():
+        return dict(schema=SCHEMA, status="review" if findings else "match_in_scope",
+                    validation_scope="package_to_goods_line_association_only",
+                    xml_schema_validation_performed=False, physical_custody_verified=False,
+                    findings=findings)
+
+    if confirmed_profile != PROFILE:
+        flag("identity.profile_unconfirmed")
+        return report()
+    if not isinstance(evidence, dict) or set(evidence) != {"sender", "receiver"}:
+        flag("evidence.invalid")
+        return report()
+    extracted, maps = {}, {}
+    for side, data in (("sender", sender), ("receiver", receiver)):
+        try:
+            if not isinstance(data, bytes) or len(data) > MAX_XML:
+                raise ValueError("invalid XML bytes")
+            reference, counts = extract(data)
+        except (ValueError, etree.XMLSyntaxError):
+            flag("xml.profile_invalid", side=side)
+            continue
+        extracted[side] = (reference, counts)
+        record = evidence[side]
+        if (not isinstance(record, dict) or set(record) != {"xml_sha256", "packages"}
+                or not isinstance(record["packages"], list)
+                or len(record["packages"]) > MAX_PACKAGES):
+            flag("evidence.invalid", side=side)
+            continue
+        if record["xml_sha256"] != sha256(data).hexdigest():
+            flag("evidence.xml_binding_mismatch", side=side)
+            continue
+        links = {}
+        invalid = False
+        for item in record["packages"]:
+            if (not isinstance(item, dict) or set(item) != {"package_id", "line_id"}
+                    or not all(token(item[k]) for k in ("package_id", "line_id"))):
+                flag("evidence.package_invalid", side=side)
+                invalid = True
+                continue
+            package, line = item["package_id"], item["line_id"]
+            if package in links:
+                flag("package.duplicate", side=side, package_id=package)
+                invalid = True
+                continue
+            links[package] = line
+        actual = Counter(links.values())
+        for line in sorted(actual.keys() | counts.keys()):
+            if line not in counts:
+                flag("line.unknown", side=side, line_id=line)
+            elif actual[line] != counts[line]:
+                flag("line.package_count_mismatch", side=side, line_id=line,
+                     declared=counts[line], linked=actual[line])
+        if not invalid:
+            maps[side] = links
+
+    if len(extracted) != 2:
+        return report()
+    if extracted["sender"][0] != extracted["receiver"][0]:
+        flag("consignment.reference_mismatch")
+        return report()
+    if extracted["sender"][1].keys() != extracted["receiver"][1].keys():
+        flag("line.key_set_changed")
+        return report()
+    if len(maps) == 2:
+        before, after = maps["sender"], maps["receiver"]
+        for package in sorted(before.keys() | after.keys()):
+            lhs, rhs = before.get(package), after.get(package)
+            if lhs is None:
+                flag("package.extra", package_id=package, receiver_line_id=rhs)
+            elif rhs is None:
+                flag("package.missing", package_id=package, sender_line_id=lhs)
+            elif lhs != rhs:
+                flag("package.line_reassigned", package_id=package, sender_line_id=lhs,
+                     receiver_line_id=rhs)
+    return report()
+
+
+def main():
+    cmd = argparse.ArgumentParser(description=__doc__)
+    cmd.add_argument("sender", type=Path)
+    cmd.add_argument("receiver", type=Path)
+    cmd.add_argument("package_links", type=Path)
+    cmd.add_argument("--confirmed-profile", choices=[PROFILE])
+    args = cmd.parse_args()
+    try:
+        result = check(bounded_read(args.sender, MAX_XML), bounded_read(args.receiver, MAX_XML),
+                       json.loads(bounded_read(args.package_links, MAX_EXPORT),
+                                  object_pairs_hook=unique_object),
+                       confirmed_profile=args.confirmed_profile)
+    except (OSError, ValueError, RecursionError):
+        result = dict(schema=SCHEMA, status="review",
+                      validation_scope="package_to_goods_line_association_only",
+                      xml_schema_validation_performed=False, physical_custody_verified=False,
+                      findings=[dict(code="input.invalid")])
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return int(result["status"] == "review")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

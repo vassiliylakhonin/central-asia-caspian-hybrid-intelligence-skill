@@ -22,6 +22,8 @@ jobs:
         run: python3 -m pip install 'lxml>=5,<7'
       - name: Reproduce synthetic eCMR fixture bytes and comparisons
         run: python3 -m unittest discover -s examples/ecmr-d25a-handoff -p 'test_offline_fixtures.py' -v
+      - name: Verify synthetic package-to-line handoff discrepancies
+        run: python3 -m unittest discover -s examples/ecmr-d25a-handoff -p 'test_package_handoff.py' -v
       - name: Reproduce the archived CIM/SMGS synthetic comparison
         working-directory: examples/cim-smgs-handoff
         run: |

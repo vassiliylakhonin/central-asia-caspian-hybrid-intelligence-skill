@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.vassiliylakhonin/central-asia-caspian-compliance-server -->
+
 # Central Asia + Caspian
 
 **Research skill for Central Asia and the Caspian: trade, transport corridors, banking, and energy.**

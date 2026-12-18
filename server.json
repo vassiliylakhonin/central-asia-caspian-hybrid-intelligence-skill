@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vassiliylakhonin/central-asia-caspian-compliance-server",
+  "title": "Central Asia & Caspian Intelligence",
+  "description": "Local MCP for Caspian capacity, trade-document consistency and confirmed departure-delay checks.",
+  "repository": {
+    "url": "https://github.com/vassiliylakhonin/central-asia-caspian-hybrid-intelligence-skill",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "central-asia-caspian-compliance-server",
+      "version": "0.3.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

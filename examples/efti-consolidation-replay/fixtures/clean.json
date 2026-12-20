@@ -1,0 +1,38 @@
+{
+  "source": [
+    {
+      "package_id": "DEMO-P01",
+      "source_consignment": "DEMO-A",
+      "gross_mass_kg": 60
+    },
+    {
+      "package_id": "DEMO-P02",
+      "source_consignment": "DEMO-B",
+      "gross_mass_kg": 40
+    }
+  ],
+  "consolidated_ecmr": [
+    {
+      "package_id": "DEMO-P01",
+      "source_consignment": "DEMO-A",
+      "gross_mass_kg": 60
+    },
+    {
+      "package_id": "DEMO-P02",
+      "source_consignment": "DEMO-B",
+      "gross_mass_kg": 40
+    }
+  ],
+  "efti_candidate": [
+    {
+      "package_id": "DEMO-P02",
+      "source_consignment": "DEMO-B",
+      "gross_mass_kg": 40
+    },
+    {
+      "package_id": "DEMO-P01",
+      "source_consignment": "DEMO-A",
+      "gross_mass_kg": 60
+    }
+  ]
+}

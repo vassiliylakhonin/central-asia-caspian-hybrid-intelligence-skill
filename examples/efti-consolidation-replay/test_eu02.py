@@ -32,6 +32,32 @@ class Eu02Test(unittest.TestCase):
                 self.assertEqual(result["package_lineage"], "match_in_scope")
                 self.assertFalse(result["efti_schema_validation_performed"])
 
+    def test_fintraffic_zero_padding_is_exact(self):
+        # Public efti-data-tools example: xsd/v0/examples/consignment-common.xml
+        # at c1523c5a24ca132375f99a5479c9878c55e50290. The baseline is synthetic.
+        one_kg = [dict(package_id="DEMO-P01", source_consignment="DEMO-A",
+                       gross_mass_kg=1)]
+        for literal, unit in [("1000.000000000000", "GRM"), ("1", "KGM")]:
+            with self.subTest(literal=literal):
+                result = verify_eu02(one_kg, one_kg, dict(
+                    self.export, eFTI41=literal, eFTI42=unit))
+                self.assertEqual(result["mass"], "match_in_scope")
+                self.assertEqual(result["package_lineage"], "not_verified")
+        changed = verify_eu02(one_kg, one_kg, dict(
+            self.export, eFTI41="1001.000000000000", eFTI42="GRM"))
+        self.assertIn({"code": "eu02.gross_mass_changed"}, changed["findings"])
+
+    def test_nonzero_precision_is_not_rounded(self):
+        for literal in ("100.0000001", "100.000000000001", "100.",
+                        "10000000000000000.000000000000"):
+            with self.subTest(literal=literal):
+                result = self.verify(dict(self.export, eFTI41=literal, eFTI42="KGM"))
+                self.assertEqual(result["mass"], "review")
+                self.assertIn({"code": "eu02.mass_or_unit_invalid"}, result["findings"])
+        # A supported sixth decimal remains significant.
+        result = self.verify(dict(self.export, eFTI41="100.000001000", eFTI42="KGM"))
+        self.assertIn({"code": "eu02.gross_mass_changed"}, result["findings"])
+
     def test_equal_mass_does_not_verify_links_without_operator_evidence(self):
         result = self.verify()
         self.assertEqual(result["mass"], "match_in_scope")

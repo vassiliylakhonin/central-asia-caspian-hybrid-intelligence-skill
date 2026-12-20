@@ -6,6 +6,7 @@ from reconcile import reconcile, valid_id
 
 _TO_KG = {"GRM": Fraction(1, 1000), "KGM": Fraction(1), "TNE": Fraction(1000)}
 _MASS = re.compile(r"[0-9]{1,16}(?:\.[0-9]{1,6})?")
+_PADDED_MASS = re.compile(r"([0-9]{1,16}\.[0-9]{6})0+")
 
 
 def verify_eu02(source, consolidated, export, operator_links=None):
@@ -35,6 +36,11 @@ def verify_eu02(source, consolidated, export, operator_links=None):
         flag("eu02.projection_invalid")
         return result
     value, unit = export["eFTI41"], export["eFTI42"]
+    if isinstance(value, str):
+        # Some exporters pad the decimal with zeros. Never round extra precision.
+        padded = _PADDED_MASS.fullmatch(value)
+        if padded:
+            value = padded.group(1)
     if (not isinstance(value, str) or not _MASS.fullmatch(value)
             or not isinstance(unit, str) or unit not in _TO_KG):
         flag("eu02.mass_or_unit_invalid")

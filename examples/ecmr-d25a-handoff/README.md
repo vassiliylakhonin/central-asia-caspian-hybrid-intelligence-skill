@@ -133,3 +133,28 @@ package-link evidence the new component reports both package IDs and their
 before/after line IDs. Unchanged associations pass even when scan order
 changes. This is a constructed example, not evidence of real scan accuracy
 or an operator's production acceptance rule.
+
+
+## What each check establishes
+
+The synthetic claim-audit tests keep the XML and package links matched, then
+remove only the carrier from the receiver's document. On that derived pair
+the package CLI still returns `match_in_scope`, while the separate field
+comparison returns `carrier.missing`. The passing control keeps the carrier.
+The checked-in `missing_carrier` replay independently documents this kind of
+omission on a pair accepted by the pinned XSDs; the new derived pair is
+not revalidated against those XSDs in offline CI.
+
+The second control keeps the exact archived, schema-accepted XML pair
+unchanged but withholds the receiver's package-link export. The package CLI
+returns `review` with `evidence.packages_missing` on the receiving side.
+That is **not verified**, not evidence of cargo loss. A matching hash binds
+the submitted list to XML bytes, not to an independent source of those links.
+
+Run just the two focused checks:
+
+```sh
+python -m unittest -v \
+  test_package_handoff.PackageHandoffTests.test_claim_stops_at_package_scope_when_receiver_drops_carrier \
+  test_package_handoff.PackageHandoffTests.test_claim_needs_separate_receiver_evidence_even_for_equal_replay_pair
+```

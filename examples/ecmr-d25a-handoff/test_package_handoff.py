@@ -65,10 +65,46 @@ class PackageHandoffTests(unittest.TestCase):
         self.e["receiver"]["packages"].pop()
         self.assertEqual(self.codes(), ["line.package_count_mismatch", "package.missing"])
 
+    def test_incomplete_links_do_not_create_a_count_mismatch(self):
+        for side in ("sender", "receiver"):
+            with self.subTest(side=side):
+                self.e = evidence()
+                self.e[side]["packages"][0].pop("line_id")
+                self.assertEqual(self.verify()["findings"], [
+                    {"code": "evidence.package_invalid", "side": side},
+                ])
+
     def test_duplicate_has_no_guessed_resolution(self):
         p = self.e["receiver"]["packages"]
         p.append(deepcopy(p[0]))
         self.assertEqual(self.codes(), ["package.duplicate"])
+
+    def test_invalid_row_cannot_hide_an_independent_excess(self):
+        packages = self.e["receiver"]["packages"]
+        packages[0].pop("line_id")
+        packages.append({"package_id": "DEMO-EXTRA", "line_id": "DEMO-ROW-2"})
+        self.assertEqual(self.verify()["findings"], [
+            {"code": "evidence.package_invalid", "side": "receiver"},
+            {"code": "line.package_count_mismatch", "side": "receiver",
+             "line_id": "DEMO-ROW-2", "declared": 12, "linked": 13},
+        ])
+
+    def test_conflicting_duplicate_is_not_assigned_by_input_order(self):
+        packages = self.e["receiver"]["packages"]
+        packages.append({**packages[0], "line_id": "DEMO-ROW-2"})
+        self.assertEqual(self.codes(), ["package.duplicate"])
+        packages.reverse()
+        self.assertEqual(self.codes(), ["package.duplicate"])
+
+    def test_one_unknown_row_cannot_explain_two_missing_links(self):
+        packages = self.e["receiver"]["packages"]
+        packages.pop()
+        packages[-1].pop("line_id")
+        self.assertEqual(self.codes(), ["evidence.package_invalid", "line.package_count_mismatch"])
+
+    def test_no_usable_rows_cannot_establish_counts(self):
+        self.e["receiver"]["packages"] = [{"package_id": "DEMO-UNASSIGNED"}]
+        self.assertEqual(self.codes(), ["evidence.package_invalid"])
 
     def test_replacement_same_count(self):
         self.e["receiver"]["packages"][0]["package_id"] = "DEMO-ADDED"
@@ -100,17 +136,41 @@ class PackageHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             json.loads('{"receiver": {}, "receiver": {}}', object_pairs_hook=unique_object)
 
-    def test_cli_outputs_status_and_exit_code(self):
+    def run_cli(self, expected_exit):
         with TemporaryDirectory() as tmp:
             links = Path(tmp) / "links.json"
-            for dropped in (False, True):
-                if dropped:
-                    self.e["receiver"]["packages"].pop()
-                links.write_text(json.dumps(self.e), encoding="utf-8")
-                r = subprocess.run([sys.executable, str(HERE / "package_handoff.py"),
-                                    str(SENDER), str(RECEIVER), str(links),
-                                    "--confirmed-profile", PROFILE],
-                                   text=True, capture_output=True, check=False)
-                self.assertEqual(r.returncode, int(dropped), r.stderr)
-                self.assertEqual(json.loads(r.stdout)["status"],
-                                 "review" if dropped else "match_in_scope")
+            links.write_text(json.dumps(self.e), encoding="utf-8")
+            run = subprocess.run([sys.executable, str(HERE / "package_handoff.py"),
+                                  str(SENDER), str(RECEIVER), str(links),
+                                  "--confirmed-profile", PROFILE],
+                                 text=True, capture_output=True, check=False)
+            self.assertEqual(run.returncode, expected_exit, run.stderr)
+            return json.loads(run.stdout)
+
+    def test_cli_outputs_status_and_exit_code(self):
+        self.assertEqual(self.run_cli(0)["status"], "match_in_scope")
+        self.e["receiver"]["packages"].pop()
+        self.assertEqual(self.run_cli(1)["status"], "review")
+
+    def test_cli_distinguishes_missing_evidence_from_reassignment(self):
+        for side in ("sender", "receiver"):
+            for case in ("absent", "omitted", "empty", "null"):
+                with self.subTest(side=side, case=case):
+                    self.e = evidence()
+                    if case == "absent":
+                        del self.e[side]
+                    elif case == "omitted":
+                        del self.e[side]["packages"]
+                    else:
+                        self.e[side]["packages"] = [] if case == "empty" else None
+                    report = self.run_cli(1)
+                    self.assertEqual(report["status"], "review")
+                    self.assertEqual(report["findings"], [
+                        {"code": "evidence.packages_missing", "side": side},
+                    ])
+
+        self.e = evidence()
+        links = self.e["receiver"]["packages"]
+        links[0]["line_id"], links[12]["line_id"] = links[12]["line_id"], links[0]["line_id"]
+        self.assertEqual([f["code"] for f in self.run_cli(1)["findings"]],
+                         ["package.line_reassigned"] * 2)

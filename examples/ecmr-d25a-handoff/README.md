@@ -103,6 +103,14 @@ The checker does not scan labels, verify ownership or custody, authenticate
 exports, or rerun XSD or checks on weights and trade-party data. It must
 supplement, not replace, those checks.
 
+An absent side or an absent, null or empty package list yields
+`evidence.packages_missing` with the affected side. Request that export before
+comparing links. An invalid row or duplicate ID can explain a shortfall of
+one. A count discrepancy is reported only when it still holds for every
+possible placement of those links. With two usable lists, `package.missing` identifies a sender ID
+absent from the receiver list and `package.line_reassigned` identifies a
+changed association. All of these cases return `review`.
+
 In the regression, two links swap line IDs, leaving equal weights and the
 same number of packages per line. On those **same XML bytes**, the existing
 line comparator reports no change under its agreed synthetic ordinal profile

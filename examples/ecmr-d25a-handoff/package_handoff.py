@@ -83,7 +83,7 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
     if confirmed_profile != PROFILE:
         flag("identity.profile_unconfirmed")
         return report()
-    if not isinstance(evidence, dict) or set(evidence) != {"sender", "receiver"}:
+    if not isinstance(evidence, dict) or set(evidence) - {"sender", "receiver"}:
         flag("evidence.invalid")
         return report()
     extracted, maps = {}, {}
@@ -96,37 +96,52 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
             flag("xml.profile_invalid", side=side)
             continue
         extracted[side] = (reference, counts)
-        record = evidence[side]
-        if (not isinstance(record, dict) or set(record) != {"xml_sha256", "packages"}
-                or not isinstance(record["packages"], list)
-                or len(record["packages"]) > MAX_PACKAGES):
+        record = evidence.get(side)
+        if record is None:
+            flag("evidence.packages_missing", side=side)
+            continue
+        if not isinstance(record, dict) or set(record) not in ({"xml_sha256"}, {"xml_sha256", "packages"}):
             flag("evidence.invalid", side=side)
             continue
         if record["xml_sha256"] != sha256(data).hexdigest():
             flag("evidence.xml_binding_mismatch", side=side)
             continue
+        packages = record.get("packages")
+        if packages is None or packages == []:
+            flag("evidence.packages_missing", side=side)
+            continue
+        if not isinstance(packages, list) or len(packages) > MAX_PACKAGES:
+            flag("evidence.invalid", side=side)
+            continue
         links = {}
-        invalid = False
-        for item in record["packages"]:
+        invalid_rows = 0
+        duplicates = set()
+        for item in packages:
             if (not isinstance(item, dict) or set(item) != {"package_id", "line_id"}
                     or not all(token(item[k]) for k in ("package_id", "line_id"))):
                 flag("evidence.package_invalid", side=side)
-                invalid = True
+                invalid_rows += 1
                 continue
             package, line = item["package_id"], item["line_id"]
-            if package in links:
+            if package in links or package in duplicates:
                 flag("package.duplicate", side=side, package_id=package)
-                invalid = True
+                links.pop(package, None)
+                duplicates.add(package)
                 continue
             links[package] = line
+        if not links:
+            continue
         actual = Counter(links.values())
+        # Each rejected row or ambiguous ID could account for at most one
+        # missing link. An excess of distinct usable IDs is still provable.
+        unresolved = invalid_rows + len(duplicates)
         for line in sorted(actual.keys() | counts.keys()):
             if line not in counts:
                 flag("line.unknown", side=side, line_id=line)
-            elif actual[line] != counts[line]:
+            elif not actual[line] <= counts[line] <= actual[line] + unresolved:
                 flag("line.package_count_mismatch", side=side, line_id=line,
                      declared=counts[line], linked=actual[line])
-        if not invalid:
+        if not unresolved:
             maps[side] = links
 
     if len(extracted) != 2:

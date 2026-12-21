@@ -4,6 +4,13 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- eCMR handoff: compare gross weight by confirmed goods-line `GlobalID` so that
+  swapping two IDs is detected even when positional totals do not change (#84).
+- eCMR handoff: retain confirmed package reassignments alongside incomplete
+  evidence. Ambiguous links stay unconfirmed; a partial export does not
+  establish that cargo was lost (#85).
+- These checks were verified on synthetic fixtures, not on production exports.
+
 ## 1.0.1 (2026-12-09)
 
 - Pin source-reviewed EBRD funding claims and require re-review when the claims change. Separate estimated infrastructure needs from committed financing; reject incompatible capacity units and compare constraints before rounding.

@@ -287,3 +287,37 @@ class PackageHandoffTests(unittest.TestCase):
         links[0]["line_id"], links[12]["line_id"] = links[12]["line_id"], links[0]["line_id"]
         self.assertEqual([f["code"] for f in self.run_cli(1)["findings"]],
                          ["package.line_reassigned"] * 2)
+
+
+    def test_claim_stops_at_package_scope_when_receiver_drops_carrier(self):
+        # Same fictional consignment + scan links in both trials. Deliberately
+        # vary only carrier presence; a narrow CLI match is not handoff acceptance.
+        sender = etree.fromstring(self.xml[0])
+        receiver = deepcopy(sender)
+        control = self.run_cli(0, pair=(sender, receiver))
+        c = cons(receiver)
+        c.remove(c.find(path("CarrierTradeParty")))
+        narrow_result = self.run_cli(0, pair=(sender, receiver))
+        self.assertEqual(narrow_result, control)
+        self.assertEqual(narrow_result["status"], "match_in_scope")
+        self.assertFalse(narrow_result["xml_schema_validation_performed"])
+        self.assertFalse(narrow_result["physical_custody_verified"])
+        with TemporaryDirectory() as tmp:
+            left, right = Path(tmp) / "left.xml", Path(tmp) / "right.xml"
+            left.write_bytes(etree.tostring(sender))
+            right.write_bytes(etree.tostring(receiver))
+            self.assertEqual(compare(left, left, agreed_line_key=SYNTHETIC_STABLE_KEY), [])
+            self.assertEqual(compare(left, right, agreed_line_key=SYNTHETIC_STABLE_KEY),
+                             ["carrier.missing"])
+
+    def test_claim_needs_separate_receiver_evidence_even_for_equal_replay_pair(self):
+        # The exact XML fixture pair was accepted by the archived XSD replay.
+        # It still cannot tell us how packages were associated by the receiver.
+        self.assertEqual(compare(SENDER, RECEIVER, agreed_line_key=SYNTHETIC_STABLE_KEY), [])
+        self.assertEqual(self.run_cli(0)["status"], "match_in_scope")
+        del self.e["receiver"]
+        withheld = self.run_cli(1)
+        self.assertEqual(withheld["status"], "review")
+        self.assertEqual(withheld["findings"],
+                         [{"code": "evidence.packages_missing", "side": "receiver"}])
+        self.assertFalse(withheld["physical_custody_verified"])

@@ -100,6 +100,7 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
         flag("evidence.invalid")
         return report()
     extracted, maps = {}, {}
+    complete = set()
     for side, data in (("sender", sender), ("receiver", receiver)):
         try:
             if not isinstance(data, bytes) or len(data) > MAX_XML:
@@ -129,11 +130,18 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
         links = {}
         invalid_rows = 0
         duplicates = set()
+        malformed_ids = set()
+        unidentified_row = False
         for item in packages:
             if (not isinstance(item, dict) or set(item) != {"package_id", "line_id"}
                     or not all(token(item[k]) for k in ("package_id", "line_id"))):
                 flag("evidence.package_invalid", side=side)
                 invalid_rows += 1
+                package = item.get("package_id") if isinstance(item, dict) else None
+                if token(package):
+                    malformed_ids.add(package)
+                else:
+                    unidentified_row = True
                 continue
             package, line = item["package_id"], item["line_id"]
             if package in links or package in duplicates:
@@ -142,6 +150,10 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
                 duplicates.add(package)
                 continue
             links[package] = line
+        # A malformed row with a recognizable ID makes that ID ambiguous,
+        # including when another row supplies a syntactically valid link.
+        for package in malformed_ids:
+            links.pop(package, None)
         if not links:
             continue
         actual = Counter(links.values())
@@ -154,8 +166,10 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
             elif not actual[line] <= counts[line] <= actual[line] + unresolved:
                 flag("line.package_count_mismatch", side=side, line_id=line,
                      declared=counts[line], linked=actual[line])
-        if not unresolved:
+        if not unidentified_row:
             maps[side] = links
+        if not unresolved:
+            complete.add(side)
 
     if len(extracted) != 2:
         return report()
@@ -167,7 +181,7 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
     if sent_kg.keys() != received_kg.keys():
         flag("line.key_set_changed")
         return report()
-    if len(maps) == 2:
+    if len(complete) == 2:
         for line in sorted(sent_kg):
             lhs, rhs = sent_kg[line], received_kg[line]
             if lhs is None or rhs is None:
@@ -175,14 +189,18 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
             elif lhs != rhs:
                 flag("line.gross_weight_changed", line_id=line,
                      sender_kg=format(lhs, "f"), receiver_kg=format(rhs, "f"))
+    if len(maps) == 2:
         before, after = maps["sender"], maps["receiver"]
-        for package in sorted(before.keys() | after.keys()):
+        both_complete = len(complete) == 2
+        # With incomplete exports compare only independently identified links.
+        keys = before.keys() | after.keys() if both_complete else before.keys() & after.keys()
+        for package in sorted(keys):
             lhs, rhs = before.get(package), after.get(package)
             if lhs is None:
                 flag("package.extra", package_id=package, receiver_line_id=rhs)
             elif rhs is None:
                 flag("package.missing", package_id=package, sender_line_id=lhs)
-            elif lhs != rhs:
+            elif lhs != rhs and (both_complete or (lhs in sent_kg and rhs in received_kg)):
                 flag("package.line_reassigned", package_id=package, sender_line_id=lhs,
                      receiver_line_id=rhs)
     return report()

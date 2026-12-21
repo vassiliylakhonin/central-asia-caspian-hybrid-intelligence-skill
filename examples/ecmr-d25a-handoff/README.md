@@ -102,7 +102,7 @@ and gross weights by line ID. Exit 1 means `review`. Run XSD validation and
 trade-party checks separately. The checker cannot authenticate exports,
 scan labels or establish custody.
 
-With two usable link maps, matching consignment references and the same
+With two complete, usable link maps, matching consignment references and the same
 unique, confirmed `GlobalID` set, the CLI compares each line's
 `GrossWeightMeasure` in KGM by ID, independently of row order and
 `SequenceNumeric`. Swapping IDs between 100 kg and 200 kg lines produces
@@ -115,9 +115,15 @@ An absent side or an absent, null or empty package list yields
 `evidence.packages_missing` with the affected side. Request that export before
 comparing links. An invalid row or duplicate ID can explain a shortfall of
 one. A count discrepancy is reported only when it still holds for every
-possible placement of those links. With two usable lists, `package.missing` identifies a sender ID
-absent from the receiver list and `package.line_reassigned` identifies a
-changed association. All of these cases return `review`.
+possible placement of those links. With both lists complete,
+`package.missing` identifies a sender ID absent from the receiver list and
+`package.extra` marks the reverse. With a partially usable list, compare only
+unambiguous package IDs present on both sides with confirmed line IDs.
+An invalid or duplicated record excludes its package ID from that comparison.
+If an invalid row has no usable package ID, do not compare associations for
+that export: it might refer to any listed package. A confirmed reassignment
+can otherwise be reported alongside an incomplete export. None of this
+establishes physical loss, and these cases return `review`.
 
 In the regression, two links swap line IDs, leaving equal weights and the
 same number of packages per line. On those **same XML bytes**, the existing

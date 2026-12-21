@@ -76,6 +76,53 @@ class PackageHandoffTests(unittest.TestCase):
                     {"code": "evidence.package_invalid", "side": side},
                 ])
 
+    def test_cli_partial_export_retains_independently_proven_reassignments(self):
+        for side in ("sender", "receiver"):
+            with self.subTest(side=side):
+                self.e = evidence()
+                links = self.e["receiver"]["packages"]
+                links[0]["line_id"], links[12]["line_id"] = links[12]["line_id"], links[0]["line_id"]
+                broken = self.e[side]["packages"][1]
+                broken.pop("line_id")
+                report = self.run_cli(1)
+                self.assertEqual(report["status"], "review")
+                self.assertEqual(report["findings"], [
+                    {"code": "evidence.package_invalid", "side": side},
+                    {"code": "package.line_reassigned", "package_id": "DEMO-PKG-1-01",
+                     "sender_line_id": "DEMO-ROW-1", "receiver_line_id": "DEMO-ROW-2"},
+                    {"code": "package.line_reassigned", "package_id": "DEMO-PKG-2-01",
+                     "sender_line_id": "DEMO-ROW-2", "receiver_line_id": "DEMO-ROW-1"},
+                ])
+
+    def test_cli_excludes_ambiguous_id_but_keeps_other_reassignment(self):
+        for bad_line in (None, "DEMO-ROW-1"):
+            for reverse in (False, True):
+                with self.subTest(bad_line=bad_line, reverse=reverse):
+                    self.e = evidence()
+                    links = self.e["receiver"]["packages"]
+                    links[0]["line_id"], links[12]["line_id"] = links[12]["line_id"], links[0]["line_id"]
+                    extra = {"package_id": links[0]["package_id"]}
+                    if bad_line is not None:
+                        extra["line_id"] = bad_line
+                    links.append(extra)
+                    if reverse:
+                        links.reverse()
+                    findings = self.run_cli(1)["findings"]
+                    self.assertEqual(findings[0]["code"], "evidence.package_invalid" if bad_line is None
+                                     else "package.duplicate")
+                    self.assertEqual(findings[1:], [
+                        {"code": "package.line_reassigned", "package_id": "DEMO-PKG-2-01",
+                         "sender_line_id": "DEMO-ROW-2", "receiver_line_id": "DEMO-ROW-1"},
+                    ])
+
+    def test_cli_unidentifiable_row_does_not_assert_other_associations(self):
+        links = self.e["receiver"]["packages"]
+        links[0]["line_id"], links[12]["line_id"] = links[12]["line_id"], links[0]["line_id"]
+        links[1].pop("package_id")
+        self.assertEqual(self.run_cli(1)["findings"], [
+            {"code": "evidence.package_invalid", "side": "receiver"},
+        ])
+
     def test_duplicate_has_no_guessed_resolution(self):
         p = self.e["receiver"]["packages"]
         p.append(deepcopy(p[0]))

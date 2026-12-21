@@ -97,11 +97,19 @@ python -m unittest -v test_package_handoff.py
 The JSON input has two records, `sender` and `receiver`, each with
 `xml_sha256` and a `packages` list of `{"package_id": "...", "line_id": "..."}`
 objects. JSON output has a versioned schema label, status, explicit limitations
-and a `findings` array. Exit 0 means `match_in_scope`; exit 1 means
-`review`. A positive result means only that the **supplied** links agree.
-The checker does not scan labels, verify ownership or custody, authenticate
-exports, or rerun XSD or checks on weights and trade-party data. It must
-supplement, not replace, those checks.
+and a `findings` array. Exit 0 means `match_in_scope` for the supplied links
+and gross weights by line ID. Exit 1 means `review`. Run XSD validation and
+trade-party checks separately. The checker cannot authenticate exports,
+scan labels or establish custody.
+
+With two usable link maps, matching consignment references and the same
+unique, confirmed `GlobalID` set, the CLI compares each line's
+`GrossWeightMeasure` in KGM by ID, independently of row order and
+`SequenceNumeric`. Swapping IDs between 100 kg and 200 kg lines produces
+two `line.gross_weight_changed` findings even when the total and links agree.
+Decimal spellings such as `100` and `100.000` compare equal. A missing,
+ambiguous or unsupported weight yields `line.gross_weight_unconfirmed`
+without asserting a mass change or suppressing package findings.
 
 An absent side or an absent, null or empty package list yields
 `evidence.packages_missing` with the affected side. Request that export before

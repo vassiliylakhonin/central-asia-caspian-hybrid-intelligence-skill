@@ -1,4 +1,4 @@
-"""Offline evidence check for package-to-goods-line associations, not XSD validation."""
+"""Check package links and gross weights by confirmed goods-line ID offline."""
 import argparse
 from collections import Counter
 from decimal import Decimal
@@ -15,6 +15,7 @@ MAX_EXPORT = 256 * 1024
 MAX_PACKAGES = 1000
 PROFILE = "d25a-global-id-package-links.v1"
 SCHEMA = "package-handoff-discrepancy.v1"
+SCOPE = "package_to_goods_line_association_and_gross_weight_by_global_id"
 
 
 def token(value):
@@ -39,6 +40,17 @@ def bounded_read(file, limit):
     return data
 
 
+def gross_kg(line):
+    measures = line.findall(path("GrossWeightMeasure"))
+    if len(measures) != 1 or len(measures[0]) or measures[0].get("unitCode") != "KGM":
+        return None
+    text = (measures[0].text or "").strip()
+    # Use the XSD decimal spelling only. Decimal also accepts exponents and NaN.
+    if not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", text):
+        return None
+    return Decimal(text)
+
+
 def extract(xml):
     root = etree.fromstring(xml, parser())
     entries = root.findall(f"{{{R}}}SpecifiedSupplyChainConsignment")
@@ -48,7 +60,7 @@ def extract(xml):
     references = c.findall(path("ID"))
     if len(references) != 1 or not token(references[0].text):
         raise ValueError("ambiguous consignment")
-    counts = {}
+    counts, weights = {}, {}
     for line in rows(c):
         id_nodes = line.findall(path("GlobalID"))
         packages = line.findall(path("TransportLogisticsPackage"))
@@ -62,13 +74,14 @@ def extract(xml):
         if count < 1 or count > MAX_PACKAGES:
             raise ValueError("package count outside local profile")
         counts[id_nodes[0].text] = count
+        weights[id_nodes[0].text] = gross_kg(line)
     if not counts or sum(counts.values()) > MAX_PACKAGES:
         raise ValueError("package count outside local profile")
-    return references[0].text, counts
+    return references[0].text, counts, weights
 
 
 def check(sender, receiver, evidence, *, confirmed_profile=None):
-    """Compare caller-supplied package links. No proof of physical custody or key authority."""
+    """Compare links and gross weights. No proof of physical custody or key authority."""
     findings = []
 
     def flag(code, **details):
@@ -76,7 +89,7 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
 
     def report():
         return dict(schema=SCHEMA, status="review" if findings else "match_in_scope",
-                    validation_scope="package_to_goods_line_association_only",
+                    validation_scope=SCOPE,
                     xml_schema_validation_performed=False, physical_custody_verified=False,
                     findings=findings)
 
@@ -91,11 +104,11 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
         try:
             if not isinstance(data, bytes) or len(data) > MAX_XML:
                 raise ValueError("invalid XML bytes")
-            reference, counts = extract(data)
+            reference, counts, weights = extract(data)
         except (ValueError, etree.XMLSyntaxError):
             flag("xml.profile_invalid", side=side)
             continue
-        extracted[side] = (reference, counts)
+        extracted[side] = (reference, weights)
         record = evidence.get(side)
         if record is None:
             flag("evidence.packages_missing", side=side)
@@ -146,13 +159,22 @@ def check(sender, receiver, evidence, *, confirmed_profile=None):
 
     if len(extracted) != 2:
         return report()
-    if extracted["sender"][0] != extracted["receiver"][0]:
+    sender_ref, sent_kg = extracted["sender"]
+    receiver_ref, received_kg = extracted["receiver"]
+    if sender_ref != receiver_ref:
         flag("consignment.reference_mismatch")
         return report()
-    if extracted["sender"][1].keys() != extracted["receiver"][1].keys():
+    if sent_kg.keys() != received_kg.keys():
         flag("line.key_set_changed")
         return report()
     if len(maps) == 2:
+        for line in sorted(sent_kg):
+            lhs, rhs = sent_kg[line], received_kg[line]
+            if lhs is None or rhs is None:
+                flag("line.gross_weight_unconfirmed", line_id=line)
+            elif lhs != rhs:
+                flag("line.gross_weight_changed", line_id=line,
+                     sender_kg=format(lhs, "f"), receiver_kg=format(rhs, "f"))
         before, after = maps["sender"], maps["receiver"]
         for package in sorted(before.keys() | after.keys()):
             lhs, rhs = before.get(package), after.get(package)
@@ -180,7 +202,7 @@ def main():
                        confirmed_profile=args.confirmed_profile)
     except (OSError, ValueError, RecursionError):
         result = dict(schema=SCHEMA, status="review",
-                      validation_scope="package_to_goods_line_association_only",
+                      validation_scope=SCOPE,
                       xml_schema_validation_performed=False, physical_custody_verified=False,
                       findings=[dict(code="input.invalid")])
     print(json.dumps(result, indent=2, sort_keys=True))

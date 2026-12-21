@@ -8,8 +8,10 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from lxml import etree
+
 from package_handoff import PROFILE, SCHEMA, check, unique_object
-from replay_d25a import SYNTHETIC_STABLE_KEY, compare
+from replay_d25a import SYNTHETIC_STABLE_KEY, compare, cons, path, rows
 
 HERE = Path(__file__).resolve().parent
 PAIR = HERE / "fixtures" / "equal_mass_unchanged_no_key"
@@ -136,16 +138,80 @@ class PackageHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             json.loads('{"receiver": {}, "receiver": {}}', object_pairs_hook=unique_object)
 
-    def run_cli(self, expected_exit):
+    def run_cli(self, expected_exit, *, pair=None, confirmed=True):
         with TemporaryDirectory() as tmp:
+            sender, receiver = SENDER, RECEIVER
+            if pair is not None:
+                sender, receiver = Path(tmp) / "sender.xml", Path(tmp) / "receiver.xml"
+                for side, file, root in zip(("sender", "receiver"), (sender, receiver), pair):
+                    data = etree.tostring(root)
+                    file.write_bytes(data)
+                    self.e[side]["xml_sha256"] = sha256(data).hexdigest()
             links = Path(tmp) / "links.json"
             links.write_text(json.dumps(self.e), encoding="utf-8")
+            flags = ["--confirmed-profile", PROFILE] if confirmed else []
             run = subprocess.run([sys.executable, str(HERE / "package_handoff.py"),
-                                  str(SENDER), str(RECEIVER), str(links),
-                                  "--confirmed-profile", PROFILE],
+                                  str(sender), str(receiver), str(links), *flags],
                                  text=True, capture_output=True, check=False)
-            self.assertEqual(run.returncode, expected_exit, run.stderr)
+            self.assertEqual(run.returncode, expected_exit, run.stderr or run.stdout)
             return json.loads(run.stdout)
+
+    def weighted_pair(self):
+        sender = etree.fromstring(self.xml[0])
+        for row, kg in zip(rows(cons(sender)), ("100", "200")):
+            row.find(path("GrossWeightMeasure")).text = kg
+        return sender, deepcopy(sender)
+
+    def test_cli_weight_follows_global_id_when_sequence_totals_and_links_match(self):
+        sender, receiver = self.weighted_pair()
+        a, b = (row.find(path("GlobalID")) for row in rows(cons(receiver)))
+        a.text, b.text = b.text, a.text
+        report = self.run_cli(1, pair=(sender, receiver))
+        self.assertEqual(report["status"], "review")
+        self.assertEqual(report["findings"], [
+            {"code": "line.gross_weight_changed", "line_id": "DEMO-ROW-1",
+             "sender_kg": "100", "receiver_kg": "200"},
+            {"code": "line.gross_weight_changed", "line_id": "DEMO-ROW-2",
+             "sender_kg": "200", "receiver_kg": "100"},
+        ])
+
+    def test_cli_reordered_rows_and_equivalent_decimals(self):
+        sender, receiver = self.weighted_pair()
+        first = rows(cons(receiver))[0]
+        first.find(path("GrossWeightMeasure")).text = "100.00000"
+        cons(receiver).append(first)
+        self.e["receiver"]["packages"].reverse()
+        result = self.run_cli(0, pair=(sender, receiver))
+        self.assertEqual(result["status"], "match_in_scope")
+        self.assertEqual(result["findings"], [])
+
+    def test_cli_weight_requires_confirmed_unique_ids(self):
+        sender, receiver = self.weighted_pair()
+        first, second = rows(cons(receiver))
+        first.find(path("GrossWeightMeasure")).text = "150"
+        pair = sender, receiver
+        self.assertEqual(self.run_cli(1, pair=pair, confirmed=False)["findings"],
+                         [{"code": "identity.profile_unconfirmed"}])
+        key = first.find(path("GlobalID"))
+        key.text = second.findtext(path("GlobalID"))
+        for case in ("duplicate", "absent"):
+            with self.subTest(case=case):
+                if case == "absent":
+                    first.remove(key)
+                self.assertEqual(self.run_cli(1, pair=pair)["findings"],
+                                 [{"code": "xml.profile_invalid", "side": "receiver"}])
+
+    def test_cli_unsupported_mass_does_not_hide_reassigned_packages(self):
+        sender, receiver = self.weighted_pair()
+        kg = rows(cons(receiver))[0].find(path("GrossWeightMeasure"))
+        kg.set("unitCode", "TNE")
+        kg.text = "0.1"
+        links = self.e["receiver"]["packages"]
+        links[0]["line_id"], links[12]["line_id"] = links[12]["line_id"], links[0]["line_id"]
+        result = self.run_cli(1, pair=(sender, receiver))
+        self.assertEqual([f["code"] for f in result["findings"]],
+                         ["line.gross_weight_unconfirmed", "package.line_reassigned",
+                          "package.line_reassigned"])
 
     def test_cli_outputs_status_and_exit_code(self):
         self.assertEqual(self.run_cli(0)["status"], "match_in_scope")

@@ -11,6 +11,8 @@ schema-only bundle may be packaged differently.
 
 [Read the published eCMR D25A handoff case study](<https://agendamcp.dpdns.org/research/ecmr-d25a-handoff?utm_source=github&utm_medium=referral&utm_campaign=ecmr_d25a_case>) for a walkthrough of why schema validity alone cannot prove that a transport document survived the handoff intact.
 
+For a step-by-step record of what each handoff proves and what is still missing, use the [scoped acceptance checklist](ACCEPTANCE.md).
+
 ## Results
 
 | Cases | Schema only | Schema + handoff comparison |

@@ -2,6 +2,8 @@
 
 import json
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 from lxml import etree as E
@@ -13,9 +15,13 @@ from replay_d25a import (
     SYNTHETIC_STABLE_KEY,
     UNCONFIRMED_LINE_KEY_CASES,
     VERSION,
+    R,
     compare,
+    cons,
     doc,
     mutate,
+    path,
+    rows,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -77,3 +83,71 @@ class OfflineFixtureTests(unittest.TestCase):
                         ),
                         [],
                     )
+
+    def test_acceptance_checklist_stages_are_not_interchangeable(self):
+        # These are archived XSD results, not new schema validations. A field
+        # comparison replays an existing segment; there is no authority receipt.
+        archived = {
+            row["case"]: row
+            for row in json.loads((ROOT / "results.json").read_text(encoding="utf-8"))["results"]
+        }
+        for name, key, findings in (
+            ("unchanged", SYNTHETIC_STABLE_KEY, []),
+            ("missing_carrier", SYNTHETIC_STABLE_KEY, ["carrier.missing"]),
+            ("line_lost", SYNTHETIC_STABLE_KEY, ["goods.set"]),
+            ("equal_mass_unchanged_no_key", None, ["goods.line_identity_unconfirmed"]),
+        ):
+            with self.subTest(case=name):
+                record = archived[name]
+                self.assertEqual(record["sender_schema"], "valid_for_supplied_xsd")
+                self.assertEqual(record["receiver_schema"], "valid_for_supplied_xsd")
+                folder = FIXTURES / name
+                self.assertEqual(compare(folder / "sender.xml", folder / "receiver.xml",
+                                         agreed_line_key=key), findings)
+        # Manually verify the checklist's worked control values from each
+        # actual fixture independently. The comparator does not check header ID.
+        for side in ("sender", "receiver"):
+            root = E.parse(str(FIXTURES / "unchanged" / f"{side}.xml")).getroot()
+            c = cons(root)
+            self.assertEqual(root.findtext(f"{{{R}}}ExchangedDocument/" + path("ID")),
+                             "DEMO-001")
+            self.assertEqual(c.findtext(path("ID")), "DEMO-CONS-001")
+            self.assertEqual([c.findtext(path(role + "/ID")) for role in
+                              ("ConsignorTradeParty", "ConsigneeTradeParty", "CarrierTradeParty")],
+                             ["DEMO-SENDER-001", "DEMO-RECEIVER-001", "DEMO-CARRIER-001"])
+            self.assertEqual([c.findtext(path(place + "/CountryID")) for place in
+                              ("CarrierAcceptanceLogisticsLocation", "ConsigneeReceiptLogisticsLocation")],
+                             ["KZ", "UZ"])
+            self.assertEqual([
+                (row.findtext(path("SequenceNumeric")),
+                 row.findtext(path("GrossWeightMeasure")),
+                 row.find(path("GrossWeightMeasure")).get("unitCode"),
+                 row.findtext(path("TransportLogisticsPackage/ItemQuantity")))
+                for row in rows(c)
+            ], [("1", "1001", "KGM", "11"), ("2", "501", "KGM", "21")])
+
+        # No receipt/authority/transport signal is consumed by compare; prove
+        # the independent onward-candidate CLI likewise returns a scoped match,
+        # not an eFTI schema result. The two fixture sets describe different IDs.
+        groupage = ROOT.parent / "efti-consolidation-replay"
+        for name, code, status in (("clean.json", 0, "match_in_scope"),
+                                   ("wrong-link.json", 1, "review")):
+            with self.subTest(candidate=name):
+                run = subprocess.run(
+                    [sys.executable, str(groupage / "reconcile.py"),
+                     str(groupage / "fixtures" / name)],
+                    capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(run.returncode, code, run.stderr)
+                report = json.loads(run.stdout)
+                self.assertEqual(report["scope"], "synthetic_normalized_groupage_only")
+                self.assertEqual(report["status"], status)
+                self.assertFalse(report["efti_schema_validation_performed"])
+                self.assertNotIn("authority_receipt", report)
+                if code:
+                    self.assertEqual(
+                        [(f["code"], f["transition"]) for f in report["findings"]],
+                        [("source_consignment.changed", "consolidated_ecmr->efti_candidate")],
+                    )
+                else:
+                    self.assertEqual(report["findings"], [])

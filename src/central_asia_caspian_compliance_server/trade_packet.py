@@ -178,6 +178,27 @@ def _calendar_day(value: object) -> date:
 Day = Annotated[date, BeforeValidator(_calendar_day)]
 
 
+ChargeCategory = Literal[
+    "terminal_handling", "last_mile", "storage_waiting", "brokerage", "duty", "taxes",
+]
+CHARGE_CATEGORIES = (
+    "terminal_handling", "last_mile", "storage_waiting", "brokerage", "duty", "taxes",
+)
+ChargeStatus = Literal[
+    "included_in_base", "included_in_extras", "not_applicable", "excluded", "unpriced",
+]
+CoverageNote = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+class ChargeCoverage(BaseModel):
+    """Caller-extracted evidence reference or explanation; not verified."""
+    model_config = ConfigDict(extra="forbid")
+
+    status: ChargeStatus
+    evidence_ref: CoverageNote | None = None
+    rationale: CoverageNote | None = None
+
+
 class Quote(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -191,6 +212,7 @@ class Quote(BaseModel):
     valid_until: Day | None = None
     base: Money | None = None
     extras: Money | None = None
+    charge_coverage: dict[ChargeCategory, ChargeCoverage] | None = None
 
 
 class QuoteReview(BaseModel):
@@ -202,6 +224,14 @@ class QuoteReview(BaseModel):
     currency: Currency
     as_of: Day
     quotes: list[Quote] = Field(max_length=2)
+    required_charge_items: list[ChargeCategory] | None = Field(default=None, min_length=1, max_length=6)
+
+    @field_validator("required_charge_items")
+    @classmethod
+    def _distinct_charge_items(cls, items: list[ChargeCategory] | None) -> list[ChargeCategory] | None:
+        if items is not None and len(set(items)) != len(items):
+            raise ValueError("required charge items must be distinct")
+        return items
 
     @field_validator("quotes")
     @classmethod
@@ -222,6 +252,21 @@ def _quote_issues(request: QuoteReview, quote: Quote) -> list[str]:
             issues.append(f"{field}_mismatch")
     if quote.endpoint is not None and quote.endpoint != "final_warehouse":
         issues.append("final_delivery_unconfirmed")
+    if request.required_charge_items is not None:
+        for item in sorted(request.required_charge_items):
+            claim = (quote.charge_coverage or {}).get(item)
+            if claim is None:
+                issues.append(f"charge_{item}_missing")
+            elif claim.status in ("unpriced", "excluded"):
+                issues.append(f"charge_{item}_{claim.status}")
+            elif claim.status == "not_applicable":
+                if not claim.rationale:
+                    issues.append(f"charge_{item}_rationale_missing")
+            elif not claim.evidence_ref:
+                issues.append(f"charge_{item}_evidence_ref_missing")
+    elif quote.charge_coverage is not None:
+        # Never silently ignore supplied coverage, even an empty map.
+        issues.append("required_charge_items_missing")
     if quote.valid_from and quote.valid_from > request.as_of:
         issues.append("not_yet_valid")
     if quote.valid_until and quote.valid_until < request.as_of:
@@ -238,6 +283,14 @@ def _review_quotes(request: QuoteReview, documents_ok: bool) -> dict[str, Any]:
         "currency": request.currency,
         "status": NEEDS_REVIEW,
     }
+    if request.required_charge_items is not None:
+        result["charge_scope"] = {
+            "required_items": sorted(request.required_charge_items),
+            "not_assessed_items": sorted(set(CHARGE_CATEGORIES) - set(request.required_charge_items)),
+            "basis": "caller_asserted_not_verified",
+            "detail": "Only the requested charge categories were checked for coverage declarations. "
+                      "References, rationale and amounts are not authenticated. Totals are not an all-in price.",
+        }
     if len(eligible) != 2 or not documents_ok:
         return result
 

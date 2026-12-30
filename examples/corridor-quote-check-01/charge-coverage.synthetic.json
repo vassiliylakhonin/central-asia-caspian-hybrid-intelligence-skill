@@ -1,0 +1,96 @@
+{
+  "documents": [
+    {
+      "type": "contract",
+      "label": "C",
+      "date": "2027-01-01",
+      "hs_codes": [
+        "123456"
+      ],
+      "amount": "14300.00",
+      "currency": "USD",
+      "seller": "示例设备",
+      "buyer": "Пример Алматы"
+    },
+    {
+      "type": "invoice",
+      "label": "I",
+      "date": "2027-01-02",
+      "hs_codes": [
+        "123456"
+      ],
+      "amount": "14300.00",
+      "currency": "USD",
+      "seller": "示例设备",
+      "buyer": "Пример Алматы"
+    }
+  ],
+  "incoterm": "CIP",
+  "freight_paid_by": "seller",
+  "insurance_paid_by": "seller",
+  "quote_review": {
+    "origin": "CN-pickup",
+    "shipment": "equipment-trial",
+    "destination": "Almaty warehouse 17",
+    "currency": "USD",
+    "as_of": "2027-01-10",
+    "quotes": [
+      {
+        "source_id": "A",
+        "origin": "CN-pickup",
+        "shipment": "equipment-trial",
+        "destination": "Almaty warehouse 17",
+        "currency": "USD",
+        "endpoint": "final_warehouse",
+        "valid_from": "2027-01-01",
+        "valid_until": "2027-01-31",
+        "extras": "0",
+        "base": "1850",
+        "charge_coverage": {
+          "terminal_handling": {
+            "status": "included_in_base",
+            "evidence_ref": "Synthetic offer A, line 1"
+          },
+          "last_mile": {
+            "status": "included_in_base",
+            "evidence_ref": "Synthetic offer A, line 2"
+          },
+          "storage_waiting": {
+            "status": "unpriced"
+          }
+        }
+      },
+      {
+        "source_id": "B",
+        "origin": "CN-pickup",
+        "shipment": "equipment-trial",
+        "destination": "Almaty warehouse 17",
+        "currency": "USD",
+        "endpoint": "final_warehouse",
+        "valid_from": "2027-01-01",
+        "valid_until": "2027-01-31",
+        "extras": "0",
+        "base": "2050",
+        "charge_coverage": {
+          "terminal_handling": {
+            "status": "included_in_base",
+            "evidence_ref": "Synthetic offer B, line 1"
+          },
+          "last_mile": {
+            "status": "included_in_base",
+            "evidence_ref": "Synthetic offer B, line 2"
+          },
+          "storage_waiting": {
+            "status": "included_in_base",
+            "evidence_ref": "Synthetic offer B, line 3"
+          }
+        }
+      }
+    ],
+    "required_charge_items": [
+      "terminal_handling",
+      "last_mile",
+      "storage_waiting"
+    ]
+  }
+}

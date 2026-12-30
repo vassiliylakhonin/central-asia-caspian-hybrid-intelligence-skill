@@ -111,7 +111,12 @@ def audit_trade_packet(packet: dict) -> str:
     origin, currency and final destination on as_of. Supply source_id, endpoint,
     valid_from, valid_until, base and extras for each offer, along with those
     same scope fields. Unknown extras require review. Only a complete pair with
-    passing documents gets totals. No market pricing or external lookup.
+    passing documents gets totals. Optional required_charge_items selects
+    charge categories; each quote then needs charge_coverage entries. Included
+    charges need an evidence_ref; not_applicable needs a rationale. Missing,
+    excluded or unpriced required items block ranking, even if extras is zero.
+    Coverage and evidence references are caller assertions, not verified.
+    Totals are not all-in prices. No market pricing or external lookup.
     A flag means the supplied fields disagree; a pass is not a clearance.
     """
     return audit_trade_packet_json(packet)

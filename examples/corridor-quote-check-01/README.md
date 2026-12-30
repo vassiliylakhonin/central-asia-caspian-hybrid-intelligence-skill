@@ -132,3 +132,54 @@ A has the lower total despite its higher base. Ties return both source IDs.
 Use the original source IDs when attaching excerpts to an evidence packet.
 Keep the comparable count and the charge amounts as separate observations.
 Human review remains required even when all fields pass.
+
+
+### Optional explicit charge coverage
+
+**Illustrative source packet, synthetic only.** The separate
+[charge-coverage example](charge-coverage.synthetic.json) sets the requested
+`required_charge_items` to terminal handling, last-mile delivery and
+storage/waiting. Offer A declares zero extras, but storage is still marked
+`unpriced`; no total or ranking is returned. A fictional revised offer A
+confirms USD 320 of extras and references the corresponding quote line. A then
+totals USD 2170 and B USD 2050 in the specified scope, not all-in prices.
+
+To opt in, set `required_charge_items` to a nonempty list of distinct
+categories (`terminal_handling`, `last_mile`, `storage_waiting`, `brokerage`,
+`duty`, `taxes`) on the existing `quote_review` object. For each quote,
+set `charge_coverage` with an entry per required item:
+
+- `included_in_base` or `included_in_extras`: supply an `evidence_ref` to
+  the relevant caller-held quote line. No document is fetched.
+- `not_applicable`: supply a specific `rationale`; this is a caller assertion.
+- `excluded` or `unpriced`: the required scope is not complete, so no ranking.
+- Absent required items, missing references or missing rationale also block
+  ranking. Supplying a coverage map without selecting the required scope
+  does not silently fall back to the old comparison.
+
+For example, update the fictional packet with the revised declaration:
+
+```sh
+python - <<'DEMO'
+import json
+from pathlib import Path
+from central_asia_caspian_compliance_server.server import audit_trade_packet
+
+packet = json.loads(Path("examples/corridor-quote-check-01/charge-coverage.synthetic.json").read_text())
+print(json.loads(audit_trade_packet(packet))["quote_review"])
+a = packet["quote_review"]["quotes"][0]
+a["extras"] = "320"
+a["charge_coverage"]["storage_waiting"] = {
+    "status": "included_in_extras",
+    "evidence_ref": "Synthetic revised offer A, line 3",
+}
+print(json.loads(audit_trade_packet(packet))["quote_review"])
+DEMO
+```
+
+The opt-in result labels coverage as caller-asserted and reports the charge
+categories outside the requested scope. It does not verify references,
+allocate individual charges, check authenticity, perform currency conversion,
+or establish real-world prices. The supplied base and extras still determine
+the arithmetic. Existing requests without the optional fields keep the prior
+contract. This is a synthetic consistency check, not validation of demand.

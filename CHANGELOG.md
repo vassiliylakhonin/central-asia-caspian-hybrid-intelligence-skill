@@ -4,6 +4,11 @@ All notable changes to this repository are documented here.
 
 ## Unreleased
 
+- Optional trade quote charge coverage with caller-declared evidence references
+  or not-applicable rationale. Missing or excluded required charge categories
+  withhold totals, even when recorded extras are zero; legacy default outputs
+  remain unchanged. Synthetic examples only.
+
 - eCMR handoff: compare gross weight by confirmed goods-line `GlobalID` so that
   swapping two IDs is detected even when positional totals do not change (#84).
 - eCMR handoff: retain confirmed package reassignments alongside incomplete

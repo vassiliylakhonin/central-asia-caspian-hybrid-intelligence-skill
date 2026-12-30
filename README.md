@@ -4,7 +4,7 @@
 
 **Research skill for Central Asia and the Caspian: trade, transport corridors, banking, and energy.**
 
-[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Replay an eCMR D25A handoff**](examples/ecmr-d25a-handoff/README.md) · [**Evaluation map**](evals/README.md)
+[**Try the skill**](#start-with-the-skill) · [**Read a Middle Corridor memo**](examples/user-provided-sources-middle-corridor.md) · [**Replay an eCMR D25A handoff**](examples/ecmr-d25a-handoff/README.md) · [**Check what a handoff proves**](examples/ecmr-d25a-handoff/ACCEPTANCE.md) · [**Evaluation map**](evals/README.md)
 
 Give your agent a decision and, for a sourced memo, the records behind it. The skill asks it to trace transport routes, payment flows, and ownership links, then separate what the evidence supports from what might change the decision.
 

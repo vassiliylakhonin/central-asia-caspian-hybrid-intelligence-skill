@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from lxml import etree as E
@@ -17,6 +18,7 @@ from replay_d25a import (
     VERSION,
     R,
     compare,
+    compare_document_ids,
     cons,
     doc,
     mutate,
@@ -83,6 +85,39 @@ class OfflineFixtureTests(unittest.TestCase):
                         ),
                         [],
                     )
+
+    def test_document_id_needs_independent_agreed_profile(self):
+        folder = FIXTURES / "unchanged"
+        sender, receiver = folder / "sender.xml", folder / "receiver.xml"
+        agreed = "DEMO-001"
+        self.assertEqual(compare_document_ids(sender, receiver,
+                                              agreed_document_id=agreed), [])
+        self.assertEqual(compare_document_ids(sender, receiver),
+                         ["document.identity_unconfirmed"])
+        self.assertEqual(compare_document_ids(sender, receiver,
+                                              agreed_document_id="DEMO-OTHER"),
+                         ["document.sender.identity_mismatch", "document.receiver.identity_mismatch"])
+        # Derived fictional receiver snapshots; not rerun against pinned XSDs.
+        # The existing comparator deliberately omits header identity.
+        for mutation, finding in (("different", "document.receiver.identity_mismatch"),
+                                  ("missing", "document.receiver.identity_invalid"),
+                                  ("duplicate", "document.receiver.identity_invalid")):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as temp:
+                root = E.parse(str(receiver)).getroot()
+                header = root.find(f"{{{R}}}ExchangedDocument")
+                id_node = header.find(path("ID"))
+                if mutation == "different":
+                    id_node.text = "DEMO-DIFFERENT"
+                elif mutation == "missing":
+                    header.remove(id_node)
+                else:
+                    import copy
+                    header.append(copy.deepcopy(id_node))
+                sample = Path(temp) / "receiver.xml"
+                sample.write_bytes(E.tostring(root))
+                self.assertEqual(compare(sender, sample, agreed_line_key=SYNTHETIC_STABLE_KEY), [])
+                self.assertEqual(compare_document_ids(sender, sample,
+                                                      agreed_document_id=agreed), [finding])
 
     def test_acceptance_checklist_stages_are_not_interchangeable(self):
         # These are archived XSD results, not new schema validations. A field

@@ -66,6 +66,33 @@ these examples into one alleged end-to-end shipment.** The
 [CIM/SMGS rail comparison](../cim-smgs-handoff/README.md) is likewise a
 separate normalized demonstration; its mass-unit rules are not D25A rules.
 
+## Additional document-identity regression
+
+The optional exact-ID profile checks both XML header IDs against an expected
+ID supplied by the reviewer before comparison. In an unchanged control, the
+expected `DEMO-001` is present on both sides. In three derived receiver
+variants the header ID is changed, missing or duplicated, while consignment,
+parties and cargo fields are unchanged. The existing comparison returns no
+findings; the identity check requests review. If the reviewer has no agreed
+ID, it also requests review even on matching XML bytes. This profile requires
+a shared exact ID and does not infer that differing local IDs are invalid;
+an operator-confirmed crosswalk needs a separately agreed profile.
+
+From this example directory:
+
+```sh
+python3 -m unittest -v test_offline_fixtures.OfflineFixtureTests.test_document_id_needs_independent_agreed_profile
+python3 -c 'from replay_d25a import compare_document_ids; print(compare_document_ids("fixtures/unchanged/sender.xml", "fixtures/unchanged/receiver.xml", agreed_document_id="DEMO-001"))'
+```
+
+No new XSD validation was performed for the derived variants, and the
+archived 20-pair results are unchanged. The identity check is only one
+step before onward transfer; it does not establish authority access or
+physical delivery. The European Commission's
+[eFTI timeline](https://transport.ec.europa.eu/transport-themes/logistics-and-multimodal-transport/efti-regulation_en)
+states full application on 9 July 2027. This profile is a local QA example,
+not a required regulatory identifier mapping or eFTI certification.
+
 ## Reproduce
 
 From the repository root (Python 3.10+, installed lxml 5–6):

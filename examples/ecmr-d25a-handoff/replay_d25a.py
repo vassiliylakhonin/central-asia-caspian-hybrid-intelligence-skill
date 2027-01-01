@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 from zipfile import ZipFile
 from lxml import etree as E
-from validate_pairs import bundle_guard, parser, validate
+from validate_pairs import MAX_XML, bundle_guard, parser, validate
 
 ENTRY = "eCMR_100pD25A.xsd"
 VERSION = "100.D25A"
@@ -145,6 +145,37 @@ def cargo(c):
         result[key] = (Decimal(w.text),
                        Decimal(amounts[0].text))
     return result or None
+
+
+def compare_document_ids(left, right, *, agreed_document_id=None):
+    """Optional exact-ID profile. No schema, crosswalk or authenticity claims."""
+    def token(value):
+        return (isinstance(value, str) and 0 < len(value) <= 128
+                and value == value.strip() and value.isprintable())
+
+    # A matching pair is not evidence that these IDs were the intended ones.
+    if not token(agreed_document_id):
+        return ["document.identity_unconfirmed"]
+    findings = []
+    for side, file in (("sender", left), ("receiver", right)):
+        try:
+            with Path(file).open("rb") as handle:
+                raw = handle.read(MAX_XML + 1)
+            if len(raw) > MAX_XML:
+                raise ValueError("oversized XML")
+            root = E.fromstring(raw, parser())
+            if root.tag != f"{{{R}}}eCMR" or root.getroottree().docinfo.doctype:
+                raise ValueError("unexpected document")
+            headers = root.findall(f"{{{R}}}ExchangedDocument")
+            ids = headers[0].findall(path("ID")) if len(headers) == 1 else []
+            if len(ids) != 1 or len(ids[0]) or not token(ids[0].text):
+                raise ValueError("missing or ambiguous ID")
+        except (OSError, ValueError, E.XMLSyntaxError):
+            findings.append(f"document.{side}.identity_invalid")
+            continue
+        if ids[0].text != agreed_document_id:
+            findings.append(f"document.{side}.identity_mismatch")
+    return findings
 
 
 def compare(left, right, *, agreed_line_key=None):

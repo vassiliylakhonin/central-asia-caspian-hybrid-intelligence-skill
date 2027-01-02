@@ -1,0 +1,38 @@
+{
+  "evidence_mode": "illustrative source packet",
+  "target": {
+    "measure": "measured_cargo_tonnage",
+    "unit": "tonne",
+    "scope": "fictional Caspian leg",
+    "period": "2030-01",
+    "coverage": "fictional ports A, B and C; all cargo"
+  },
+  "expected_editions": {
+    "src-table": "fictional bulletin v1",
+    "src-api": "fictional bulletin v1"
+  },
+  "rows": [
+    {
+      "source_id": "src-table",
+      "text": "Fictional table: 120 tonnes.",
+      "measure": "measured_cargo_tonnage",
+      "unit": "tonne",
+      "scope": "fictional Caspian leg",
+      "period": "2030-01",
+      "coverage": "fictional ports A, B and C; all cargo",
+      "edition": "fictional bulletin v1",
+      "publisher_id": "fictional statistics office"
+    },
+    {
+      "source_id": "src-api",
+      "text": "Fictional API: 120 tonnes.",
+      "measure": "measured_cargo_tonnage",
+      "unit": "tonne",
+      "scope": "fictional Caspian leg",
+      "period": "2030-01",
+      "coverage": "fictional ports A, B and C; all cargo",
+      "edition": "fictional bulletin v1",
+      "publisher_id": "fictional statistics office"
+    }
+  ]
+}
